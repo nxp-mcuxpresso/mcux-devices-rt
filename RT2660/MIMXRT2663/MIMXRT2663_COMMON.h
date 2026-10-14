@@ -19,7 +19,7 @@
 **
 **     Reference manual:    iMXRT2660RM Rev.1 DraftN, 08/2026
 **     Version:             rev. 1.0, 2024-11-05
-**     Build:               b261011
+**     Build:               b261014
 **
 **     Abstract:
 **         CMSIS Peripheral Access Layer for MIMXRT2663
@@ -126,277 +126,277 @@ typedef enum IRQn {
   SysTick_IRQn                 = -1,               /**< Cortex-M85 System Tick Interrupt */
 
   /* Device specific interrupts */
-  CMPT_CM85_CTI_IRQn           = 0,                /**< CM85: Cti Interrupt Request 0/Cti Interrupt Request 1 */
+  CMPT__CM85_CTI_IRQn          = 0,                /**< CM85: Cti Interrupt Request 0/Cti Interrupt Request 1 */
   Reserved17_IRQn              = 1,                /**< Reserved interrupt 17 */
   Reserved18_IRQn              = 2,                /**< Reserved interrupt 18 */
-  CMPT_CM85_ECC_ERROR_IRQn     = 3,                /**< CM85: Single / Multi Bit Ecc Error From L1$ Or Tcm */
+  CMPT__CM85_ECC_ERROR_IRQn    = 3,                /**< CM85: Single / Multi Bit Ecc Error From L1$ Or Tcm */
   Reserved20_IRQn              = 4,                /**< Reserved interrupt 20 */
   Reserved21_IRQn              = 5,                /**< Reserved interrupt 21 */
-  CMPT_CM85_MCM_IRQn           = 6,                /**< CMPT CM85 MCM: Interrupt request */
-  CMPT_TRDC_IRQn               = 7,                /**< CMPT TRDC: Interrupt request */
-  CMPT_NPU_IRQn                = 8,                /**< CMPT NPU: Interrupt request */
-  CMPT_SRAMCTL_0_IRQn          = 9,                /**< CMPT SRAMCTL0: Interrupt request */
-  CMPT_SRAMCTL_1_IRQn          = 10,               /**< CMPT SRAMCTL1: Interrupt request */
-  CMPT_SRAMCTL_2_IRQn          = 11,               /**< CMPT SRAMCTL2: Interrupt request */
+  CMPT__CM85_MCM_IRQn          = 6,                /**< CMPT CM85 MCM: Interrupt request */
+  CMPT__TRDC_MGR_IRQn          = 7,                /**< CMPT TRDC: Interrupt request */
+  CMPT__NPU_IRQn               = 8,                /**< CMPT NPU: Interrupt request */
+  CMPT__SRAMCTL_0_IRQn         = 9,                /**< CMPT SRAMCTL0: Interrupt request */
+  CMPT__SRAMCTL_1_IRQn         = 10,               /**< CMPT SRAMCTL1: Interrupt request */
+  CMPT__SRAMCTL_2_IRQn         = 11,               /**< CMPT SRAMCTL2: Interrupt request */
   Reserved28_IRQn              = 12,               /**< Reserved interrupt */
-  CMPT_FREQME_IRQn             = 16,               /**< CMPT FREQME: Interrupt request */
-  CMPT_LLC_IRQn                = 20,               /**< CMPT LLC: Interrupt request */
-  CMPT_DAP_IRQn                = 24,               /**< CMPT DAP: Interrupt request */
-  MAIN_TRDC_IRQn               = 25,               /**< MAIN TRDC: Interrupt request */
-  MAIN_AHB2AXI_IRQn            = 26,               /**< XHB500: Interrupt On Error Response for a Buffered Or Early Terminated Write */
-  MAIN_MMU_IRQn                = 28,               /**< MMU: Interrupt request */
-  MAIN_EDMA3_CH0_IRQn          = 29,               /**< MAIN EDMA3: Channel 0 interrupt */
-  MAIN_EDMA3_CH1_IRQn          = 30,               /**< MAIN EDMA3: Channel 1 interrupt */
-  MAIN_EDMA3_CH2_IRQn          = 31,               /**< MAIN EDMA3: Channel 2 interrupt */
-  MAIN_EDMA3_CH3_IRQn          = 32,               /**< MAIN EDMA3: Channel 3 interrupt */
-  MAIN_EDMA3_CH4_IRQn          = 33,               /**< MAIN EDMA3: Channel 4 interrupt */
-  MAIN_EDMA3_CH5_IRQn          = 34,               /**< MAIN EDMA3: Channel 5 interrupt */
-  MAIN_EDMA3_CH6_IRQn          = 35,               /**< MAIN EDMA3: Channel 6 interrupt */
-  MAIN_EDMA3_CH7_IRQn          = 36,               /**< MAIN EDMA3: Channel 7 interrupt */
-  MAIN_EDMA3_CH8_IRQn          = 37,               /**< MAIN EDMA3: Channel 8 interrupt */
-  MAIN_EDMA3_CH9_IRQn          = 38,               /**< MAIN EDMA3: Channel 9 interrupt */
-  MAIN_EDMA3_CH10_IRQn         = 39,               /**< MAIN EDMA3: Channel 10 interrupt */
-  MAIN_EDMA3_CH11_IRQn         = 40,               /**< MAIN EDMA3: Channel 11 interrupt */
-  MAIN_EDMA3_CH12_IRQn         = 41,               /**< MAIN EDMA3: Channel 12 interrupt */
-  MAIN_EDMA3_CH13_IRQn         = 42,               /**< MAIN EDMA3: Channel 13 interrupt */
-  MAIN_EDMA3_CH14_IRQn         = 43,               /**< MAIN EDMA3: Channel 14 interrupt */
-  MAIN_EDMA3_CH15_IRQn         = 44,               /**< MAIN EDMA3: Channel 15 interrupt */
-  MAIN_EDMA3_CH16_IRQn         = 45,               /**< MAIN EDMA3: Channel 16 interrupt */
-  MAIN_EDMA3_CH17_IRQn         = 46,               /**< MAIN EDMA3: Channel 17 interrupt */
-  MAIN_EDMA3_CH18_IRQn         = 47,               /**< MAIN EDMA3: Channel 18 interrupt */
-  MAIN_EDMA3_CH19_IRQn         = 48,               /**< MAIN EDMA3: Channel 19 interrupt */
-  MAIN_EDMA3_CH20_IRQn         = 49,               /**< MAIN EDMA3: Channel 20 interrupt */
-  MAIN_EDMA3_CH21_IRQn         = 50,               /**< MAIN EDMA3: Channel 21 interrupt */
-  MAIN_EDMA3_CH22_IRQn         = 51,               /**< MAIN EDMA3: Channel 22 interrupt */
-  MAIN_EDMA3_CH23_IRQn         = 52,               /**< MAIN EDMA3: Channel 23 interrupt */
-  MAIN_EDMA3_CH24_IRQn         = 53,               /**< MAIN EDMA3: Channel 24 interrupt */
-  MAIN_EDMA3_CH25_IRQn         = 54,               /**< MAIN EDMA3: Channel 25 interrupt */
-  MAIN_EDMA3_CH26_IRQn         = 55,               /**< MAIN EDMA3: Channel 26 interrupt */
-  MAIN_EDMA3_CH27_IRQn         = 56,               /**< MAIN EDMA3: Channel 27 interrupt */
-  MAIN_EDMA3_CH28_IRQn         = 57,               /**< MAIN EDMA3: Channel 28 interrupt */
-  MAIN_EDMA3_CH29_IRQn         = 58,               /**< MAIN EDMA3: Channel 29 interrupt */
-  MAIN_EDMA3_CH30_IRQn         = 59,               /**< MAIN EDMA3: Channel 30 interrupt */
-  MAIN_EDMA3_CH31_IRQn         = 60,               /**< MAIN EDMA3: Channel 31 interrupt */
-  MAIN_EDMA5_CH0_IRQn          = 61,               /**< MAIN EDMA5: Channel 0 interrupt */
-  MAIN_EDMA5_CH1_IRQn          = 62,               /**< MAIN EDMA5: Channel 1 interrupt */
-  MAIN_EDMA5_CH2_IRQn          = 63,               /**< MAIN EDMA5: Channel 2 interrupt */
-  MAIN_EDMA5_CH3_IRQn          = 64,               /**< MAIN EDMA5: Channel 3 interrupt */
-  MAIN_EDMA5_CH4_IRQn          = 65,               /**< MAIN EDMA5: Channel 4 interrupt */
-  MAIN_EDMA5_CH5_IRQn          = 66,               /**< MAIN EDMA5: Channel 5 interrupt */
-  MAIN_EDMA5_CH6_IRQn          = 67,               /**< MAIN EDMA5: Channel 6 interrupt */
-  MAIN_EDMA5_CH7_IRQn          = 68,               /**< MAIN EDMA5: Channel 7 interrupt */
-  MAIN_EDMA5_CH8_IRQn          = 69,               /**< MAIN EDMA5: Channel 8 interrupt */
-  MAIN_EDMA5_CH9_IRQn          = 70,               /**< MAIN EDMA5: Channel 9 interrupt */
-  MAIN_EDMA5_CH10_IRQn         = 71,               /**< MAIN EDMA5: Channel 10 interrupt */
-  MAIN_EDMA5_CH11_IRQn         = 72,               /**< MAIN EDMA5: Channel 11 interrupt */
-  MAIN_EDMA5_CH12_IRQn         = 73,               /**< MAIN EDMA5: Channel 12 interrupt */
-  MAIN_EDMA5_CH13_IRQn         = 74,               /**< MAIN EDMA5: Channel 13 interrupt */
-  MAIN_EDMA5_CH14_IRQn         = 75,               /**< MAIN EDMA5: Channel 14 interrupt */
-  MAIN_EDMA5_CH15_IRQn         = 76,               /**< MAIN EDMA5: Channel 15 interrupt */
-  MAIN_FREQME_IRQn             = 77,               /**< MAIN FREQME: interrupt request */
-  HSP_STM_IRQn                 = 78,               /**< HSP STM: Interrupt request */
-  MAIN_XSPI0_IRQn              = 82,               /**< MAIN XSPI0: interrupt request */
-  MAIN_XSPI1_IRQn              = 83,               /**< MAIN XSPI1: interrupt request */
-  SYSCON_CGU_INT0_IRQn         = 86,               /**< CGU: Vdda 0V8 Status Interrupt */
-  SYSCON_CGU_INT1_IRQn         = 87,               /**< CGU: Audiopll Dnum Update Done Interrupt */
-  SYSCON_CGU_INT2_IRQn         = 88,               /**< CGU: Videopll Dnum Update Done Interrupt */
-  MAIN_CSSI_IRQn               = 89,               /**< CSSI:Status/Error Interrupt/Active Interrupt */
-  MAIN_CSSI_SENTMU0A_IRQn      = 90,               /**< CSSI_MU: MU0A Ored Tx Interrupt To Mua */
-  MAIN_CSSI_SENTMU1A_IRQn      = 91,               /**< CSSI_MU: Mu1A Ored Tx Interrupt To Mua */
-  SYSCON_PMU_INT0_IRQn         = 93,               /**< PMU: Ored All Sensor And Monitor Interrupts */
-  SYSCON_PMU_INT1_IRQn         = 94,               /**< PMU: Body Bias Interrupt */
-  SYSCON_RESETCON_IRQn         = 95,               /**< SYSCON RESETCON: Interrupt request */
-  SYSCON_FREQME_IRQn           = 96,               /**< SYSCON FREQME: Interrupt request */
-  HSP_XBAR0_CH0_IRQn           = 100,              /**< HSP XBAR0 Channel 0 interrupt */
-  HSP_XBAR0_CH1_IRQn           = 101,              /**< HSP XBAR0 Channel 1 interrupt */
-  HSP_XBAR0_CH2_IRQn           = 102,              /**< HSP XBAR0 Channel 2 interrupt */
-  HSP_XBAR0_CH3_IRQn           = 103,              /**< HSP XBAR0 Channel 3 interrupt */
-  HSP_XBAR0_CH4_IRQn           = 104,              /**< HSP XBAR0 Channel 4 interrupt */
-  HSP_XBAR0_CH5_IRQn           = 105,              /**< HSP XBAR0 Channel 5 interrupt */
-  HSP_XBAR0_CH6_IRQn           = 106,              /**< HSP XBAR0 Channel 6 interrupt */
-  HSP_XBAR0_CH7_IRQn           = 107,              /**< HSP XBAR0 Channel 7 interrupt */
-  HSP_ADC0_IRQn                = 112,              /**< HSP ADC0 interrupt */
-  HSP_ADC1_IRQn                = 113,              /**< HSP ADC1 interrupt */
-  HSP_DAC_IRQn                 = 114,              /**< HSP DAC interrupt */
-  HSP_LPIT0_IRQn               = 115,              /**< HSP LPIT0 interrupt */
-  HSP_LPIT1_IRQn               = 116,              /**< HSP LPIT1 interrupt */
-  HSP_EFLEXPWM0_CH0_IRQn       = 117,              /**< HSP EFLEXPWM0 channel 0 interrupt */
-  HSP_EFLEXPWM0_CH1_IRQn       = 118,              /**< HSP EFLEXPWM0 channel 1 interrupt */
-  HSP_EFLEXPWM0_CH2_IRQn       = 119,              /**< HSP EFLEXPWM0 channel 2 interrupt */
-  HSP_EFLEXPWM0_CH3_IRQn       = 120,              /**< HSP EFLEXPWM0 channel 3 interrupt */
-  HSP_EFLEXPWM0_ERROR_IRQn     = 121,              /**< HSP EFLEXPWM0 fault interrupt */
-  HSP_EFLEXPWM1_CH0_IRQn       = 122,              /**< HSP EFLEXPWM1 channel 0 interrupt */
-  HSP_EFLEXPWM1_CH1_IRQn       = 123,              /**< HSP EFLEXPWM1 channel 1 interrupt */
-  HSP_EFLEXPWM1_CH2_IRQn       = 124,              /**< HSP EFLEXPWM1 channel 2 interrupt */
-  HSP_EFLEXPWM1_CH3_IRQn       = 125,              /**< HSP EFLEXPWM1 channel 3 interrupt */
-  HSP_EFLEXPWM1_ERROR_IRQn     = 126,              /**< HSP EFLEXPWM1 fault interrupt */
-  HSP_EFLEXPWM2_CH0_IRQn       = 127,              /**< HSP EFLEXPWM2 channel 0 interrupt */
-  HSP_EFLEXPWM2_CH1_IRQn       = 128,              /**< HSP EFLEXPWM2 channel 1 interrupt */
-  HSP_EFLEXPWM2_CH2_IRQn       = 129,              /**< HSP EFLEXPWM2 channel 2 interrupt */
-  HSP_EFLEXPWM2_CH3_IRQn       = 130,              /**< HSP EFLEXPWM2 channel 3 interrupt */
-  HSP_EFLEXPWM2_ERROR_IRQn     = 131,              /**< HSP EFLEXPWM2 fault interrupt */
-  HSP_EFLEXPWM3_CH0_IRQn       = 132,              /**< HSP EFLEXPWM3 channel 0 interrupt */
-  HSP_EFLEXPWM3_CH1_IRQn       = 133,              /**< HSP EFLEXPWM3 channel 1 interrupt */
-  HSP_EFLEXPWM3_CH2_IRQn       = 134,              /**< HSP EFLEXPWM3 channel 2 interrupt */
-  HSP_EFLEXPWM3_CH3_IRQn       = 135,              /**< HSP EFLEXPWM3 channel 3 interrupt */
-  HSP_EFLEXPWM3_ERROR_IRQn     = 136,              /**< HSP EFLEXPWM3 fault interrupt */
-  HSP_QTPM0_IRQn               = 137,              /**< HSP QUADTPM0 interrupt */
-  HSP_QTPM1_IRQn               = 138,              /**< HSP QUADTPM1 interrupt */
-  HSP_QTPM2_IRQn               = 139,              /**< HSP QUADTPM2 interrupt */
-  HSP_QTPM3_IRQn               = 140,              /**< HSP QUADTPM3 interrupt */
-  HSP_QTMR0_IRQn               = 149,              /**< HSP QUADTMR0 interrupt */
-  HSP_QTMR1_IRQn               = 150,              /**< HSP QUADTMR1 interrupt */
-  HSP_QTMR2_IRQn               = 151,              /**< HSP QUADTMR2 interrupt */
-  HSP_QTMR3_IRQn               = 152,              /**< HSP QUADTMR3 interrupt */
-  HSP_EQDC0_IRQn               = 153,              /**< HSP EQDC0 interrupt */
-  HSP_EQDC1_IRQn               = 154,              /**< HSP EQDC1 interrupt */
-  HSP_EQDC2_IRQn               = 155,              /**< HSP EQDC2 interrupt */
-  HSP_EQDC3_IRQn               = 156,              /**< HSP EQDC3 interrupt */
-  HSP_SINC0_CH0_IRQn           = 157,              /**< HSP SINC0 channel 0 interrupt */
-  HSP_SINC0_CH1_IRQn           = 158,              /**< HSP SINC0 channel 1 interrupt */
-  HSP_SINC0_CH2_IRQn           = 159,              /**< HSP SINC0 channel 2 interrupt */
-  HSP_SINC0_CH3_IRQn           = 160,              /**< HSP SINC0 channel 3 interrupt */
-  HSP_SINC1_CH0_IRQn           = 161,              /**< HSP SINC1 channel 0 interrupt */
-  HSP_SINC1_CH1_IRQn           = 162,              /**< HSP SINC1 channel 1 interrupt */
-  HSP_SINC1_CH2_IRQn           = 163,              /**< HSP SINC1 channel 2 interrupt */
-  HSP_SINC1_CH3_IRQn           = 164,              /**< HSP SINC1 channel 3 interrupt */
-  HSP_FLEXCAN0_IRQn            = 165,              /**< HSP FLEXCAN0 interrupt */
-  HSP_FLEXCAN0_ERROR_IRQn      = 166,              /**< HSP FLEXCAN0 error interrupt */
-  HSP_FLEXCAN1_IRQn            = 167,              /**< HSP FLEXCAN1 interrupt */
-  HSP_FLEXCAN1_ERROR_IRQn      = 168,              /**< HSP FLEXCAN1 error interrupt */
-  HSP_FLEXCAN2_IRQn            = 169,              /**< HSP FLEXCAN2 interrupt */
-  HSP_FLEXCAN2_ERROR_IRQn      = 170,              /**< HSP FLEXCAN2 error interrupt */
-  HSP_FLEXIO0_IRQn             = 171,              /**< HSP FLEXIO0 interrupt */
-  HSP_FLEXIO1_IRQn             = 172,              /**< HSP FLEXIO1 interrupt */
-  HSP_FLEXIO2_IRQn             = 173,              /**< HSP FLEXIO2 interrupt */
-  HSP_I3C_IRQn                 = 174,              /**< HSP I3C interrupt */
-  HSP_LPI2C0_IRQn              = 175,              /**< HSP LPI2C0 interrupt */
-  HSP_LPI2C1_IRQn              = 176,              /**< HSP LPI2C1 interrupt */
+  CMPT__FREQME_IRQn            = 16,               /**< CMPT FREQME: Interrupt request */
+  CMPT__LLC_IRQn               = 20,               /**< CMPT LLC: Interrupt request */
+  CMPT__DAP_IRQn               = 24,               /**< CMPT DAP: Interrupt request */
+  MAIN__TRDC_MGR_IRQn          = 25,               /**< MAIN TRDC: Interrupt request */
+  MAIN__AHB2AXI_IRQn           = 26,               /**< XHB500: Interrupt On Error Response for a Buffered Or Early Terminated Write */
+  MAIN__MMU_IRQn               = 28,               /**< MMU: Interrupt request */
+  MAIN__EDMA3_CH0_IRQn         = 29,               /**< MAIN EDMA3: Channel 0 interrupt */
+  MAIN__EDMA3_CH1_IRQn         = 30,               /**< MAIN EDMA3: Channel 1 interrupt */
+  MAIN__EDMA3_CH2_IRQn         = 31,               /**< MAIN EDMA3: Channel 2 interrupt */
+  MAIN__EDMA3_CH3_IRQn         = 32,               /**< MAIN EDMA3: Channel 3 interrupt */
+  MAIN__EDMA3_CH4_IRQn         = 33,               /**< MAIN EDMA3: Channel 4 interrupt */
+  MAIN__EDMA3_CH5_IRQn         = 34,               /**< MAIN EDMA3: Channel 5 interrupt */
+  MAIN__EDMA3_CH6_IRQn         = 35,               /**< MAIN EDMA3: Channel 6 interrupt */
+  MAIN__EDMA3_CH7_IRQn         = 36,               /**< MAIN EDMA3: Channel 7 interrupt */
+  MAIN__EDMA3_CH8_IRQn         = 37,               /**< MAIN EDMA3: Channel 8 interrupt */
+  MAIN__EDMA3_CH9_IRQn         = 38,               /**< MAIN EDMA3: Channel 9 interrupt */
+  MAIN__EDMA3_CH10_IRQn        = 39,               /**< MAIN EDMA3: Channel 10 interrupt */
+  MAIN__EDMA3_CH11_IRQn        = 40,               /**< MAIN EDMA3: Channel 11 interrupt */
+  MAIN__EDMA3_CH12_IRQn        = 41,               /**< MAIN EDMA3: Channel 12 interrupt */
+  MAIN__EDMA3_CH13_IRQn        = 42,               /**< MAIN EDMA3: Channel 13 interrupt */
+  MAIN__EDMA3_CH14_IRQn        = 43,               /**< MAIN EDMA3: Channel 14 interrupt */
+  MAIN__EDMA3_CH15_IRQn        = 44,               /**< MAIN EDMA3: Channel 15 interrupt */
+  MAIN__EDMA3_CH16_IRQn        = 45,               /**< MAIN EDMA3: Channel 16 interrupt */
+  MAIN__EDMA3_CH17_IRQn        = 46,               /**< MAIN EDMA3: Channel 17 interrupt */
+  MAIN__EDMA3_CH18_IRQn        = 47,               /**< MAIN EDMA3: Channel 18 interrupt */
+  MAIN__EDMA3_CH19_IRQn        = 48,               /**< MAIN EDMA3: Channel 19 interrupt */
+  MAIN__EDMA3_CH20_IRQn        = 49,               /**< MAIN EDMA3: Channel 20 interrupt */
+  MAIN__EDMA3_CH21_IRQn        = 50,               /**< MAIN EDMA3: Channel 21 interrupt */
+  MAIN__EDMA3_CH22_IRQn        = 51,               /**< MAIN EDMA3: Channel 22 interrupt */
+  MAIN__EDMA3_CH23_IRQn        = 52,               /**< MAIN EDMA3: Channel 23 interrupt */
+  MAIN__EDMA3_CH24_IRQn        = 53,               /**< MAIN EDMA3: Channel 24 interrupt */
+  MAIN__EDMA3_CH25_IRQn        = 54,               /**< MAIN EDMA3: Channel 25 interrupt */
+  MAIN__EDMA3_CH26_IRQn        = 55,               /**< MAIN EDMA3: Channel 26 interrupt */
+  MAIN__EDMA3_CH27_IRQn        = 56,               /**< MAIN EDMA3: Channel 27 interrupt */
+  MAIN__EDMA3_CH28_IRQn        = 57,               /**< MAIN EDMA3: Channel 28 interrupt */
+  MAIN__EDMA3_CH29_IRQn        = 58,               /**< MAIN EDMA3: Channel 29 interrupt */
+  MAIN__EDMA3_CH30_IRQn        = 59,               /**< MAIN EDMA3: Channel 30 interrupt */
+  MAIN__EDMA3_CH31_IRQn        = 60,               /**< MAIN EDMA3: Channel 31 interrupt */
+  MAIN__EDMA5_CH0_IRQn         = 61,               /**< MAIN EDMA5: Channel 0 interrupt */
+  MAIN__EDMA5_CH1_IRQn         = 62,               /**< MAIN EDMA5: Channel 1 interrupt */
+  MAIN__EDMA5_CH2_IRQn         = 63,               /**< MAIN EDMA5: Channel 2 interrupt */
+  MAIN__EDMA5_CH3_IRQn         = 64,               /**< MAIN EDMA5: Channel 3 interrupt */
+  MAIN__EDMA5_CH4_IRQn         = 65,               /**< MAIN EDMA5: Channel 4 interrupt */
+  MAIN__EDMA5_CH5_IRQn         = 66,               /**< MAIN EDMA5: Channel 5 interrupt */
+  MAIN__EDMA5_CH6_IRQn         = 67,               /**< MAIN EDMA5: Channel 6 interrupt */
+  MAIN__EDMA5_CH7_IRQn         = 68,               /**< MAIN EDMA5: Channel 7 interrupt */
+  MAIN__EDMA5_CH8_IRQn         = 69,               /**< MAIN EDMA5: Channel 8 interrupt */
+  MAIN__EDMA5_CH9_IRQn         = 70,               /**< MAIN EDMA5: Channel 9 interrupt */
+  MAIN__EDMA5_CH10_IRQn        = 71,               /**< MAIN EDMA5: Channel 10 interrupt */
+  MAIN__EDMA5_CH11_IRQn        = 72,               /**< MAIN EDMA5: Channel 11 interrupt */
+  MAIN__EDMA5_CH12_IRQn        = 73,               /**< MAIN EDMA5: Channel 12 interrupt */
+  MAIN__EDMA5_CH13_IRQn        = 74,               /**< MAIN EDMA5: Channel 13 interrupt */
+  MAIN__EDMA5_CH14_IRQn        = 75,               /**< MAIN EDMA5: Channel 14 interrupt */
+  MAIN__EDMA5_CH15_IRQn        = 76,               /**< MAIN EDMA5: Channel 15 interrupt */
+  MAIN__FREQME_IRQn            = 77,               /**< MAIN FREQME: interrupt request */
+  HSP__STM_IRQn                = 78,               /**< HSP STM: Interrupt request */
+  MAIN__XSPI_0_IRQn            = 82,               /**< MAIN XSPI0: interrupt request */
+  MAIN__XSPI_1_IRQn            = 83,               /**< MAIN XSPI1: interrupt request */
+  SYSCON__CGU_INT0_IRQn        = 86,               /**< CGU: Vdda 0V8 Status Interrupt */
+  SYSCON__CGU_INT1_IRQn        = 87,               /**< CGU: Audiopll Dnum Update Done Interrupt */
+  SYSCON__CGU_INT2_IRQn        = 88,               /**< CGU: Videopll Dnum Update Done Interrupt */
+  MAIN__CSSI_IRQn              = 89,               /**< CSSI:Status/Error Interrupt/Active Interrupt */
+  MAIN__CSSI_SENTMU0A_IRQn     = 90,               /**< CSSI_MU: MU0A Ored Tx Interrupt To Mua */
+  MAIN__CSSI_SENTMU1A_IRQn     = 91,               /**< CSSI_MU: Mu1A Ored Tx Interrupt To Mua */
+  SYSCON__PMU_INT0_IRQn        = 93,               /**< PMU: Ored All Sensor And Monitor Interrupts */
+  SYSCON__PMU_INT1_IRQn        = 94,               /**< PMU: Body Bias Interrupt */
+  SYSCON__RESETCON_IRQn        = 95,               /**< SYSCON RESETCON: Interrupt request */
+  SYSCON__FREQME_IRQn          = 96,               /**< SYSCON FREQME: Interrupt request */
+  HSP__XBAR_0_CH0_IRQn         = 100,              /**< HSP XBAR0 Channel 0 interrupt */
+  HSP__XBAR_0_CH1_IRQn         = 101,              /**< HSP XBAR0 Channel 1 interrupt */
+  HSP__XBAR_0_CH2_IRQn         = 102,              /**< HSP XBAR0 Channel 2 interrupt */
+  HSP__XBAR_0_CH3_IRQn         = 103,              /**< HSP XBAR0 Channel 3 interrupt */
+  HSP__XBAR_0_CH4_IRQn         = 104,              /**< HSP XBAR0 Channel 4 interrupt */
+  HSP__XBAR_0_CH5_IRQn         = 105,              /**< HSP XBAR0 Channel 5 interrupt */
+  HSP__XBAR_0_CH6_IRQn         = 106,              /**< HSP XBAR0 Channel 6 interrupt */
+  HSP__XBAR_0_CH7_IRQn         = 107,              /**< HSP XBAR0 Channel 7 interrupt */
+  HSP__ADC_0_IRQn              = 112,              /**< HSP ADC0 interrupt */
+  HSP__ADC_1_IRQn              = 113,              /**< HSP ADC1 interrupt */
+  HSP__DAC_IRQn                = 114,              /**< HSP DAC interrupt */
+  HSP__LPIT_0_IRQn             = 115,              /**< HSP LPIT0 interrupt */
+  HSP__LPIT_1_IRQn             = 116,              /**< HSP LPIT1 interrupt */
+  HSP__EFLEXPWM_0_CH0_IRQn     = 117,              /**< HSP EFLEXPWM0 channel 0 interrupt */
+  HSP__EFLEXPWM_0_CH1_IRQn     = 118,              /**< HSP EFLEXPWM0 channel 1 interrupt */
+  HSP__EFLEXPWM_0_CH2_IRQn     = 119,              /**< HSP EFLEXPWM0 channel 2 interrupt */
+  HSP__EFLEXPWM_0_CH3_IRQn     = 120,              /**< HSP EFLEXPWM0 channel 3 interrupt */
+  HSP__EFLEXPWM_0_ERROR_IRQn   = 121,              /**< HSP EFLEXPWM0 fault interrupt */
+  HSP__EFLEXPWM_1_CH0_IRQn     = 122,              /**< HSP EFLEXPWM1 channel 0 interrupt */
+  HSP__EFLEXPWM_1_CH1_IRQn     = 123,              /**< HSP EFLEXPWM1 channel 1 interrupt */
+  HSP__EFLEXPWM_1_CH2_IRQn     = 124,              /**< HSP EFLEXPWM1 channel 2 interrupt */
+  HSP__EFLEXPWM_1_CH3_IRQn     = 125,              /**< HSP EFLEXPWM1 channel 3 interrupt */
+  HSP__EFLEXPWM_1_ERROR_IRQn   = 126,              /**< HSP EFLEXPWM1 fault interrupt */
+  HSP__EFLEXPWM_2_CH0_IRQn     = 127,              /**< HSP EFLEXPWM2 channel 0 interrupt */
+  HSP__EFLEXPWM_2_CH1_IRQn     = 128,              /**< HSP EFLEXPWM2 channel 1 interrupt */
+  HSP__EFLEXPWM_2_CH2_IRQn     = 129,              /**< HSP EFLEXPWM2 channel 2 interrupt */
+  HSP__EFLEXPWM_2_CH3_IRQn     = 130,              /**< HSP EFLEXPWM2 channel 3 interrupt */
+  HSP__EFLEXPWM_2_ERROR_IRQn   = 131,              /**< HSP EFLEXPWM2 fault interrupt */
+  HSP__EFLEXPWM_3_CH0_IRQn     = 132,              /**< HSP EFLEXPWM3 channel 0 interrupt */
+  HSP__EFLEXPWM_3_CH1_IRQn     = 133,              /**< HSP EFLEXPWM3 channel 1 interrupt */
+  HSP__EFLEXPWM_3_CH2_IRQn     = 134,              /**< HSP EFLEXPWM3 channel 2 interrupt */
+  HSP__EFLEXPWM_3_CH3_IRQn     = 135,              /**< HSP EFLEXPWM3 channel 3 interrupt */
+  HSP__EFLEXPWM_3_ERROR_IRQn   = 136,              /**< HSP EFLEXPWM3 fault interrupt */
+  HSP__QTPM_0_IRQn             = 137,              /**< HSP QUADTPM0 interrupt */
+  HSP__QTPM_1_IRQn             = 138,              /**< HSP QUADTPM1 interrupt */
+  HSP__QTPM_2_IRQn             = 139,              /**< HSP QUADTPM2 interrupt */
+  HSP__QTPM_3_IRQn             = 140,              /**< HSP QUADTPM3 interrupt */
+  HSP__QTMR_0_IRQn             = 149,              /**< HSP QUADTMR0 interrupt */
+  HSP__QTMR_1_IRQn             = 150,              /**< HSP QUADTMR1 interrupt */
+  HSP__QTMR_2_IRQn             = 151,              /**< HSP QUADTMR2 interrupt */
+  HSP__QTMR_3_IRQn             = 152,              /**< HSP QUADTMR3 interrupt */
+  HSP__EQDC_0_IRQn             = 153,              /**< HSP EQDC0 interrupt */
+  HSP__EQDC_1_IRQn             = 154,              /**< HSP EQDC1 interrupt */
+  HSP__EQDC_2_IRQn             = 155,              /**< HSP EQDC2 interrupt */
+  HSP__EQDC_3_IRQn             = 156,              /**< HSP EQDC3 interrupt */
+  HSP__SINC_0_CH0_IRQn         = 157,              /**< HSP SINC0 channel 0 interrupt */
+  HSP__SINC_0_CH1_IRQn         = 158,              /**< HSP SINC0 channel 1 interrupt */
+  HSP__SINC_0_CH2_IRQn         = 159,              /**< HSP SINC0 channel 2 interrupt */
+  HSP__SINC_0_CH3_IRQn         = 160,              /**< HSP SINC0 channel 3 interrupt */
+  HSP__SINC_1_CH0_IRQn         = 161,              /**< HSP SINC1 channel 0 interrupt */
+  HSP__SINC_1_CH1_IRQn         = 162,              /**< HSP SINC1 channel 1 interrupt */
+  HSP__SINC_1_CH2_IRQn         = 163,              /**< HSP SINC1 channel 2 interrupt */
+  HSP__SINC_1_CH3_IRQn         = 164,              /**< HSP SINC1 channel 3 interrupt */
+  HSP__FLEXCAN_0_IRQn          = 165,              /**< HSP FLEXCAN0 interrupt */
+  HSP__FLEXCAN_0_ERROR_IRQn    = 166,              /**< HSP FLEXCAN0 error interrupt */
+  HSP__FLEXCAN_1_IRQn          = 167,              /**< HSP FLEXCAN1 interrupt */
+  HSP__FLEXCAN_1_ERROR_IRQn    = 168,              /**< HSP FLEXCAN1 error interrupt */
+  HSP__FLEXCAN_2_IRQn          = 169,              /**< HSP FLEXCAN2 interrupt */
+  HSP__FLEXCAN_2_ERROR_IRQn    = 170,              /**< HSP FLEXCAN2 error interrupt */
+  HSP__FLEXIO_0_IRQn           = 171,              /**< HSP FLEXIO0 interrupt */
+  HSP__FLEXIO_1_IRQn           = 172,              /**< HSP FLEXIO1 interrupt */
+  HSP__FLEXIO_2_IRQn           = 173,              /**< HSP FLEXIO2 interrupt */
+  HSP__I3C_IRQn                = 174,              /**< HSP I3C interrupt */
+  HSP__LPI2C_0_IRQn            = 175,              /**< HSP LPI2C0 interrupt */
+  HSP__LPI2C_1_IRQn            = 176,              /**< HSP LPI2C1 interrupt */
   Reserved193_IRQn             = 177,              /**< Reserved interrupt */
   Reserved194_IRQn             = 178,              /**< Reserved interrupt */
-  HSP_LPSPI0_IRQn              = 179,              /**< HSP LPSPI0 interrupt */
-  HSP_LPSPI1_IRQn              = 180,              /**< HSP LPSPI1 interrupt */
-  HSP_LPSPI2_IRQn              = 181,              /**< HSP LPSPI2 interrupt */
-  HSP_LPSPI3_IRQn              = 182,              /**< HSP LPSPI3 interrupt */
-  HSP_LPSPI4_IRQn              = 183,              /**< HSP LPSPI4 interrupt */
-  HSP_LPUART0_IRQn             = 184,              /**< HSP LPUART0 interrupt */
-  HSP_LPUART1_IRQn             = 185,              /**< HSP LPUART1 interrupt */
-  HSP_LPUART2_IRQn             = 186,              /**< HSP LPUART2 interrupt */
-  HSP_LPUART3_IRQn             = 187,              /**< HSP LPUART3 interrupt */
-  HSP_LPUART4_IRQn             = 188,              /**< HSP LPUART4 interrupt */
-  HSP_LPUART5_IRQn             = 189,              /**< HSP LPUART5 interrupt */
-  HSP_GPIO0_CH0_IRQn           = 190,              /**< HSP GPIO0 channel 0 interrupt */
-  HSP_GPIO0_CH1_IRQn           = 191,              /**< HSP GPIO0 channel 1 interrupt */
-  HSP_GPIO1_CH0_IRQn           = 192,              /**< HSP GPIO1 channel 0 interrupt */
-  HSP_GPIO1_CH1_IRQn           = 193,              /**< HSP GPIO1 channel 1 interrupt */
-  HSP_GPIO2_CH0_IRQn           = 194,              /**< HSP GPIO2 channel 0 interrupt */
-  HSP_GPIO2_CH1_IRQn           = 195,              /**< HSP GPIO2 channel 1 interrupt */
-  HSP_GPIO3_CH0_IRQn           = 196,              /**< HSP GPIO3 channel 0 interrupt */
-  HSP_GPIO3_CH1_IRQn           = 197,              /**< HSP GPIO3 channel 1 interrupt */
-  HSP_GPIO4_CH0_IRQn           = 198,              /**< HSP GPIO4 channel 0 interrupt */
-  HSP_GPIO4_CH1_IRQn           = 199,              /**< HSP GPIO4 channel 1 interrupt */
+  HSP__LPSPI_0_IRQn            = 179,              /**< HSP LPSPI0 interrupt */
+  HSP__LPSPI_1_IRQn            = 180,              /**< HSP LPSPI1 interrupt */
+  HSP__LPSPI_2_IRQn            = 181,              /**< HSP LPSPI2 interrupt */
+  HSP__LPSPI_3_IRQn            = 182,              /**< HSP LPSPI3 interrupt */
+  HSP__LPSPI_4_IRQn            = 183,              /**< HSP LPSPI4 interrupt */
+  HSP__LPUART_0_IRQn           = 184,              /**< HSP LPUART0 interrupt */
+  HSP__LPUART_1_IRQn           = 185,              /**< HSP LPUART1 interrupt */
+  HSP__LPUART_2_IRQn           = 186,              /**< HSP LPUART2 interrupt */
+  HSP__LPUART_3_IRQn           = 187,              /**< HSP LPUART3 interrupt */
+  HSP__LPUART_4_IRQn           = 188,              /**< HSP LPUART4 interrupt */
+  HSP__LPUART_5_IRQn           = 189,              /**< HSP LPUART5 interrupt */
+  HSP__GPIO_0_CH0_IRQn         = 190,              /**< HSP GPIO0 channel 0 interrupt */
+  HSP__GPIO_0_CH1_IRQn         = 191,              /**< HSP GPIO0 channel 1 interrupt */
+  HSP__GPIO_1_CH0_IRQn         = 192,              /**< HSP GPIO1 channel 0 interrupt */
+  HSP__GPIO_1_CH1_IRQn         = 193,              /**< HSP GPIO1 channel 1 interrupt */
+  HSP__GPIO_2_CH0_IRQn         = 194,              /**< HSP GPIO2 channel 0 interrupt */
+  HSP__GPIO_2_CH1_IRQn         = 195,              /**< HSP GPIO2 channel 1 interrupt */
+  HSP__GPIO_3_CH0_IRQn         = 196,              /**< HSP GPIO3 channel 0 interrupt */
+  HSP__GPIO_3_CH1_IRQn         = 197,              /**< HSP GPIO3 channel 1 interrupt */
+  HSP__GPIO_4_CH0_IRQn         = 198,              /**< HSP GPIO4 channel 0 interrupt */
+  HSP__GPIO_4_CH1_IRQn         = 199,              /**< HSP GPIO4 channel 1 interrupt */
   Reserved216_IRQn             = 200,              /**< Reserved interrupt */
   Reserved217_IRQn             = 201,              /**< Reserved interrupt */
   Reserved218_IRQn             = 202,              /**< Reserved interrupt */
   Reserved219_IRQn             = 203,              /**< Reserved interrupt */
-  WAKE_TRDC_IRQn               = 205,              /**< WAKE TRDC interrupt */
-  WAKE_XBAR_CH0_IRQn           = 206,              /**< WAKE XBAR channel 0 interrupt */
-  WAKE_XBAR_CH1_IRQn           = 207,              /**< WAKE XBAR channel 1 interrupt */
-  WAKE_EDMA3_CH0_IRQn          = 208,              /**< WAKE EDMA3: Channel 0 interrupt */
-  WAKE_EDMA3_CH1_IRQn          = 209,              /**< WAKE EDMA3: Channel 1 interrupt */
-  WAKE_EDMA3_CH2_IRQn          = 210,              /**< WAKE EDMA3: Channel 2 interrupt */
-  WAKE_EDMA3_CH3_IRQn          = 211,              /**< WAKE EDMA3: Channel 3 interrupt */
-  WAKE_EDMA3_CH4_IRQn          = 212,              /**< WAKE EDMA3: Channel 4 interrupt */
-  WAKE_EDMA3_CH5_IRQn          = 213,              /**< WAKE EDMA3: Channel 5 interrupt */
-  WAKE_EDMA3_CH6_IRQn          = 214,              /**< WAKE EDMA3: Channel 6 interrupt */
-  WAKE_EDMA3_CH7_IRQn          = 215,              /**< WAKE EDMA3: Channel 7 interrupt */
-  WAKE_ACMP0_IRQn              = 216,              /**< WAKE CMP0 interrupt */
-  WAKE_ACMP1_IRQn              = 217,              /**< WAKE CMP1 interrupt */
-  WAKE_ACMP2_IRQn              = 218,              /**< WAKE CMP2 interrupt */
-  WAKE_ACMP3_IRQn              = 219,              /**< WAKE CMP3 interrupt */
-  WAKE_EWM_IRQn                = 220,              /**< WAKE EWM interrupt */
-  WAKE_FREQME_IRQn             = 221,              /**< WAKE FREQME interrupt */
-  WAKE_LPTMR0_IRQn             = 222,              /**< WAKE LPTMR0 interrupt */
-  WAKE_LPTMR1_IRQn             = 223,              /**< WAKE LPTMR1 interrupt */
-  WAKE_QTPM0_IRQn              = 224,              /**< WAKE QTPM0 interrupt */
-  WAKE_QTPM1_IRQn              = 225,              /**< WAKE QTPM1 interrupt */
-  WAKE_QTPM2_IRQn              = 226,              /**< WAKE QTPM2 interrupt */
-  WAKE_QTPM3_IRQn              = 227,              /**< WAKE QTPM3 interrupt */
-  WAKE_SWT0_IRQn               = 228,              /**< WAKE SWT0 interrupt */
-  WAKE_SWT1_IRQn               = 229,              /**< WAKE SWT1 interrupt */
+  WAKE__TRDC_MGR_IRQn          = 205,              /**< WAKE TRDC interrupt */
+  WAKE__XBAR_CH0_IRQn          = 206,              /**< WAKE XBAR channel 0 interrupt */
+  WAKE__XBAR_CH1_IRQn          = 207,              /**< WAKE XBAR channel 1 interrupt */
+  WAKE__EDMA3_CH0_IRQn         = 208,              /**< WAKE EDMA3: Channel 0 interrupt */
+  WAKE__EDMA3_CH1_IRQn         = 209,              /**< WAKE EDMA3: Channel 1 interrupt */
+  WAKE__EDMA3_CH2_IRQn         = 210,              /**< WAKE EDMA3: Channel 2 interrupt */
+  WAKE__EDMA3_CH3_IRQn         = 211,              /**< WAKE EDMA3: Channel 3 interrupt */
+  WAKE__EDMA3_CH4_IRQn         = 212,              /**< WAKE EDMA3: Channel 4 interrupt */
+  WAKE__EDMA3_CH5_IRQn         = 213,              /**< WAKE EDMA3: Channel 5 interrupt */
+  WAKE__EDMA3_CH6_IRQn         = 214,              /**< WAKE EDMA3: Channel 6 interrupt */
+  WAKE__EDMA3_CH7_IRQn         = 215,              /**< WAKE EDMA3: Channel 7 interrupt */
+  WAKE__ACMP_0_IRQn            = 216,              /**< WAKE CMP0 interrupt */
+  WAKE__ACMP_1_IRQn            = 217,              /**< WAKE CMP1 interrupt */
+  WAKE__ACMP_2_IRQn            = 218,              /**< WAKE CMP2 interrupt */
+  WAKE__ACMP_3_IRQn            = 219,              /**< WAKE CMP3 interrupt */
+  WAKE__EWM_IRQn               = 220,              /**< WAKE EWM interrupt */
+  WAKE__FREQME_IRQn            = 221,              /**< WAKE FREQME interrupt */
+  WAKE__LPTMR_0_IRQn           = 222,              /**< WAKE LPTMR0 interrupt */
+  WAKE__LPTMR_1_IRQn           = 223,              /**< WAKE LPTMR1 interrupt */
+  WAKE__QTPM_0_IRQn            = 224,              /**< WAKE QTPM0 interrupt */
+  WAKE__QTPM_1_IRQn            = 225,              /**< WAKE QTPM1 interrupt */
+  WAKE__QTPM_2_IRQn            = 226,              /**< WAKE QTPM2 interrupt */
+  WAKE__QTPM_3_IRQn            = 227,              /**< WAKE QTPM3 interrupt */
+  WAKE__SWT_0_IRQn             = 228,              /**< WAKE SWT0 interrupt */
+  WAKE__SWT_1_IRQn             = 229,              /**< WAKE SWT1 interrupt */
   Reserved246_IRQn             = 230,              /**< Reserved interrupt */
   Reserved247_IRQn             = 231,              /**< Reserved interrupt */
-  WAKE_I3C_IRQn                = 234,              /**< WAKE I3C interrupt */
-  WAKE_LPI2C0_IRQn             = 235,              /**< WAKE LPI2C0 interrupt */
-  WAKE_LPI2C1_IRQn             = 236,              /**< WAKE LPI2C1 interrupt */
-  WAKE_LPSPI_IRQn              = 237,              /**< WAKE LPSPI interrupt */
-  WAKE_LPUART0_IRQn            = 238,              /**< WAKE LPUART0 interrupt */
-  WAKE_LPUART1_IRQn            = 239,              /**< WAKE LPUART1 interrupt */
-  WAKE_GPIO_CH0_IRQn           = 240,              /**< WAKE GPIO channel 0 interrupt */
-  WAKE_GPIO_CH1_IRQn           = 241,              /**< WAKE GPIO channel 1 interrupt */
-  WAKE_PDM_EVENT_IRQn          = 242,              /**< WAKE MICIFL  Filter Results Available (Fifo) Interrupt/ */
-  WAKE_PDM_ERROR_IRQn          = 243,              /**< WAKE MICIFL Error interrupt */
-  WAKE_PDM_HWVAD_EVENT_IRQn    = 244,              /**< WAKE MICIFL Hwvad Activation interrupt */
-  WAKE_PDM_HWVAD_ERROR_IRQn    = 245,              /**< WAKE MICIFL Hwvad Exception Interrupt */
-  VBAT_BBSM_INT0_IRQn          = 247,              /**< BBSM: Alarm interrupt0 */
-  VBAT_TDET_IRQn               = 249,              /**< VBAT TDET interrupt */
-  VBAT_LPTMR_IRQn              = 250,              /**< VBAT LPTMR interrupt */
-  VBAT_RTC_IRQn                = 251,              /**< VBAT RTC interrupt */
-  VBAT_GPIO_CH0_IRQn           = 252,              /**< VBAT GPIO channel 0 interrupt */
-  VBAT_GPIO_CH1_IRQn           = 253,              /**< VBAT GPIO channel 1 interrupt */
-  VBAT_VBATCON_IRQn            = 254,              /**< vbatcon Interrupt Request */
-  AUDIO_TRDC_IRQn              = 255,              /**< AUDIO TRDC interrupt */
-  AUDIO_SAI0_IRQn              = 256,              /**< AUDIO SAI0 interrupt */
-  AUDIO_SAI1_IRQn              = 257,              /**< AUDIO SAI1 interrupt */
-  AUDIO_SAI2_IRQn              = 258,              /**< AUDIO SAI2 interrupt */
-  AUDIO_PDM_EVENT_IRQn         = 262,              /**< AUDIO MICDIL Filter Results Available (Fifo) Interrupt */
-  AUDIO_PDM_ERROR_IRQn         = 263,              /**< AUDIO MICDIL Error interrupt */
-  AUDIO_SPDIF_IRQn             = 270,              /**< AUDIO SPDIF interrupt */
-  AUDIO_EDMA3_CH0_IRQn         = 271,              /**< AUDIO EDMA3: Channel 0 interrupt */
-  AUDIO_EDMA3_CH1_IRQn         = 272,              /**< AUDIO EDMA3: Channel 1 interrupt */
-  AUDIO_EDMA3_CH2_IRQn         = 273,              /**< AUDIO EDMA3: Channel 2 interrupt */
-  AUDIO_EDMA3_CH3_IRQn         = 274,              /**< AUDIO EDMA3: Channel 3 interrupt */
-  AUDIO_EDMA3_CH4_IRQn         = 275,              /**< AUDIO EDMA3: Channel 4 interrupt */
-  AUDIO_EDMA3_CH5_IRQn         = 276,              /**< AUDIO EDMA3: Channel 5 interrupt */
-  AUDIO_EDMA3_CH6_IRQn         = 277,              /**< AUDIO EDMA3: Channel 6 interrupt */
-  AUDIO_EDMA3_CH7_IRQn         = 278,              /**< AUDIO EDMA3: Channel 7 interrupt */
-  AUDIO_ASRC_IRQn              = 288,              /**< AUDIO ASRC interrupt */
-  AUDIO_FREQME_IRQn            = 289,              /**< AUDIO FREQME interrupt */
-  COMM_TRDC_IRQn               = 295,              /**< COMM TRDC interrupt */
-  COMM_ENET_QOS_IRQn           = 296,              /**< COMM ENET_QOS interrupt */
-  COMM_ENET_QOS_TX_IRQn        = 297,              /**< ENET_QOS: Per Channel Transmit Interrupt Signal To Host System */
-  COMM_ENET_QOS_RX_IRQn        = 298,              /**< ENET_QOS: Per Channel Receive Interrupt Signal To Host System */
-  COMM_ENET_TX_IRQn            = 299,              /**< COMM ENET TX interrupt */
-  COMM_ENET_RX_IRQn            = 300,              /**< COMM ENET RX interrupt */
-  COMM_ENET_OTHER_IRQn         = 301,              /**< ENET_1G_MAC: ETH OTHER_INT0_17 */
-  COMM_ENET_1588_IRQn          = 302,              /**< ENET_1G_MAC: IEEE-1588 Timer Interrupt */
-  COMM_FLEXSPI_SLV_IRQn        = 303,              /**< COMM FlexSPI follower interrupt */
-  COMM_USB0_IRQn               = 304,              /**< COMM USBHS interrupt */
-  COMM_USBPHY_IRQn             = 305,              /**< COMM USBPHY interrupt */
-  COMM_USB1_IRQn               = 306,              /**< COMM USBFS interrupt */
-  COMM_USDHC0_IRQn             = 307,              /**< COMM USDHC0 interrupt */
-  COMM_USDHC1_IRQn             = 308,              /**< COMM USDHC1 interrupt */
-  COMM_TENBASET_PHY0_IRQn      = 310,              /**< XENO_PHY0:Functional IRQ1 interrupt request  */
-  COMM_TENBASET_PHY1_IRQn      = 312,              /**< XENO_PHY1:Functional IRQ1 interrupt request  */
-  COMM_FREQME_IRQn             = 314,              /**< COMM FREQME interrupt */
-  MEDIA_TRDC_IRQn              = 315,              /**< MEDIA TRDC interrupt */
-  MEDIA_DCIF_CH0_IRQn          = 317,              /**< MEDIA DCIF channel 0 interrupt */
-  MEDIA_DCIF_CH1_IRQn          = 318,              /**< MEDIA DCIF channel 1 interrupt */
-  MEDIA_DCIF_CH2_IRQn          = 319,              /**< MEDIA DCIF channel 2 interrupt */
-  MEDIA_DCIF_CH3_IRQn          = 320,              /**< MEDIA DCIF channel 3 interrupt */
-  MEDIA_DCIF_CH4_IRQn          = 321,              /**< MEDIA DCIF channel 4 interrupt */
-  MEDIA_DCIF_CH5_IRQn          = 322,              /**< MEDIA DCIF channel 5 interrupt */
-  MEDIA_DCIF_CH6_IRQn          = 323,              /**< MEDIA DCIF channel 6 interrupt */
-  MEDIA_DCIF_CH7_IRQn          = 324,              /**< MEDIA DCIF channel 7 interrupt */
-  MEDIA_DCIF_CH8_IRQn          = 325,              /**< MEDIA DCIF channel 8 interrupt */
-  MEDIA_CSI_IRQn               = 326,              /**< CSI:CSI Interrupt Request */
-  MEDIA_REFORMATTER_IRQn       = 327,              /**< MEDIA REFORMATTER interrupt */
-  MEDIA_ISI_IRQn               = 328,              /**< MEDIA ISI interrupt */
-  MEDIA_TINGPU_IRQn            = 329,              /**< MEDIA TINGPU interrupt */
-  MEDIA_JPEGDEC_IRQn           = 330,              /**< MEDIA JPEGDEC interrupt */
-  MEDIA_MIPI_CSI_IRQn          = 331,              /**< MIPI_CSI: Interrupt Request */
-  MEDIA_MIPI_DSI_IRQn          = 332,              /**< MIPI_DSI: Interrupt Request */
-  MEDIA_FREQME_IRQn            = 333               /**< MEDIA FREQME interrupt */
+  WAKE__I3C_IRQn               = 234,              /**< WAKE I3C interrupt */
+  WAKE__LPI2C_0_IRQn           = 235,              /**< WAKE LPI2C0 interrupt */
+  WAKE__LPI2C_1_IRQn           = 236,              /**< WAKE LPI2C1 interrupt */
+  WAKE__LPSPI_IRQn             = 237,              /**< WAKE LPSPI interrupt */
+  WAKE__LPUART_0_IRQn          = 238,              /**< WAKE LPUART0 interrupt */
+  WAKE__LPUART_1_IRQn          = 239,              /**< WAKE LPUART1 interrupt */
+  WAKE__GPIO_CH0_IRQn          = 240,              /**< WAKE GPIO channel 0 interrupt */
+  WAKE__GPIO_CH1_IRQn          = 241,              /**< WAKE GPIO channel 1 interrupt */
+  WAKE__MICFIL_EVENT_IRQn      = 242,              /**< WAKE MICIFL  Filter Results Available (Fifo) Interrupt/ */
+  WAKE__MICFIL_ERROR_IRQn      = 243,              /**< WAKE MICIFL Error interrupt */
+  WAKE__MICFIL_HWVAD_EVENT_IRQn = 244,             /**< WAKE MICIFL Hwvad Activation interrupt */
+  WAKE__MICFIL_HWVAD_ERROR_IRQn = 245,             /**< WAKE MICIFL Hwvad Exception Interrupt */
+  VBAT__BBSM_0_IRQn            = 247,              /**< BBSM: Alarm interrupt0 */
+  VBAT__TDET_IRQn              = 249,              /**< VBAT TDET interrupt */
+  VBAT__LPTMR_IRQn             = 250,              /**< VBAT LPTMR interrupt */
+  VBAT__RTC_IRQn               = 251,              /**< VBAT RTC interrupt */
+  VBAT__GPIO_CH0_IRQn          = 252,              /**< VBAT GPIO channel 0 interrupt */
+  VBAT__GPIO_CH1_IRQn          = 253,              /**< VBAT GPIO channel 1 interrupt */
+  VBAT__VBATCON_IRQn           = 254,              /**< vbatcon Interrupt Request */
+  AUDIO__TRDC_MGR_IRQn         = 255,              /**< AUDIO TRDC interrupt */
+  AUDIO__SAI_0_IRQn            = 256,              /**< AUDIO SAI0 interrupt */
+  AUDIO__SAI_1_IRQn            = 257,              /**< AUDIO SAI1 interrupt */
+  AUDIO__SAI_2_IRQn            = 258,              /**< AUDIO SAI2 interrupt */
+  AUDIO__MICFIL_EVENT_IRQn     = 262,              /**< AUDIO MICDIL Filter Results Available (Fifo) Interrupt */
+  AUDIO__MICFIL_ERROR_IRQn     = 263,              /**< AUDIO MICDIL Error interrupt */
+  AUDIO__SPDIF_IRQn            = 270,              /**< AUDIO SPDIF interrupt */
+  AUDIO__EDMA3_CH0_IRQn        = 271,              /**< AUDIO EDMA3: Channel 0 interrupt */
+  AUDIO__EDMA3_CH1_IRQn        = 272,              /**< AUDIO EDMA3: Channel 1 interrupt */
+  AUDIO__EDMA3_CH2_IRQn        = 273,              /**< AUDIO EDMA3: Channel 2 interrupt */
+  AUDIO__EDMA3_CH3_IRQn        = 274,              /**< AUDIO EDMA3: Channel 3 interrupt */
+  AUDIO__EDMA3_CH4_IRQn        = 275,              /**< AUDIO EDMA3: Channel 4 interrupt */
+  AUDIO__EDMA3_CH5_IRQn        = 276,              /**< AUDIO EDMA3: Channel 5 interrupt */
+  AUDIO__EDMA3_CH6_IRQn        = 277,              /**< AUDIO EDMA3: Channel 6 interrupt */
+  AUDIO__EDMA3_CH7_IRQn        = 278,              /**< AUDIO EDMA3: Channel 7 interrupt */
+  AUDIO__ASRC_IRQn             = 288,              /**< AUDIO ASRC interrupt */
+  AUDIO__FREQME_IRQn           = 289,              /**< AUDIO FREQME interrupt */
+  COMM__TRDC_MGR_IRQn          = 295,              /**< COMM TRDC interrupt */
+  COMM__ENET_QOS_IRQn          = 296,              /**< COMM ENET_QOS interrupt */
+  COMM__ENET_QOS_TX_IRQn       = 297,              /**< ENET_QOS: Per Channel Transmit Interrupt Signal To Host System */
+  COMM__ENET_QOS_RX_IRQn       = 298,              /**< ENET_QOS: Per Channel Receive Interrupt Signal To Host System */
+  COMM__ENET_TX_IRQn           = 299,              /**< COMM ENET TX interrupt */
+  COMM__ENET_RX_IRQn           = 300,              /**< COMM ENET RX interrupt */
+  COMM__ENET_OTHER_IRQn        = 301,              /**< ENET_1G_MAC: ETH OTHER_INT0_17 */
+  COMM__ENET_1588_IRQn         = 302,              /**< ENET_1G_MAC: IEEE-1588 Timer Interrupt */
+  COMM__XSPI_FLR_IRQn          = 303,              /**< COMM FlexSPI follower interrupt */
+  COMM__USBHS_IRQn             = 304,              /**< COMM USBHS interrupt */
+  COMM__USBPHY_IRQn            = 305,              /**< COMM USBPHY interrupt */
+  COMM__USBFS_IRQn             = 306,              /**< COMM USBFS interrupt */
+  COMM__USDHC_0_IRQn           = 307,              /**< COMM USDHC0 interrupt */
+  COMM__USDHC_1_IRQn           = 308,              /**< COMM USDHC1 interrupt */
+  COMM__TENBASET_PHY0_IRQn     = 310,              /**< XENO_PHY0:Functional IRQ1 interrupt request  */
+  COMM__TENBASET_PHY1_IRQn     = 312,              /**< XENO_PHY1:Functional IRQ1 interrupt request  */
+  COMM__FREQME_IRQn            = 314,              /**< COMM FREQME interrupt */
+  MEDIA__TRDC_MGR_IRQn         = 315,              /**< MEDIA TRDC interrupt */
+  MEDIA__DCIF_CH0_IRQn         = 317,              /**< MEDIA DCIF channel 0 interrupt */
+  MEDIA__DCIF_CH1_IRQn         = 318,              /**< MEDIA DCIF channel 1 interrupt */
+  MEDIA__DCIF_CH2_IRQn         = 319,              /**< MEDIA DCIF channel 2 interrupt */
+  MEDIA__DCIF_CH3_IRQn         = 320,              /**< MEDIA DCIF channel 3 interrupt */
+  MEDIA__DCIF_CH4_IRQn         = 321,              /**< MEDIA DCIF channel 4 interrupt */
+  MEDIA__DCIF_CH5_IRQn         = 322,              /**< MEDIA DCIF channel 5 interrupt */
+  MEDIA__DCIF_CH6_IRQn         = 323,              /**< MEDIA DCIF channel 6 interrupt */
+  MEDIA__DCIF_CH7_IRQn         = 324,              /**< MEDIA DCIF channel 7 interrupt */
+  MEDIA__DCIF_CH8_IRQn         = 325,              /**< MEDIA DCIF channel 8 interrupt */
+  MEDIA__CSI_IRQn              = 326,              /**< CSI:CSI Interrupt Request */
+  MEDIA__REFORMATTER_IRQn      = 327,              /**< MEDIA REFORMATTER interrupt */
+  MEDIA__ISI_IRQn              = 328,              /**< MEDIA ISI interrupt */
+  MEDIA__TINGPU_IRQn           = 329,              /**< MEDIA TINGPU interrupt */
+  MEDIA__JPEGDEC_IRQn          = 330,              /**< MEDIA JPEGDEC interrupt */
+  MEDIA__MIPI_CSI_IRQn         = 331,              /**< MIPI_CSI: Interrupt Request */
+  MEDIA__MIPI_DSI_IRQn         = 332,              /**< MIPI_DSI: Interrupt Request */
+  MEDIA__FREQME_IRQn           = 333               /**< MEDIA FREQME interrupt */
 } IRQn_Type;
 
 /*!
@@ -1927,7 +1927,7 @@ typedef enum _xbar_output_signal
   #define ADC_BASE_PTRS                            { HSP__ADC_0, HSP__ADC_1 }
 #endif
 /** Interrupt vectors for the ADC peripheral type */
-#define ADC_IRQS                                 { HSP_ADC0_IRQn, HSP_ADC1_IRQn }
+#define ADC_IRQS                                 { HSP__ADC_0_IRQn, HSP__ADC_1_IRQn }
 
 /* AHB_SRAMC - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -1987,7 +1987,7 @@ typedef enum _xbar_output_signal
   #define ASRC_BASE_PTRS                           { AUDIO__ASRC }
 #endif
 /** Interrupt vectors for the ASRC peripheral type */
-#define ASRC_IRQS                                { AUDIO_ASRC_IRQn }
+#define ASRC_IRQS                                { AUDIO__ASRC_IRQn }
 
 /* AUDIO_XCVR - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2018,7 +2018,7 @@ typedef enum _xbar_output_signal
   #define AUDIO_XCVR_BASE_PTRS                     { AUDIO__SPDIF }
 #endif
 /** Interrupt vectors for the AUDIO_XCVR peripheral type */
-#define AUDIO_XCVR_IRQS                          { AUDIO_SPDIF_IRQn }
+#define AUDIO_XCVR_IRQS                          { AUDIO__SPDIF_IRQn }
 
 /* AXBS - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2102,12 +2102,12 @@ typedef enum _xbar_output_signal
   #define CAN_BASE_PTRS                            { HSP__FLEXCAN_0, HSP__FLEXCAN_1, HSP__FLEXCAN_2 }
 #endif
 /** Interrupt vectors for the CAN peripheral type */
-#define CAN_Rx_Warning_IRQS                      { HSP_FLEXCAN0_IRQn, HSP_FLEXCAN1_IRQn, HSP_FLEXCAN2_IRQn }
-#define CAN_Tx_Warning_IRQS                      { HSP_FLEXCAN0_IRQn, HSP_FLEXCAN1_IRQn, HSP_FLEXCAN2_IRQn }
-#define CAN_Wake_Up_IRQS                         { HSP_FLEXCAN0_IRQn, HSP_FLEXCAN1_IRQn, HSP_FLEXCAN2_IRQn }
-#define CAN_Error_IRQS                           { HSP_FLEXCAN0_IRQn, HSP_FLEXCAN1_IRQn, HSP_FLEXCAN2_IRQn }
-#define CAN_Bus_Off_IRQS                         { HSP_FLEXCAN0_IRQn, HSP_FLEXCAN1_IRQn, HSP_FLEXCAN2_IRQn }
-#define CAN_ORed_Message_buffer_IRQS             { HSP_FLEXCAN0_IRQn, HSP_FLEXCAN1_IRQn, HSP_FLEXCAN2_IRQn }
+#define CAN_Rx_Warning_IRQS                      { HSP__FLEXCAN_0_IRQn, HSP__FLEXCAN_1_IRQn, HSP__FLEXCAN_2_IRQn }
+#define CAN_Tx_Warning_IRQS                      { HSP__FLEXCAN_0_IRQn, HSP__FLEXCAN_1_IRQn, HSP__FLEXCAN_2_IRQn }
+#define CAN_Wake_Up_IRQS                         { HSP__FLEXCAN_0_IRQn, HSP__FLEXCAN_1_IRQn, HSP__FLEXCAN_2_IRQn }
+#define CAN_Error_IRQS                           { HSP__FLEXCAN_0_IRQn, HSP__FLEXCAN_1_IRQn, HSP__FLEXCAN_2_IRQn }
+#define CAN_Bus_Off_IRQS                         { HSP__FLEXCAN_0_IRQn, HSP__FLEXCAN_1_IRQn, HSP__FLEXCAN_2_IRQn }
+#define CAN_ORed_Message_buffer_IRQS             { HSP__FLEXCAN_0_IRQn, HSP__FLEXCAN_1_IRQn, HSP__FLEXCAN_2_IRQn }
 
 /* CCM - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2304,7 +2304,7 @@ typedef enum _xbar_output_signal
   #define CMP_BASE_PTRS                            { WAKE__ACMP_0, WAKE__ACMP_1, WAKE__ACMP_2, WAKE__ACMP_3 }
 #endif
 /** Interrupt vectors for the CMP peripheral type */
-#define CMP_IRQS                                 { WAKE_ACMP0_IRQn, WAKE_ACMP1_IRQn, WAKE_ACMP2_IRQn, WAKE_ACMP3_IRQn }
+#define CMP_IRQS                                 { WAKE__ACMP_0_IRQn, WAKE__ACMP_1_IRQn, WAKE__ACMP_2_IRQn, WAKE__ACMP_3_IRQn }
 
 /* CRC - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2364,7 +2364,7 @@ typedef enum _xbar_output_signal
   #define CSI_BASE_PTRS                            { MEDIA__CSI }
 #endif
 /** Interrupt vectors for the CSI peripheral type */
-#define CSI_IRQS                                 { MEDIA_CSI_IRQn }
+#define CSI_IRQS                                 { MEDIA__CSI_IRQn }
 
 /* DCIF - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2395,7 +2395,7 @@ typedef enum _xbar_output_signal
   #define DCIF_BASE_PTRS                           { MEDIA__DCIF }
 #endif
 /** Interrupt vectors for the DCIF peripheral type */
-#define DCIF_IRQS                                { MEDIA_DCIF_CH0_IRQn, MEDIA_DCIF_CH1_IRQn, MEDIA_DCIF_CH2_IRQn, MEDIA_DCIF_CH3_IRQn, MEDIA_DCIF_CH4_IRQn, MEDIA_DCIF_CH5_IRQn, MEDIA_DCIF_CH6_IRQn, MEDIA_DCIF_CH7_IRQn, MEDIA_DCIF_CH8_IRQn }
+#define DCIF_IRQS                                { MEDIA__DCIF_CH0_IRQn, MEDIA__DCIF_CH1_IRQn, MEDIA__DCIF_CH2_IRQn, MEDIA__DCIF_CH3_IRQn, MEDIA__DCIF_CH4_IRQn, MEDIA__DCIF_CH5_IRQn, MEDIA__DCIF_CH6_IRQn, MEDIA__DCIF_CH7_IRQn, MEDIA__DCIF_CH8_IRQn }
 
 /* DEBUGMAILBOX - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2508,9 +2508,9 @@ typedef enum _xbar_output_signal
   #define DMA_BASE_PTRS                            { AUDIO__EDMA3, MAIN__EDMA3, WAKE__EDMA3 }
 #endif
 /** Interrupt vectors for the DMA peripheral type */
-#define DMA_IRQS                                 { { AUDIO_EDMA3_CH0_IRQn, AUDIO_EDMA3_CH1_IRQn, AUDIO_EDMA3_CH2_IRQn, AUDIO_EDMA3_CH3_IRQn, AUDIO_EDMA3_CH4_IRQn, AUDIO_EDMA3_CH5_IRQn, AUDIO_EDMA3_CH6_IRQn, AUDIO_EDMA3_CH7_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn }, \
-                                                   { MAIN_EDMA3_CH0_IRQn, MAIN_EDMA3_CH1_IRQn, MAIN_EDMA3_CH2_IRQn, MAIN_EDMA3_CH3_IRQn, MAIN_EDMA3_CH4_IRQn, MAIN_EDMA3_CH5_IRQn, MAIN_EDMA3_CH6_IRQn, MAIN_EDMA3_CH7_IRQn, MAIN_EDMA3_CH8_IRQn, MAIN_EDMA3_CH9_IRQn, MAIN_EDMA3_CH10_IRQn, MAIN_EDMA3_CH11_IRQn, MAIN_EDMA3_CH12_IRQn, MAIN_EDMA3_CH13_IRQn, MAIN_EDMA3_CH14_IRQn, MAIN_EDMA3_CH15_IRQn, MAIN_EDMA3_CH16_IRQn, MAIN_EDMA3_CH17_IRQn, MAIN_EDMA3_CH18_IRQn, MAIN_EDMA3_CH19_IRQn, MAIN_EDMA3_CH20_IRQn, MAIN_EDMA3_CH21_IRQn, MAIN_EDMA3_CH22_IRQn, MAIN_EDMA3_CH23_IRQn, MAIN_EDMA3_CH24_IRQn, MAIN_EDMA3_CH25_IRQn, MAIN_EDMA3_CH26_IRQn, MAIN_EDMA3_CH27_IRQn, MAIN_EDMA3_CH28_IRQn, MAIN_EDMA3_CH29_IRQn, MAIN_EDMA3_CH30_IRQn, MAIN_EDMA3_CH31_IRQn }, \
-                                                   { WAKE_EDMA3_CH0_IRQn, WAKE_EDMA3_CH1_IRQn, WAKE_EDMA3_CH2_IRQn, WAKE_EDMA3_CH3_IRQn, WAKE_EDMA3_CH4_IRQn, WAKE_EDMA3_CH5_IRQn, WAKE_EDMA3_CH6_IRQn, WAKE_EDMA3_CH7_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn } }
+#define DMA_IRQS                                 { { AUDIO__EDMA3_CH0_IRQn, AUDIO__EDMA3_CH1_IRQn, AUDIO__EDMA3_CH2_IRQn, AUDIO__EDMA3_CH3_IRQn, AUDIO__EDMA3_CH4_IRQn, AUDIO__EDMA3_CH5_IRQn, AUDIO__EDMA3_CH6_IRQn, AUDIO__EDMA3_CH7_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn }, \
+                                                   { MAIN__EDMA3_CH0_IRQn, MAIN__EDMA3_CH1_IRQn, MAIN__EDMA3_CH2_IRQn, MAIN__EDMA3_CH3_IRQn, MAIN__EDMA3_CH4_IRQn, MAIN__EDMA3_CH5_IRQn, MAIN__EDMA3_CH6_IRQn, MAIN__EDMA3_CH7_IRQn, MAIN__EDMA3_CH8_IRQn, MAIN__EDMA3_CH9_IRQn, MAIN__EDMA3_CH10_IRQn, MAIN__EDMA3_CH11_IRQn, MAIN__EDMA3_CH12_IRQn, MAIN__EDMA3_CH13_IRQn, MAIN__EDMA3_CH14_IRQn, MAIN__EDMA3_CH15_IRQn, MAIN__EDMA3_CH16_IRQn, MAIN__EDMA3_CH17_IRQn, MAIN__EDMA3_CH18_IRQn, MAIN__EDMA3_CH19_IRQn, MAIN__EDMA3_CH20_IRQn, MAIN__EDMA3_CH21_IRQn, MAIN__EDMA3_CH22_IRQn, MAIN__EDMA3_CH23_IRQn, MAIN__EDMA3_CH24_IRQn, MAIN__EDMA3_CH25_IRQn, MAIN__EDMA3_CH26_IRQn, MAIN__EDMA3_CH27_IRQn, MAIN__EDMA3_CH28_IRQn, MAIN__EDMA3_CH29_IRQn, MAIN__EDMA3_CH30_IRQn, MAIN__EDMA3_CH31_IRQn }, \
+                                                   { WAKE__EDMA3_CH0_IRQn, WAKE__EDMA3_CH1_IRQn, WAKE__EDMA3_CH2_IRQn, WAKE__EDMA3_CH3_IRQn, WAKE__EDMA3_CH4_IRQn, WAKE__EDMA3_CH5_IRQn, WAKE__EDMA3_CH6_IRQn, WAKE__EDMA3_CH7_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn, NotAvail_IRQn } }
 
 /* DMA5 - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2541,7 +2541,7 @@ typedef enum _xbar_output_signal
   #define DMA5_BASE_PTRS                           { MAIN__EDMA5 }
 #endif
 /** Interrupt vectors for the DMA5 peripheral type */
-#define DMA5_IRQS                                { { MAIN_EDMA5_CH0_IRQn, MAIN_EDMA5_CH1_IRQn, MAIN_EDMA5_CH2_IRQn, MAIN_EDMA5_CH3_IRQn, MAIN_EDMA5_CH4_IRQn, MAIN_EDMA5_CH5_IRQn, MAIN_EDMA5_CH6_IRQn, MAIN_EDMA5_CH7_IRQn, MAIN_EDMA5_CH8_IRQn, MAIN_EDMA5_CH9_IRQn, MAIN_EDMA5_CH10_IRQn, MAIN_EDMA5_CH11_IRQn, MAIN_EDMA5_CH12_IRQn, MAIN_EDMA5_CH13_IRQn, MAIN_EDMA5_CH14_IRQn, MAIN_EDMA5_CH15_IRQn } }
+#define DMA5_IRQS                                { { MAIN__EDMA5_CH0_IRQn, MAIN__EDMA5_CH1_IRQn, MAIN__EDMA5_CH2_IRQn, MAIN__EDMA5_CH3_IRQn, MAIN__EDMA5_CH4_IRQn, MAIN__EDMA5_CH5_IRQn, MAIN__EDMA5_CH6_IRQn, MAIN__EDMA5_CH7_IRQn, MAIN__EDMA5_CH8_IRQn, MAIN__EDMA5_CH9_IRQn, MAIN__EDMA5_CH10_IRQn, MAIN__EDMA5_CH11_IRQn, MAIN__EDMA5_CH12_IRQn, MAIN__EDMA5_CH13_IRQn, MAIN__EDMA5_CH14_IRQn, MAIN__EDMA5_CH15_IRQn } }
 
 /* DSI2_HOST - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2572,7 +2572,7 @@ typedef enum _xbar_output_signal
   #define DSI2_HOST_BASE_PTRS                      { DSI2_HOST }
 #endif
 /** Interrupt vectors for the DSI2_HOST peripheral type */
-#define DSI2_HOST_IRQS                           { MEDIA_MIPI_DSI_IRQn }
+#define DSI2_HOST_IRQS                           { MEDIA__MIPI_DSI_IRQn }
 
 /* DSI2_HOST_APB_PKT_IF - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2719,11 +2719,11 @@ typedef enum _xbar_output_signal
   #define ENET_BASE_PTRS                           { COMM__ENET }
 #endif
 /** Interrupt vectors for the ENET peripheral type */
-#define ENET_Transmit_IRQS                       { COMM_ENET_TX_IRQn }
-#define ENET_Receive_IRQS                        { COMM_ENET_RX_IRQn }
-#define ENET_Error_IRQS                          { COMM_ENET_OTHER_IRQn }
-#define ENET_1588_Timer_IRQS                     { COMM_ENET_1588_IRQn }
-#define ENET_Ts_IRQS                             { COMM_ENET_TX_IRQn }
+#define ENET_Transmit_IRQS                       { COMM__ENET_TX_IRQn }
+#define ENET_Receive_IRQS                        { COMM__ENET_RX_IRQn }
+#define ENET_Error_IRQS                          { COMM__ENET_OTHER_IRQn }
+#define ENET_1588_Timer_IRQS                     { COMM__ENET_1588_IRQn }
+#define ENET_Ts_IRQS                             { COMM__ENET_TX_IRQn }
 /* ENET Buffer Descriptor and Buffer Address Alignment. */
 #define ENET_BUFF_ALIGNMENT                      (64U)
 
@@ -2757,7 +2757,7 @@ typedef enum _xbar_output_signal
   #define ENET_QOS_BASE_PTRS                       { COMM__ENET_QOS }
 #endif
 /** Interrupt vectors for the ENET_QOS peripheral type */
-#define ENET_QOS_IRQS                            { COMM_ENET_QOS_IRQn }
+#define ENET_QOS_IRQS                            { COMM__ENET_QOS_IRQn }
 
 /* EQDC - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2824,11 +2824,11 @@ typedef enum _xbar_output_signal
   #define EQDC_BASE_PTRS                           { HSP__EQDC_0, HSP__EQDC_1, HSP__EQDC_2, HSP__EQDC_3 }
 #endif
 /** Interrupt vectors for the EQDC peripheral type */
-#define EQDC_COMPARE_IRQS                        { HSP_EQDC0_IRQn, HSP_EQDC1_IRQn, HSP_EQDC2_IRQn, HSP_EQDC3_IRQn }
-#define EQDC_HOME_IRQS                           { HSP_EQDC0_IRQn, HSP_EQDC1_IRQn, HSP_EQDC2_IRQn, HSP_EQDC3_IRQn }
-#define EQDC_WDOG_IRQS                           { HSP_EQDC0_IRQn, HSP_EQDC1_IRQn, HSP_EQDC2_IRQn, HSP_EQDC3_IRQn }
-#define EQDC_INDEX_IRQS                          { HSP_EQDC0_IRQn, HSP_EQDC1_IRQn, HSP_EQDC2_IRQn, HSP_EQDC3_IRQn }
-#define EQDC_INPUT_SWITCH_IRQS                   { HSP_EQDC0_IRQn, HSP_EQDC1_IRQn, HSP_EQDC2_IRQn, HSP_EQDC3_IRQn }
+#define EQDC_COMPARE_IRQS                        { HSP__EQDC_0_IRQn, HSP__EQDC_1_IRQn, HSP__EQDC_2_IRQn, HSP__EQDC_3_IRQn }
+#define EQDC_HOME_IRQS                           { HSP__EQDC_0_IRQn, HSP__EQDC_1_IRQn, HSP__EQDC_2_IRQn, HSP__EQDC_3_IRQn }
+#define EQDC_WDOG_IRQS                           { HSP__EQDC_0_IRQn, HSP__EQDC_1_IRQn, HSP__EQDC_2_IRQn, HSP__EQDC_3_IRQn }
+#define EQDC_INDEX_IRQS                          { HSP__EQDC_0_IRQn, HSP__EQDC_1_IRQn, HSP__EQDC_2_IRQn, HSP__EQDC_3_IRQn }
+#define EQDC_INPUT_SWITCH_IRQS                   { HSP__EQDC_0_IRQn, HSP__EQDC_1_IRQn, HSP__EQDC_2_IRQn, HSP__EQDC_3_IRQn }
 
 /* EVTG - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2924,7 +2924,7 @@ typedef enum _xbar_output_signal
   #define EWM_BASE_PTRS                            { WAKE__EWM }
 #endif
 /** Interrupt vectors for the EWM peripheral type */
-#define EWM_IRQS                                 { WAKE_EWM_IRQn }
+#define EWM_IRQS                                 { WAKE__EWM_IRQn }
 
 /* FLEXIO - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -2979,7 +2979,7 @@ typedef enum _xbar_output_signal
   #define FLEXIO_BASE_PTRS                         { HSP__FLEXIO_0, HSP__FLEXIO_1, HSP__FLEXIO_2 }
 #endif
 /** Interrupt vectors for the FLEXIO peripheral type */
-#define FLEXIO_IRQS                              { HSP_FLEXIO0_IRQn, HSP_FLEXIO1_IRQn, HSP_FLEXIO2_IRQn }
+#define FLEXIO_IRQS                              { HSP__FLEXIO_0_IRQn, HSP__FLEXIO_1_IRQn, HSP__FLEXIO_2_IRQn }
 
 /* FLEXSPI_SLV - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3010,7 +3010,7 @@ typedef enum _xbar_output_signal
   #define FLEXSPI_SLV_BASE_PTRS                    { COMM__FLEXSPI_FLR }
 #endif
 /** Interrupt vectors for the FLEXSPI_SLV peripheral type */
-#define FLEXSPI_SLV_IRQS                         { COMM_FLEXSPI_SLV_IRQn }
+#define FLEXSPI_SLV_IRQS                         { COMM__XSPI_FLR_IRQn }
 
 /* FREQME - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3113,7 +3113,7 @@ typedef enum _xbar_output_signal
   #define FREQME_BASE_PTRS                         { AUDIO__FREQME, CMPT__FREQME, COMM__FREQME, MAIN__FREQME, MEDIA__FREQME, SYSCON__FREQME, WAKE__FREQME }
 #endif
 /** Interrupt vectors for the FREQME peripheral type */
-#define FREQME_IRQS                              { AUDIO_FREQME_IRQn, CMPT_FREQME_IRQn, COMM_FREQME_IRQn, MAIN_FREQME_IRQn, MEDIA_FREQME_IRQn, SYSCON_FREQME_IRQn, WAKE_FREQME_IRQn }
+#define FREQME_IRQS                              { AUDIO__FREQME_IRQn, CMPT__FREQME_IRQn, COMM__FREQME_IRQn, MAIN__FREQME_IRQn, MEDIA__FREQME_IRQn, SYSCON__FREQME_IRQn, WAKE__FREQME_IRQn }
 
 /* FSB - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3245,8 +3245,8 @@ typedef enum _xbar_output_signal
   #define GPIO_BASE_PTRS                           { HSP__GPIO_0, HSP__GPIO_1, HSP__GPIO_2, HSP__GPIO_3, HSP__GPIO_4, VBAT__GPIO, WAKE__GPIO }
 #endif
 /** Interrupt vectors for the GPIO peripheral type */
-#define GPIO_IRQS                                { HSP_GPIO0_CH0_IRQn, HSP_GPIO1_CH0_IRQn, HSP_GPIO2_CH0_IRQn, HSP_GPIO3_CH0_IRQn, HSP_GPIO4_CH0_IRQn, VBAT_GPIO_CH0_IRQn, WAKE_GPIO_CH0_IRQn }
-#define GPIO_1_IRQS                              { HSP_GPIO0_CH1_IRQn, HSP_GPIO1_CH1_IRQn, HSP_GPIO2_CH1_IRQn, HSP_GPIO3_CH1_IRQn, HSP_GPIO4_CH1_IRQn, VBAT_GPIO_CH1_IRQn, WAKE_GPIO_CH1_IRQn }
+#define GPIO_IRQS                                { HSP__GPIO_0_CH0_IRQn, HSP__GPIO_1_CH0_IRQn, HSP__GPIO_2_CH0_IRQn, HSP__GPIO_3_CH0_IRQn, HSP__GPIO_4_CH0_IRQn, VBAT__GPIO_CH0_IRQn, WAKE__GPIO_CH0_IRQn }
+#define GPIO_1_IRQS                              { HSP__GPIO_0_CH1_IRQn, HSP__GPIO_1_CH1_IRQn, HSP__GPIO_2_CH1_IRQn, HSP__GPIO_3_CH1_IRQn, HSP__GPIO_4_CH1_IRQn, VBAT__GPIO_CH1_IRQn, WAKE__GPIO_CH1_IRQn }
 /* Backward compatibility */
 #define GPIO_IRQS_1                              GPIO_1_IRQS
 
@@ -3304,8 +3304,8 @@ typedef enum _xbar_output_signal
   #define I2S_BASE_PTRS                            { AUDIO__SAI_0, AUDIO__SAI_1, AUDIO__SAI_2 }
 #endif
 /** Interrupt vectors for the I2S peripheral type */
-#define I2S_RX_IRQS                              { AUDIO_SAI0_IRQn, AUDIO_SAI1_IRQn, AUDIO_SAI2_IRQn }
-#define I2S_TX_IRQS                              { AUDIO_SAI0_IRQn, AUDIO_SAI1_IRQn, AUDIO_SAI2_IRQn }
+#define I2S_RX_IRQS                              { AUDIO__SAI_0_IRQn, AUDIO__SAI_1_IRQn, AUDIO__SAI_2_IRQn }
+#define I2S_TX_IRQS                              { AUDIO__SAI_0_IRQn, AUDIO__SAI_1_IRQn, AUDIO__SAI_2_IRQn }
 
 /* I3C - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3348,7 +3348,7 @@ typedef enum _xbar_output_signal
   #define I3C_BASE_PTRS                            { HSP__I3C, WAKE__I3C }
 #endif
 /** Interrupt vectors for the I3C peripheral type */
-#define I3C_IRQS                                 { HSP_I3C_IRQn, WAKE_I3C_IRQn }
+#define I3C_IRQS                                 { HSP__I3C_IRQn, WAKE__I3C_IRQn }
 
 /* INPUTMUX - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3533,7 +3533,7 @@ typedef enum _xbar_output_signal
   #define ISI_BASE_PTRS                            { MEDIA__ISI }
 #endif
 /** Interrupt vectors for the ISI peripheral type */
-#define ISI_IRQS                                 { MEDIA_ISI_IRQn }
+#define ISI_IRQS                                 { MEDIA__ISI_IRQn }
 
 /* JPEGDEC - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3672,7 +3672,7 @@ typedef enum _xbar_output_signal
   #define LPDAC_BASE_PTRS                          { HSP__DAC }
 #endif
 /** Interrupt vectors for the LPDAC peripheral type */
-#define LPDAC_IRQS                               { HSP_DAC_IRQn }
+#define LPDAC_IRQS                               { HSP__DAC_IRQn }
 
 /* LPI2C - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3739,7 +3739,7 @@ typedef enum _xbar_output_signal
   #define LPI2C_BASE_PTRS                          { HSP__LPI2C_0, HSP__LPI2C_1, WAKE__LPI2C_0, WAKE__LPI2C_1 }
 #endif
 /** Interrupt vectors for the LPI2C peripheral type */
-#define LPI2C_IRQS                               { HSP_LPI2C0_IRQn, HSP_LPI2C1_IRQn, WAKE_LPI2C0_IRQn, WAKE_LPI2C1_IRQn }
+#define LPI2C_IRQS                               { HSP__LPI2C_0_IRQn, HSP__LPI2C_1_IRQn, WAKE__LPI2C_0_IRQn, WAKE__LPI2C_1_IRQn }
 
 /* LPIT - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3782,7 +3782,7 @@ typedef enum _xbar_output_signal
   #define LPIT_BASE_PTRS                           { HSP__LPIT_0, HSP__LPIT_1 }
 #endif
 /** Interrupt vectors for the LPIT peripheral type */
-#define LPIT_IRQS                                { { HSP_LPIT0_IRQn, HSP_LPIT0_IRQn, HSP_LPIT0_IRQn, HSP_LPIT0_IRQn }, { HSP_LPIT1_IRQn, HSP_LPIT1_IRQn, HSP_LPIT1_IRQn, HSP_LPIT1_IRQn } }
+#define LPIT_IRQS                                { { HSP__LPIT_0_IRQn, HSP__LPIT_0_IRQn, HSP__LPIT_0_IRQn, HSP__LPIT_0_IRQn }, { HSP__LPIT_1_IRQn, HSP__LPIT_1_IRQn, HSP__LPIT_1_IRQn, HSP__LPIT_1_IRQn } }
 
 /* LPSPI - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3873,7 +3873,7 @@ typedef enum _xbar_output_signal
   #define LPSPI_BASE_PTRS                          { HSP__LPSPI_0, HSP__LPSPI_1, HSP__LPSPI_2, HSP__LPSPI_3, HSP__LPSPI_4, WAKE__LPSPI }
 #endif
 /** Interrupt vectors for the LPSPI peripheral type */
-#define LPSPI_IRQS                               { HSP_LPSPI0_IRQn, HSP_LPSPI1_IRQn, HSP_LPSPI2_IRQn, HSP_LPSPI3_IRQn, HSP_LPSPI4_IRQn, WAKE_LPSPI_IRQn }
+#define LPSPI_IRQS                               { HSP__LPSPI_0_IRQn, HSP__LPSPI_1_IRQn, HSP__LPSPI_2_IRQn, HSP__LPSPI_3_IRQn, HSP__LPSPI_4_IRQn, WAKE__LPSPI_IRQn }
 
 /* LPTMR - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -3928,7 +3928,7 @@ typedef enum _xbar_output_signal
   #define LPTMR_BASE_PTRS                          { VBAT__LPTMR, WAKE__LPTMR_0, WAKE__LPTMR_1 }
 #endif
 /** Interrupt vectors for the LPTMR peripheral type */
-#define LPTMR_IRQS                               { VBAT_LPTMR_IRQn, WAKE_LPTMR0_IRQn, WAKE_LPTMR1_IRQn }
+#define LPTMR_IRQS                               { VBAT__LPTMR_IRQn, WAKE__LPTMR_0_IRQn, WAKE__LPTMR_1_IRQn }
 
 /* LPUART - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -4043,7 +4043,7 @@ typedef enum _xbar_output_signal
   #define LPUART_BASE_PTRS                         { HSP__LPUART_0, HSP__LPUART_1, HSP__LPUART_2, HSP__LPUART_3, HSP__LPUART_4, HSP__LPUART_5, WAKE__LPUART_0, WAKE__LPUART_1 }
 #endif
 /** Interrupt vectors for the LPUART peripheral type */
-#define LPUART_RX_TX_IRQS                        { HSP_LPUART0_IRQn, HSP_LPUART1_IRQn, HSP_LPUART2_IRQn, HSP_LPUART3_IRQn, HSP_LPUART4_IRQn, HSP_LPUART5_IRQn, WAKE_LPUART0_IRQn, WAKE_LPUART1_IRQn }
+#define LPUART_RX_TX_IRQS                        { HSP__LPUART_0_IRQn, HSP__LPUART_1_IRQn, HSP__LPUART_2_IRQn, HSP__LPUART_3_IRQn, HSP__LPUART_4_IRQn, HSP__LPUART_5_IRQn, WAKE__LPUART_0_IRQn, WAKE__LPUART_1_IRQn }
 
 /* MCM - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -4293,7 +4293,7 @@ typedef enum _xbar_output_signal
   #define MIPI_CSI2RX_BASE_PTRS                    { CSI2_RX_BASE }
 #endif
 /** Interrupt vectors for the MIPI_CSI2RX peripheral type */
-#define MIPI_CSI2RX_IRQS                         { MEDIA_MIPI_CSI_IRQn }
+#define MIPI_CSI2RX_IRQS                         { MEDIA__MIPI_CSI_IRQn }
 
 /* MMU - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -4324,7 +4324,7 @@ typedef enum _xbar_output_signal
   #define MMU_BASE_PTRS                            { MAIN__MMU }
 #endif
 /** Interrupt vectors for the MMU peripheral type */
-#define MMU_IRQS                                 { MAIN_MMU_IRQn }
+#define MMU_IRQS                                 { MAIN__MMU_IRQn }
 
 /* MODCON - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -4579,10 +4579,10 @@ typedef enum _xbar_output_signal
   #define PDM_BASE_PTRS                            { AUDIO__MICFIL, WAKE__MICFIL }
 #endif
 /** Interrupt vectors for the PDM peripheral type */
-#define PDM_Event_IRQS                           { AUDIO_PDM_EVENT_IRQn, WAKE_PDM_EVENT_IRQn }
-#define PDM_Error_IRQS                           { AUDIO_PDM_ERROR_IRQn, WAKE_PDM_ERROR_IRQn }
-#define PDM_HWVAD_Event_IRQS                     { NotAvail_IRQn, WAKE_PDM_HWVAD_EVENT_IRQn }
-#define PDM_HWVAD_Error_IRQS                     { NotAvail_IRQn, WAKE_PDM_HWVAD_ERROR_IRQn }
+#define PDM_Event_IRQS                           { AUDIO__MICFIL_EVENT_IRQn, WAKE__MICFIL_EVENT_IRQn }
+#define PDM_Error_IRQS                           { AUDIO__MICFIL_ERROR_IRQn, WAKE__MICFIL_ERROR_IRQn }
+#define PDM_HWVAD_Event_IRQS                     { NotAvail_IRQn, WAKE__MICFIL_HWVAD_EVENT_IRQn }
+#define PDM_HWVAD_Error_IRQS                     { NotAvail_IRQn, WAKE__MICFIL_HWVAD_ERROR_IRQn }
 
 /* PMU - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -4818,10 +4818,10 @@ typedef enum _xbar_output_signal
   #define PWM_BASE_PTRS                            { HSP__FLEXPWM_0, HSP__FLEXPWM_1, HSP__FLEXPWM_2, HSP__FLEXPWM_3 }
 #endif
 /** Interrupt vectors for the PWM peripheral type */
-#define PWM_CMP_IRQS                             { { HSP_EFLEXPWM0_CH0_IRQn, HSP_EFLEXPWM0_CH1_IRQn, HSP_EFLEXPWM0_CH2_IRQn, HSP_EFLEXPWM0_CH3_IRQn }, { HSP_EFLEXPWM1_CH0_IRQn, HSP_EFLEXPWM1_CH1_IRQn, HSP_EFLEXPWM1_CH2_IRQn, HSP_EFLEXPWM1_CH3_IRQn }, { HSP_EFLEXPWM2_CH0_IRQn, HSP_EFLEXPWM2_CH1_IRQn, HSP_EFLEXPWM2_CH2_IRQn, HSP_EFLEXPWM2_CH3_IRQn }, { HSP_EFLEXPWM3_CH0_IRQn, HSP_EFLEXPWM3_CH1_IRQn, HSP_EFLEXPWM3_CH2_IRQn, HSP_EFLEXPWM3_CH3_IRQn } }
-#define PWM_RELOAD_IRQS                          { { HSP_EFLEXPWM0_CH0_IRQn, HSP_EFLEXPWM0_CH1_IRQn, HSP_EFLEXPWM0_CH2_IRQn, HSP_EFLEXPWM0_CH3_IRQn }, { HSP_EFLEXPWM1_CH0_IRQn, HSP_EFLEXPWM1_CH1_IRQn, HSP_EFLEXPWM1_CH2_IRQn, HSP_EFLEXPWM1_CH3_IRQn }, { HSP_EFLEXPWM2_CH0_IRQn, HSP_EFLEXPWM2_CH1_IRQn, HSP_EFLEXPWM2_CH2_IRQn, HSP_EFLEXPWM2_CH3_IRQn }, { HSP_EFLEXPWM3_CH0_IRQn, HSP_EFLEXPWM3_CH1_IRQn, HSP_EFLEXPWM3_CH2_IRQn, HSP_EFLEXPWM3_CH3_IRQn } }
-#define PWM_CAPTURE_IRQS                         { { HSP_EFLEXPWM0_CH0_IRQn, HSP_EFLEXPWM0_CH1_IRQn, HSP_EFLEXPWM0_CH2_IRQn, HSP_EFLEXPWM0_CH3_IRQn }, { HSP_EFLEXPWM1_CH0_IRQn, HSP_EFLEXPWM1_CH1_IRQn, HSP_EFLEXPWM1_CH2_IRQn, HSP_EFLEXPWM1_CH3_IRQn }, { HSP_EFLEXPWM2_CH0_IRQn, HSP_EFLEXPWM2_CH1_IRQn, HSP_EFLEXPWM2_CH2_IRQn, HSP_EFLEXPWM2_CH3_IRQn }, { HSP_EFLEXPWM3_CH0_IRQn, HSP_EFLEXPWM3_CH1_IRQn, HSP_EFLEXPWM3_CH2_IRQn, HSP_EFLEXPWM3_CH3_IRQn } }
-#define PWM_FAULT_IRQS                           { HSP_EFLEXPWM0_ERROR_IRQn, HSP_EFLEXPWM1_ERROR_IRQn, HSP_EFLEXPWM2_ERROR_IRQn, HSP_EFLEXPWM3_ERROR_IRQn }
+#define PWM_CMP_IRQS                             { { HSP__EFLEXPWM_0_CH0_IRQn, HSP__EFLEXPWM_0_CH1_IRQn, HSP__EFLEXPWM_0_CH2_IRQn, HSP__EFLEXPWM_0_CH3_IRQn }, { HSP__EFLEXPWM_1_CH0_IRQn, HSP__EFLEXPWM_1_CH1_IRQn, HSP__EFLEXPWM_1_CH2_IRQn, HSP__EFLEXPWM_1_CH3_IRQn }, { HSP__EFLEXPWM_2_CH0_IRQn, HSP__EFLEXPWM_2_CH1_IRQn, HSP__EFLEXPWM_2_CH2_IRQn, HSP__EFLEXPWM_2_CH3_IRQn }, { HSP__EFLEXPWM_3_CH0_IRQn, HSP__EFLEXPWM_3_CH1_IRQn, HSP__EFLEXPWM_3_CH2_IRQn, HSP__EFLEXPWM_3_CH3_IRQn } }
+#define PWM_RELOAD_IRQS                          { { HSP__EFLEXPWM_0_CH0_IRQn, HSP__EFLEXPWM_0_CH1_IRQn, HSP__EFLEXPWM_0_CH2_IRQn, HSP__EFLEXPWM_0_CH3_IRQn }, { HSP__EFLEXPWM_1_CH0_IRQn, HSP__EFLEXPWM_1_CH1_IRQn, HSP__EFLEXPWM_1_CH2_IRQn, HSP__EFLEXPWM_1_CH3_IRQn }, { HSP__EFLEXPWM_2_CH0_IRQn, HSP__EFLEXPWM_2_CH1_IRQn, HSP__EFLEXPWM_2_CH2_IRQn, HSP__EFLEXPWM_2_CH3_IRQn }, { HSP__EFLEXPWM_3_CH0_IRQn, HSP__EFLEXPWM_3_CH1_IRQn, HSP__EFLEXPWM_3_CH2_IRQn, HSP__EFLEXPWM_3_CH3_IRQn } }
+#define PWM_CAPTURE_IRQS                         { { HSP__EFLEXPWM_0_CH0_IRQn, HSP__EFLEXPWM_0_CH1_IRQn, HSP__EFLEXPWM_0_CH2_IRQn, HSP__EFLEXPWM_0_CH3_IRQn }, { HSP__EFLEXPWM_1_CH0_IRQn, HSP__EFLEXPWM_1_CH1_IRQn, HSP__EFLEXPWM_1_CH2_IRQn, HSP__EFLEXPWM_1_CH3_IRQn }, { HSP__EFLEXPWM_2_CH0_IRQn, HSP__EFLEXPWM_2_CH1_IRQn, HSP__EFLEXPWM_2_CH2_IRQn, HSP__EFLEXPWM_2_CH3_IRQn }, { HSP__EFLEXPWM_3_CH0_IRQn, HSP__EFLEXPWM_3_CH1_IRQn, HSP__EFLEXPWM_3_CH2_IRQn, HSP__EFLEXPWM_3_CH3_IRQn } }
+#define PWM_FAULT_IRQS                           { HSP__EFLEXPWM_0_ERROR_IRQn, HSP__EFLEXPWM_1_ERROR_IRQn, HSP__EFLEXPWM_2_ERROR_IRQn, HSP__EFLEXPWM_3_ERROR_IRQn }
 
 /* REFORMATTER - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -4939,7 +4939,7 @@ typedef enum _xbar_output_signal
   #define RTC_BASE_PTRS                            { VBAT__RTC }
 #endif
 /** Interrupt vectors for the RTC peripheral type */
-#define RTC_IRQS                                 { VBAT_RTC_IRQn }
+#define RTC_IRQS                                 { VBAT__RTC_IRQn }
 
 /* S3MU - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -5023,7 +5023,7 @@ typedef enum _xbar_output_signal
   #define SINC_BASE_PTRS                           { HSP__SINC_0, HSP__SINC_1 }
 #endif
 /** Interrupt vectors for the SINC peripheral type */
-#define SINC_IRQS                                { { HSP_SINC0_CH0_IRQn, HSP_SINC0_CH1_IRQn, HSP_SINC0_CH2_IRQn, HSP_SINC0_CH3_IRQn }, { HSP_SINC1_CH0_IRQn, HSP_SINC1_CH1_IRQn, HSP_SINC1_CH2_IRQn, HSP_SINC1_CH3_IRQn } }
+#define SINC_IRQS                                { { HSP__SINC_0_CH0_IRQn, HSP__SINC_0_CH1_IRQn, HSP__SINC_0_CH2_IRQn, HSP__SINC_0_CH3_IRQn }, { HSP__SINC_1_CH0_IRQn, HSP__SINC_1_CH1_IRQn, HSP__SINC_1_CH2_IRQn, HSP__SINC_1_CH3_IRQn } }
 
 /* SRAM - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -5136,7 +5136,7 @@ typedef enum _xbar_output_signal
   #define STM_BASE_PTRS                            { HSP__STM }
 #endif
 /** Interrupt vectors for the STM peripheral type */
-#define STM_IRQS                                 { HSP_STM_IRQn }
+#define STM_IRQS                                 { HSP__STM_IRQn }
 
 /* SWT - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -5179,7 +5179,7 @@ typedef enum _xbar_output_signal
   #define SWT_BASE_PTRS                            { WAKE__SWT_0, WAKE__SWT_1 }
 #endif
 /** Interrupt vectors for the SWT peripheral type */
-#define SWT_IRQS                                 { WAKE_SWT0_IRQn, WAKE_SWT1_IRQn }
+#define SWT_IRQS                                 { WAKE__SWT_0_IRQn, WAKE__SWT_1_IRQn }
 
 /* TENBASET_PHY - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -5316,7 +5316,7 @@ typedef enum _xbar_output_signal
   #define TMR_BASE_PTRS                            { HSP__QTMR_0, HSP__QTMR_1, HSP__QTMR_2, HSP__QTMR_3 }
 #endif
 /** Interrupt vectors for the TMR peripheral type */
-#define TMR_IRQS                                 { HSP_QTMR0_IRQn, HSP_QTMR1_IRQn, HSP_QTMR2_IRQn, HSP_QTMR3_IRQn }
+#define TMR_IRQS                                 { HSP__QTMR_0_IRQn, HSP__QTMR_1_IRQn, HSP__QTMR_2_IRQn, HSP__QTMR_3_IRQn }
 
 /* TPM - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -5431,7 +5431,7 @@ typedef enum _xbar_output_signal
   #define TPM_BASE_PTRS                            { HSP__TPM_0, HSP__TPM_1, HSP__TPM_2, HSP__TPM_3, WAKE__TPM_0, WAKE__TPM_1, WAKE__TPM_2, WAKE__TPM_3 }
 #endif
 /** Interrupt vectors for the TPM peripheral type */
-#define TPM_IRQS                                 { HSP_QTPM0_IRQn, HSP_QTPM1_IRQn, HSP_QTPM2_IRQn, HSP_QTPM3_IRQn, WAKE_QTPM0_IRQn, WAKE_QTPM1_IRQn, WAKE_QTPM2_IRQn, WAKE_QTPM3_IRQn }
+#define TPM_IRQS                                 { HSP__QTPM_0_IRQn, HSP__QTPM_1_IRQn, HSP__QTPM_2_IRQn, HSP__QTPM_3_IRQn, WAKE__QTPM_0_IRQn, WAKE__QTPM_1_IRQn, WAKE__QTPM_2_IRQn, WAKE__QTPM_3_IRQn }
 
 /* TRDC - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -5510,7 +5510,7 @@ typedef enum _xbar_output_signal
   #define TRDC_BASE_PTRS                           { AUDIO__TRDC, COMM__TRDC, MAIN__TRDC, MEDIA__TRDC, WAKE__TRDC }
 #endif
 /** Interrupt vectors for the TRDC peripheral type */
-#define TRDC_IRQS                                { AUDIO_TRDC_IRQn, COMM_TRDC_IRQn, MAIN_TRDC_IRQn, MEDIA_TRDC_IRQn, WAKE_TRDC_IRQn }
+#define TRDC_IRQS                                { AUDIO__TRDC_MGR_IRQn, COMM__TRDC_MGR_IRQn, MAIN__TRDC_MGR_IRQn, MEDIA__TRDC_MGR_IRQn, WAKE__TRDC_MGR_IRQn }
 
 /* TRDC_CMPT - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -5623,7 +5623,7 @@ typedef enum _xbar_output_signal
   #define USB_BASE_PTRS                            { COMM__USBFS }
 #endif
 /** Interrupt vectors for the USB peripheral type */
-#define USB_IRQS                                 { COMM_USB1_IRQn }
+#define USB_IRQS                                 { COMM__USBFS_IRQn }
 /* Backward compatibility */
 #define USBFS_IRQS                               USB_IRQS
 #define USBFS_IRQHandler                         COMM_USB1_IRQHandler
@@ -5658,7 +5658,7 @@ typedef enum _xbar_output_signal
   #define USBHS_BASE_PTRS                          { COMM__USBC }
 #endif
 /** Interrupt vectors for the USBHS peripheral type */
-#define USBHS_IRQS                               { COMM_USB0_IRQn }
+#define USBHS_IRQS                               { COMM__USBHS_IRQn }
 
 /* USBHSDCD - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -5793,7 +5793,7 @@ typedef enum _xbar_output_signal
   #define USBPHY_BASE_PTRS                         { COMM__USBPHY }
 #endif
 /** Interrupt vectors for the USBPHY peripheral type */
-#define USBPHY_IRQS                              { COMM_USBPHY_IRQn }
+#define USBPHY_IRQS                              { COMM__USBPHY_IRQn }
 /* Backward compatibility */
 #define USBPHY_TX_TXCAL45DM_MASK            USBPHY_TX_TXCAL45DN_MASK
 #define USBPHY_TX_TXCAL45DM_SHIFT           USBPHY_TX_TXCAL45DN_SHIFT
@@ -5849,7 +5849,7 @@ typedef enum _xbar_output_signal
   #define USDHC_BASE_PTRS                          { COMM__USDHC_0, COMM__USDHC_1 }
 #endif
 /** Interrupt vectors for the USDHC peripheral type */
-#define USDHC_IRQS                               { COMM_USDHC0_IRQn, COMM_USDHC1_IRQn }
+#define USDHC_IRQS                               { COMM__USDHC_0_IRQn, COMM__USDHC_1_IRQn }
 
 /* VBATCON - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
@@ -6066,7 +6066,7 @@ typedef enum _xbar_output_signal
   #define XSPI_BASE_PTRS                           { MAIN__XSPI_0, MAIN__XSPI_1 }
 #endif
 /** Interrupt vectors for the XSPI peripheral type */
-#define XSPI_IRQS                                { MAIN_XSPI0_IRQn, MAIN_XSPI1_IRQn }
+#define XSPI_IRQS                                { MAIN__XSPI_0_IRQn, MAIN__XSPI_1_IRQn }
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
   /* XSPI AMBA address. */
   #define XSPI0_AMBA_BASE      (0x70000000u)
