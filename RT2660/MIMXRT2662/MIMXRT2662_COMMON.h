@@ -4724,67 +4724,67 @@ typedef enum _xbar_output_signal
 
 /* PWM - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral HSP__FLEXPWM_0 base address */
-  #define HSP__FLEXPWM_0_BASE                      (0x52080000u)
-  /** Peripheral HSP__FLEXPWM_0 base address */
-  #define HSP__FLEXPWM_0_BASE_NS                   (0x42080000u)
-  /** Peripheral HSP__FLEXPWM_0 base pointer */
-  #define HSP__FLEXPWM_0                           ((PWM_Type *)HSP__FLEXPWM_0_BASE)
-  /** Peripheral HSP__FLEXPWM_0 base pointer */
-  #define HSP__FLEXPWM_0_NS                        ((PWM_Type *)HSP__FLEXPWM_0_BASE_NS)
-  /** Peripheral HSP__FLEXPWM_1 base address */
-  #define HSP__FLEXPWM_1_BASE                      (0x52090000u)
-  /** Peripheral HSP__FLEXPWM_1 base address */
-  #define HSP__FLEXPWM_1_BASE_NS                   (0x42090000u)
-  /** Peripheral HSP__FLEXPWM_1 base pointer */
-  #define HSP__FLEXPWM_1                           ((PWM_Type *)HSP__FLEXPWM_1_BASE)
-  /** Peripheral HSP__FLEXPWM_1 base pointer */
-  #define HSP__FLEXPWM_1_NS                        ((PWM_Type *)HSP__FLEXPWM_1_BASE_NS)
-  /** Peripheral HSP__FLEXPWM_2 base address */
-  #define HSP__FLEXPWM_2_BASE                      (0x52870000u)
-  /** Peripheral HSP__FLEXPWM_2 base address */
-  #define HSP__FLEXPWM_2_BASE_NS                   (0x42870000u)
-  /** Peripheral HSP__FLEXPWM_2 base pointer */
-  #define HSP__FLEXPWM_2                           ((PWM_Type *)HSP__FLEXPWM_2_BASE)
-  /** Peripheral HSP__FLEXPWM_2 base pointer */
-  #define HSP__FLEXPWM_2_NS                        ((PWM_Type *)HSP__FLEXPWM_2_BASE_NS)
-  /** Peripheral HSP__FLEXPWM_3 base address */
-  #define HSP__FLEXPWM_3_BASE                      (0x52880000u)
-  /** Peripheral HSP__FLEXPWM_3 base address */
-  #define HSP__FLEXPWM_3_BASE_NS                   (0x42880000u)
-  /** Peripheral HSP__FLEXPWM_3 base pointer */
-  #define HSP__FLEXPWM_3                           ((PWM_Type *)HSP__FLEXPWM_3_BASE)
-  /** Peripheral HSP__FLEXPWM_3 base pointer */
-  #define HSP__FLEXPWM_3_NS                        ((PWM_Type *)HSP__FLEXPWM_3_BASE_NS)
+  /** Peripheral HSP__EFLEXPWM_0 base address */
+  #define HSP__EFLEXPWM_0_BASE                     (0x52080000u)
+  /** Peripheral HSP__EFLEXPWM_0 base address */
+  #define HSP__EFLEXPWM_0_BASE_NS                  (0x42080000u)
+  /** Peripheral HSP__EFLEXPWM_0 base pointer */
+  #define HSP__EFLEXPWM_0                          ((PWM_Type *)HSP__EFLEXPWM_0_BASE)
+  /** Peripheral HSP__EFLEXPWM_0 base pointer */
+  #define HSP__EFLEXPWM_0_NS                       ((PWM_Type *)HSP__EFLEXPWM_0_BASE_NS)
+  /** Peripheral HSP__EFLEXPWM_1 base address */
+  #define HSP__EFLEXPWM_1_BASE                     (0x52090000u)
+  /** Peripheral HSP__EFLEXPWM_1 base address */
+  #define HSP__EFLEXPWM_1_BASE_NS                  (0x42090000u)
+  /** Peripheral HSP__EFLEXPWM_1 base pointer */
+  #define HSP__EFLEXPWM_1                          ((PWM_Type *)HSP__EFLEXPWM_1_BASE)
+  /** Peripheral HSP__EFLEXPWM_1 base pointer */
+  #define HSP__EFLEXPWM_1_NS                       ((PWM_Type *)HSP__EFLEXPWM_1_BASE_NS)
+  /** Peripheral HSP__EFLEXPWM_2 base address */
+  #define HSP__EFLEXPWM_2_BASE                     (0x52870000u)
+  /** Peripheral HSP__EFLEXPWM_2 base address */
+  #define HSP__EFLEXPWM_2_BASE_NS                  (0x42870000u)
+  /** Peripheral HSP__EFLEXPWM_2 base pointer */
+  #define HSP__EFLEXPWM_2                          ((PWM_Type *)HSP__EFLEXPWM_2_BASE)
+  /** Peripheral HSP__EFLEXPWM_2 base pointer */
+  #define HSP__EFLEXPWM_2_NS                       ((PWM_Type *)HSP__EFLEXPWM_2_BASE_NS)
+  /** Peripheral HSP__EFLEXPWM_3 base address */
+  #define HSP__EFLEXPWM_3_BASE                     (0x52880000u)
+  /** Peripheral HSP__EFLEXPWM_3 base address */
+  #define HSP__EFLEXPWM_3_BASE_NS                  (0x42880000u)
+  /** Peripheral HSP__EFLEXPWM_3 base pointer */
+  #define HSP__EFLEXPWM_3                          ((PWM_Type *)HSP__EFLEXPWM_3_BASE)
+  /** Peripheral HSP__EFLEXPWM_3 base pointer */
+  #define HSP__EFLEXPWM_3_NS                       ((PWM_Type *)HSP__EFLEXPWM_3_BASE_NS)
   /** Array initializer of PWM peripheral base addresses */
-  #define PWM_BASE_ADDRS                           { HSP__FLEXPWM_0_BASE, HSP__FLEXPWM_1_BASE, HSP__FLEXPWM_2_BASE, HSP__FLEXPWM_3_BASE }
+  #define PWM_BASE_ADDRS                           { HSP__EFLEXPWM_0_BASE, HSP__EFLEXPWM_1_BASE, HSP__EFLEXPWM_2_BASE, HSP__EFLEXPWM_3_BASE }
   /** Array initializer of PWM peripheral base pointers */
-  #define PWM_BASE_PTRS                            { HSP__FLEXPWM_0, HSP__FLEXPWM_1, HSP__FLEXPWM_2, HSP__FLEXPWM_3 }
+  #define PWM_BASE_PTRS                            { HSP__EFLEXPWM_0, HSP__EFLEXPWM_1, HSP__EFLEXPWM_2, HSP__EFLEXPWM_3 }
   /** Array initializer of PWM peripheral base addresses */
-  #define PWM_BASE_ADDRS_NS                        { HSP__FLEXPWM_0_BASE_NS, HSP__FLEXPWM_1_BASE_NS, HSP__FLEXPWM_2_BASE_NS, HSP__FLEXPWM_3_BASE_NS }
+  #define PWM_BASE_ADDRS_NS                        { HSP__EFLEXPWM_0_BASE_NS, HSP__EFLEXPWM_1_BASE_NS, HSP__EFLEXPWM_2_BASE_NS, HSP__EFLEXPWM_3_BASE_NS }
   /** Array initializer of PWM peripheral base pointers */
-  #define PWM_BASE_PTRS_NS                         { HSP__FLEXPWM_0_NS, HSP__FLEXPWM_1_NS, HSP__FLEXPWM_2_NS, HSP__FLEXPWM_3_NS }
+  #define PWM_BASE_PTRS_NS                         { HSP__EFLEXPWM_0_NS, HSP__EFLEXPWM_1_NS, HSP__EFLEXPWM_2_NS, HSP__EFLEXPWM_3_NS }
 #else
-  /** Peripheral HSP__FLEXPWM_0 base address */
-  #define HSP__FLEXPWM_0_BASE                      (0x42080000u)
-  /** Peripheral HSP__FLEXPWM_0 base pointer */
-  #define HSP__FLEXPWM_0                           ((PWM_Type *)HSP__FLEXPWM_0_BASE)
-  /** Peripheral HSP__FLEXPWM_1 base address */
-  #define HSP__FLEXPWM_1_BASE                      (0x42090000u)
-  /** Peripheral HSP__FLEXPWM_1 base pointer */
-  #define HSP__FLEXPWM_1                           ((PWM_Type *)HSP__FLEXPWM_1_BASE)
-  /** Peripheral HSP__FLEXPWM_2 base address */
-  #define HSP__FLEXPWM_2_BASE                      (0x42870000u)
-  /** Peripheral HSP__FLEXPWM_2 base pointer */
-  #define HSP__FLEXPWM_2                           ((PWM_Type *)HSP__FLEXPWM_2_BASE)
-  /** Peripheral HSP__FLEXPWM_3 base address */
-  #define HSP__FLEXPWM_3_BASE                      (0x42880000u)
-  /** Peripheral HSP__FLEXPWM_3 base pointer */
-  #define HSP__FLEXPWM_3                           ((PWM_Type *)HSP__FLEXPWM_3_BASE)
+  /** Peripheral HSP__EFLEXPWM_0 base address */
+  #define HSP__EFLEXPWM_0_BASE                     (0x42080000u)
+  /** Peripheral HSP__EFLEXPWM_0 base pointer */
+  #define HSP__EFLEXPWM_0                          ((PWM_Type *)HSP__EFLEXPWM_0_BASE)
+  /** Peripheral HSP__EFLEXPWM_1 base address */
+  #define HSP__EFLEXPWM_1_BASE                     (0x42090000u)
+  /** Peripheral HSP__EFLEXPWM_1 base pointer */
+  #define HSP__EFLEXPWM_1                          ((PWM_Type *)HSP__EFLEXPWM_1_BASE)
+  /** Peripheral HSP__EFLEXPWM_2 base address */
+  #define HSP__EFLEXPWM_2_BASE                     (0x42870000u)
+  /** Peripheral HSP__EFLEXPWM_2 base pointer */
+  #define HSP__EFLEXPWM_2                          ((PWM_Type *)HSP__EFLEXPWM_2_BASE)
+  /** Peripheral HSP__EFLEXPWM_3 base address */
+  #define HSP__EFLEXPWM_3_BASE                     (0x42880000u)
+  /** Peripheral HSP__EFLEXPWM_3 base pointer */
+  #define HSP__EFLEXPWM_3                          ((PWM_Type *)HSP__EFLEXPWM_3_BASE)
   /** Array initializer of PWM peripheral base addresses */
-  #define PWM_BASE_ADDRS                           { HSP__FLEXPWM_0_BASE, HSP__FLEXPWM_1_BASE, HSP__FLEXPWM_2_BASE, HSP__FLEXPWM_3_BASE }
+  #define PWM_BASE_ADDRS                           { HSP__EFLEXPWM_0_BASE, HSP__EFLEXPWM_1_BASE, HSP__EFLEXPWM_2_BASE, HSP__EFLEXPWM_3_BASE }
   /** Array initializer of PWM peripheral base pointers */
-  #define PWM_BASE_PTRS                            { HSP__FLEXPWM_0, HSP__FLEXPWM_1, HSP__FLEXPWM_2, HSP__FLEXPWM_3 }
+  #define PWM_BASE_PTRS                            { HSP__EFLEXPWM_0, HSP__EFLEXPWM_1, HSP__EFLEXPWM_2, HSP__EFLEXPWM_3 }
 #endif
 /** Interrupt vectors for the PWM peripheral type */
 #define PWM_CMP_IRQS                             { { HSP__EFLEXPWM_0_CH0_IRQn, HSP__EFLEXPWM_0_CH1_IRQn, HSP__EFLEXPWM_0_CH2_IRQn, HSP__EFLEXPWM_0_CH3_IRQn }, { HSP__EFLEXPWM_1_CH0_IRQn, HSP__EFLEXPWM_1_CH1_IRQn, HSP__EFLEXPWM_1_CH2_IRQn, HSP__EFLEXPWM_1_CH3_IRQn }, { HSP__EFLEXPWM_2_CH0_IRQn, HSP__EFLEXPWM_2_CH1_IRQn, HSP__EFLEXPWM_2_CH2_IRQn, HSP__EFLEXPWM_2_CH3_IRQn }, { HSP__EFLEXPWM_3_CH0_IRQn, HSP__EFLEXPWM_3_CH1_IRQn, HSP__EFLEXPWM_3_CH2_IRQn, HSP__EFLEXPWM_3_CH3_IRQn } }
@@ -5289,225 +5289,225 @@ typedef enum _xbar_output_signal
 
 /* TPM - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral HSP__TPM_0 base address */
-  #define HSP__TPM_0_BASE                          (0x520A0000u)
-  /** Peripheral HSP__TPM_0 base address */
-  #define HSP__TPM_0_BASE_NS                       (0x420A0000u)
-  /** Peripheral HSP__TPM_0 base pointer */
-  #define HSP__TPM_0                               ((TPM_Type *)HSP__TPM_0_BASE)
-  /** Peripheral HSP__TPM_0 base pointer */
-  #define HSP__TPM_0_NS                            ((TPM_Type *)HSP__TPM_0_BASE_NS)
-  /** Peripheral HSP__TPM_1 base address */
-  #define HSP__TPM_1_BASE                          (0x520A4000u)
-  /** Peripheral HSP__TPM_1 base address */
-  #define HSP__TPM_1_BASE_NS                       (0x420A4000u)
-  /** Peripheral HSP__TPM_1 base pointer */
-  #define HSP__TPM_1                               ((TPM_Type *)HSP__TPM_1_BASE)
-  /** Peripheral HSP__TPM_1 base pointer */
-  #define HSP__TPM_1_NS                            ((TPM_Type *)HSP__TPM_1_BASE_NS)
-  /** Peripheral HSP__TPM_2 base address */
-  #define HSP__TPM_2_BASE                          (0x520A8000u)
-  /** Peripheral HSP__TPM_2 base address */
-  #define HSP__TPM_2_BASE_NS                       (0x420A8000u)
-  /** Peripheral HSP__TPM_2 base pointer */
-  #define HSP__TPM_2                               ((TPM_Type *)HSP__TPM_2_BASE)
-  /** Peripheral HSP__TPM_2 base pointer */
-  #define HSP__TPM_2_NS                            ((TPM_Type *)HSP__TPM_2_BASE_NS)
-  /** Peripheral HSP__TPM_3 base address */
-  #define HSP__TPM_3_BASE                          (0x520AC000u)
-  /** Peripheral HSP__TPM_3 base address */
-  #define HSP__TPM_3_BASE_NS                       (0x420AC000u)
-  /** Peripheral HSP__TPM_3 base pointer */
-  #define HSP__TPM_3                               ((TPM_Type *)HSP__TPM_3_BASE)
-  /** Peripheral HSP__TPM_3 base pointer */
-  #define HSP__TPM_3_NS                            ((TPM_Type *)HSP__TPM_3_BASE_NS)
-  /** Peripheral WAKE__TPM_0 base address */
-  #define WAKE__TPM_0_BASE                         (0x56150000u)
-  /** Peripheral WAKE__TPM_0 base address */
-  #define WAKE__TPM_0_BASE_NS                      (0x46150000u)
-  /** Peripheral WAKE__TPM_0 base pointer */
-  #define WAKE__TPM_0                              ((TPM_Type *)WAKE__TPM_0_BASE)
-  /** Peripheral WAKE__TPM_0 base pointer */
-  #define WAKE__TPM_0_NS                           ((TPM_Type *)WAKE__TPM_0_BASE_NS)
-  /** Peripheral WAKE__TPM_1 base address */
-  #define WAKE__TPM_1_BASE                         (0x56154000u)
-  /** Peripheral WAKE__TPM_1 base address */
-  #define WAKE__TPM_1_BASE_NS                      (0x46154000u)
-  /** Peripheral WAKE__TPM_1 base pointer */
-  #define WAKE__TPM_1                              ((TPM_Type *)WAKE__TPM_1_BASE)
-  /** Peripheral WAKE__TPM_1 base pointer */
-  #define WAKE__TPM_1_NS                           ((TPM_Type *)WAKE__TPM_1_BASE_NS)
-  /** Peripheral WAKE__TPM_2 base address */
-  #define WAKE__TPM_2_BASE                         (0x56158000u)
-  /** Peripheral WAKE__TPM_2 base address */
-  #define WAKE__TPM_2_BASE_NS                      (0x46158000u)
-  /** Peripheral WAKE__TPM_2 base pointer */
-  #define WAKE__TPM_2                              ((TPM_Type *)WAKE__TPM_2_BASE)
-  /** Peripheral WAKE__TPM_2 base pointer */
-  #define WAKE__TPM_2_NS                           ((TPM_Type *)WAKE__TPM_2_BASE_NS)
-  /** Peripheral WAKE__TPM_3 base address */
-  #define WAKE__TPM_3_BASE                         (0x5615C000u)
-  /** Peripheral WAKE__TPM_3 base address */
-  #define WAKE__TPM_3_BASE_NS                      (0x4615C000u)
-  /** Peripheral WAKE__TPM_3 base pointer */
-  #define WAKE__TPM_3                              ((TPM_Type *)WAKE__TPM_3_BASE)
-  /** Peripheral WAKE__TPM_3 base pointer */
-  #define WAKE__TPM_3_NS                           ((TPM_Type *)WAKE__TPM_3_BASE_NS)
+  /** Peripheral HSP__QTPM_0 base address */
+  #define HSP__QTPM_0_BASE                         (0x520A0000u)
+  /** Peripheral HSP__QTPM_0 base address */
+  #define HSP__QTPM_0_BASE_NS                      (0x420A0000u)
+  /** Peripheral HSP__QTPM_0 base pointer */
+  #define HSP__QTPM_0                              ((TPM_Type *)HSP__QTPM_0_BASE)
+  /** Peripheral HSP__QTPM_0 base pointer */
+  #define HSP__QTPM_0_NS                           ((TPM_Type *)HSP__QTPM_0_BASE_NS)
+  /** Peripheral HSP__QTPM_1 base address */
+  #define HSP__QTPM_1_BASE                         (0x520A4000u)
+  /** Peripheral HSP__QTPM_1 base address */
+  #define HSP__QTPM_1_BASE_NS                      (0x420A4000u)
+  /** Peripheral HSP__QTPM_1 base pointer */
+  #define HSP__QTPM_1                              ((TPM_Type *)HSP__QTPM_1_BASE)
+  /** Peripheral HSP__QTPM_1 base pointer */
+  #define HSP__QTPM_1_NS                           ((TPM_Type *)HSP__QTPM_1_BASE_NS)
+  /** Peripheral HSP__QTPM_2 base address */
+  #define HSP__QTPM_2_BASE                         (0x520A8000u)
+  /** Peripheral HSP__QTPM_2 base address */
+  #define HSP__QTPM_2_BASE_NS                      (0x420A8000u)
+  /** Peripheral HSP__QTPM_2 base pointer */
+  #define HSP__QTPM_2                              ((TPM_Type *)HSP__QTPM_2_BASE)
+  /** Peripheral HSP__QTPM_2 base pointer */
+  #define HSP__QTPM_2_NS                           ((TPM_Type *)HSP__QTPM_2_BASE_NS)
+  /** Peripheral HSP__QTPM_3 base address */
+  #define HSP__QTPM_3_BASE                         (0x520AC000u)
+  /** Peripheral HSP__QTPM_3 base address */
+  #define HSP__QTPM_3_BASE_NS                      (0x420AC000u)
+  /** Peripheral HSP__QTPM_3 base pointer */
+  #define HSP__QTPM_3                              ((TPM_Type *)HSP__QTPM_3_BASE)
+  /** Peripheral HSP__QTPM_3 base pointer */
+  #define HSP__QTPM_3_NS                           ((TPM_Type *)HSP__QTPM_3_BASE_NS)
+  /** Peripheral WAKE__QTPM_0 base address */
+  #define WAKE__QTPM_0_BASE                        (0x56150000u)
+  /** Peripheral WAKE__QTPM_0 base address */
+  #define WAKE__QTPM_0_BASE_NS                     (0x46150000u)
+  /** Peripheral WAKE__QTPM_0 base pointer */
+  #define WAKE__QTPM_0                             ((TPM_Type *)WAKE__QTPM_0_BASE)
+  /** Peripheral WAKE__QTPM_0 base pointer */
+  #define WAKE__QTPM_0_NS                          ((TPM_Type *)WAKE__QTPM_0_BASE_NS)
+  /** Peripheral WAKE__QTPM_1 base address */
+  #define WAKE__QTPM_1_BASE                        (0x56154000u)
+  /** Peripheral WAKE__QTPM_1 base address */
+  #define WAKE__QTPM_1_BASE_NS                     (0x46154000u)
+  /** Peripheral WAKE__QTPM_1 base pointer */
+  #define WAKE__QTPM_1                             ((TPM_Type *)WAKE__QTPM_1_BASE)
+  /** Peripheral WAKE__QTPM_1 base pointer */
+  #define WAKE__QTPM_1_NS                          ((TPM_Type *)WAKE__QTPM_1_BASE_NS)
+  /** Peripheral WAKE__QTPM_2 base address */
+  #define WAKE__QTPM_2_BASE                        (0x56158000u)
+  /** Peripheral WAKE__QTPM_2 base address */
+  #define WAKE__QTPM_2_BASE_NS                     (0x46158000u)
+  /** Peripheral WAKE__QTPM_2 base pointer */
+  #define WAKE__QTPM_2                             ((TPM_Type *)WAKE__QTPM_2_BASE)
+  /** Peripheral WAKE__QTPM_2 base pointer */
+  #define WAKE__QTPM_2_NS                          ((TPM_Type *)WAKE__QTPM_2_BASE_NS)
+  /** Peripheral WAKE__QTPM_3 base address */
+  #define WAKE__QTPM_3_BASE                        (0x5615C000u)
+  /** Peripheral WAKE__QTPM_3 base address */
+  #define WAKE__QTPM_3_BASE_NS                     (0x4615C000u)
+  /** Peripheral WAKE__QTPM_3 base pointer */
+  #define WAKE__QTPM_3                             ((TPM_Type *)WAKE__QTPM_3_BASE)
+  /** Peripheral WAKE__QTPM_3 base pointer */
+  #define WAKE__QTPM_3_NS                          ((TPM_Type *)WAKE__QTPM_3_BASE_NS)
   /** Array initializer of TPM peripheral base addresses */
-  #define TPM_BASE_ADDRS                           { HSP__TPM_0_BASE, HSP__TPM_1_BASE, HSP__TPM_2_BASE, HSP__TPM_3_BASE, WAKE__TPM_0_BASE, WAKE__TPM_1_BASE, WAKE__TPM_2_BASE, WAKE__TPM_3_BASE }
+  #define TPM_BASE_ADDRS                           { HSP__QTPM_0_BASE, HSP__QTPM_1_BASE, HSP__QTPM_2_BASE, HSP__QTPM_3_BASE, WAKE__QTPM_0_BASE, WAKE__QTPM_1_BASE, WAKE__QTPM_2_BASE, WAKE__QTPM_3_BASE }
   /** Array initializer of TPM peripheral base pointers */
-  #define TPM_BASE_PTRS                            { HSP__TPM_0, HSP__TPM_1, HSP__TPM_2, HSP__TPM_3, WAKE__TPM_0, WAKE__TPM_1, WAKE__TPM_2, WAKE__TPM_3 }
+  #define TPM_BASE_PTRS                            { HSP__QTPM_0, HSP__QTPM_1, HSP__QTPM_2, HSP__QTPM_3, WAKE__QTPM_0, WAKE__QTPM_1, WAKE__QTPM_2, WAKE__QTPM_3 }
   /** Array initializer of TPM peripheral base addresses */
-  #define TPM_BASE_ADDRS_NS                        { HSP__TPM_0_BASE_NS, HSP__TPM_1_BASE_NS, HSP__TPM_2_BASE_NS, HSP__TPM_3_BASE_NS, WAKE__TPM_0_BASE_NS, WAKE__TPM_1_BASE_NS, WAKE__TPM_2_BASE_NS, WAKE__TPM_3_BASE_NS }
+  #define TPM_BASE_ADDRS_NS                        { HSP__QTPM_0_BASE_NS, HSP__QTPM_1_BASE_NS, HSP__QTPM_2_BASE_NS, HSP__QTPM_3_BASE_NS, WAKE__QTPM_0_BASE_NS, WAKE__QTPM_1_BASE_NS, WAKE__QTPM_2_BASE_NS, WAKE__QTPM_3_BASE_NS }
   /** Array initializer of TPM peripheral base pointers */
-  #define TPM_BASE_PTRS_NS                         { HSP__TPM_0_NS, HSP__TPM_1_NS, HSP__TPM_2_NS, HSP__TPM_3_NS, WAKE__TPM_0_NS, WAKE__TPM_1_NS, WAKE__TPM_2_NS, WAKE__TPM_3_NS }
+  #define TPM_BASE_PTRS_NS                         { HSP__QTPM_0_NS, HSP__QTPM_1_NS, HSP__QTPM_2_NS, HSP__QTPM_3_NS, WAKE__QTPM_0_NS, WAKE__QTPM_1_NS, WAKE__QTPM_2_NS, WAKE__QTPM_3_NS }
 #else
-  /** Peripheral HSP__TPM_0 base address */
-  #define HSP__TPM_0_BASE                          (0x420A0000u)
-  /** Peripheral HSP__TPM_0 base pointer */
-  #define HSP__TPM_0                               ((TPM_Type *)HSP__TPM_0_BASE)
-  /** Peripheral HSP__TPM_1 base address */
-  #define HSP__TPM_1_BASE                          (0x420A4000u)
-  /** Peripheral HSP__TPM_1 base pointer */
-  #define HSP__TPM_1                               ((TPM_Type *)HSP__TPM_1_BASE)
-  /** Peripheral HSP__TPM_2 base address */
-  #define HSP__TPM_2_BASE                          (0x420A8000u)
-  /** Peripheral HSP__TPM_2 base pointer */
-  #define HSP__TPM_2                               ((TPM_Type *)HSP__TPM_2_BASE)
-  /** Peripheral HSP__TPM_3 base address */
-  #define HSP__TPM_3_BASE                          (0x420AC000u)
-  /** Peripheral HSP__TPM_3 base pointer */
-  #define HSP__TPM_3                               ((TPM_Type *)HSP__TPM_3_BASE)
-  /** Peripheral WAKE__TPM_0 base address */
-  #define WAKE__TPM_0_BASE                         (0x46150000u)
-  /** Peripheral WAKE__TPM_0 base pointer */
-  #define WAKE__TPM_0                              ((TPM_Type *)WAKE__TPM_0_BASE)
-  /** Peripheral WAKE__TPM_1 base address */
-  #define WAKE__TPM_1_BASE                         (0x46154000u)
-  /** Peripheral WAKE__TPM_1 base pointer */
-  #define WAKE__TPM_1                              ((TPM_Type *)WAKE__TPM_1_BASE)
-  /** Peripheral WAKE__TPM_2 base address */
-  #define WAKE__TPM_2_BASE                         (0x46158000u)
-  /** Peripheral WAKE__TPM_2 base pointer */
-  #define WAKE__TPM_2                              ((TPM_Type *)WAKE__TPM_2_BASE)
-  /** Peripheral WAKE__TPM_3 base address */
-  #define WAKE__TPM_3_BASE                         (0x4615C000u)
-  /** Peripheral WAKE__TPM_3 base pointer */
-  #define WAKE__TPM_3                              ((TPM_Type *)WAKE__TPM_3_BASE)
+  /** Peripheral HSP__QTPM_0 base address */
+  #define HSP__QTPM_0_BASE                         (0x420A0000u)
+  /** Peripheral HSP__QTPM_0 base pointer */
+  #define HSP__QTPM_0                              ((TPM_Type *)HSP__QTPM_0_BASE)
+  /** Peripheral HSP__QTPM_1 base address */
+  #define HSP__QTPM_1_BASE                         (0x420A4000u)
+  /** Peripheral HSP__QTPM_1 base pointer */
+  #define HSP__QTPM_1                              ((TPM_Type *)HSP__QTPM_1_BASE)
+  /** Peripheral HSP__QTPM_2 base address */
+  #define HSP__QTPM_2_BASE                         (0x420A8000u)
+  /** Peripheral HSP__QTPM_2 base pointer */
+  #define HSP__QTPM_2                              ((TPM_Type *)HSP__QTPM_2_BASE)
+  /** Peripheral HSP__QTPM_3 base address */
+  #define HSP__QTPM_3_BASE                         (0x420AC000u)
+  /** Peripheral HSP__QTPM_3 base pointer */
+  #define HSP__QTPM_3                              ((TPM_Type *)HSP__QTPM_3_BASE)
+  /** Peripheral WAKE__QTPM_0 base address */
+  #define WAKE__QTPM_0_BASE                        (0x46150000u)
+  /** Peripheral WAKE__QTPM_0 base pointer */
+  #define WAKE__QTPM_0                             ((TPM_Type *)WAKE__QTPM_0_BASE)
+  /** Peripheral WAKE__QTPM_1 base address */
+  #define WAKE__QTPM_1_BASE                        (0x46154000u)
+  /** Peripheral WAKE__QTPM_1 base pointer */
+  #define WAKE__QTPM_1                             ((TPM_Type *)WAKE__QTPM_1_BASE)
+  /** Peripheral WAKE__QTPM_2 base address */
+  #define WAKE__QTPM_2_BASE                        (0x46158000u)
+  /** Peripheral WAKE__QTPM_2 base pointer */
+  #define WAKE__QTPM_2                             ((TPM_Type *)WAKE__QTPM_2_BASE)
+  /** Peripheral WAKE__QTPM_3 base address */
+  #define WAKE__QTPM_3_BASE                        (0x4615C000u)
+  /** Peripheral WAKE__QTPM_3 base pointer */
+  #define WAKE__QTPM_3                             ((TPM_Type *)WAKE__QTPM_3_BASE)
   /** Array initializer of TPM peripheral base addresses */
-  #define TPM_BASE_ADDRS                           { HSP__TPM_0_BASE, HSP__TPM_1_BASE, HSP__TPM_2_BASE, HSP__TPM_3_BASE, WAKE__TPM_0_BASE, WAKE__TPM_1_BASE, WAKE__TPM_2_BASE, WAKE__TPM_3_BASE }
+  #define TPM_BASE_ADDRS                           { HSP__QTPM_0_BASE, HSP__QTPM_1_BASE, HSP__QTPM_2_BASE, HSP__QTPM_3_BASE, WAKE__QTPM_0_BASE, WAKE__QTPM_1_BASE, WAKE__QTPM_2_BASE, WAKE__QTPM_3_BASE }
   /** Array initializer of TPM peripheral base pointers */
-  #define TPM_BASE_PTRS                            { HSP__TPM_0, HSP__TPM_1, HSP__TPM_2, HSP__TPM_3, WAKE__TPM_0, WAKE__TPM_1, WAKE__TPM_2, WAKE__TPM_3 }
+  #define TPM_BASE_PTRS                            { HSP__QTPM_0, HSP__QTPM_1, HSP__QTPM_2, HSP__QTPM_3, WAKE__QTPM_0, WAKE__QTPM_1, WAKE__QTPM_2, WAKE__QTPM_3 }
 #endif
 /** Interrupt vectors for the TPM peripheral type */
 #define TPM_IRQS                                 { HSP__QTPM_0_IRQn, HSP__QTPM_1_IRQn, HSP__QTPM_2_IRQn, HSP__QTPM_3_IRQn, WAKE__QTPM_0_IRQn, WAKE__QTPM_1_IRQn, WAKE__QTPM_2_IRQn, WAKE__QTPM_3_IRQn }
 
 /* TRDC - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral AUDIO__TRDC base address */
-  #define AUDIO__TRDC_BASE                         (0x58040000u)
-  /** Peripheral AUDIO__TRDC base address */
-  #define AUDIO__TRDC_BASE_NS                      (0x48040000u)
-  /** Peripheral AUDIO__TRDC base pointer */
-  #define AUDIO__TRDC                              ((TRDC_Type *)AUDIO__TRDC_BASE)
-  /** Peripheral AUDIO__TRDC base pointer */
-  #define AUDIO__TRDC_NS                           ((TRDC_Type *)AUDIO__TRDC_BASE_NS)
-  /** Peripheral COMM__TRDC base address */
-  #define COMM__TRDC_BASE                          (0x5A040000u)
-  /** Peripheral COMM__TRDC base address */
-  #define COMM__TRDC_BASE_NS                       (0x4A040000u)
-  /** Peripheral COMM__TRDC base pointer */
-  #define COMM__TRDC                               ((TRDC_Type *)COMM__TRDC_BASE)
-  /** Peripheral COMM__TRDC base pointer */
-  #define COMM__TRDC_NS                            ((TRDC_Type *)COMM__TRDC_BASE_NS)
-  /** Peripheral MAIN__TRDC base address */
-  #define MAIN__TRDC_BASE                          (0x50040000u)
-  /** Peripheral MAIN__TRDC base address */
-  #define MAIN__TRDC_BASE_NS                       (0x40040000u)
-  /** Peripheral MAIN__TRDC base pointer */
-  #define MAIN__TRDC                               ((TRDC_Type *)MAIN__TRDC_BASE)
-  /** Peripheral MAIN__TRDC base pointer */
-  #define MAIN__TRDC_NS                            ((TRDC_Type *)MAIN__TRDC_BASE_NS)
-  /** Peripheral MEDIA__TRDC base address */
-  #define MEDIA__TRDC_BASE                         (0x5C040000u)
-  /** Peripheral MEDIA__TRDC base address */
-  #define MEDIA__TRDC_BASE_NS                      (0x4C040000u)
-  /** Peripheral MEDIA__TRDC base pointer */
-  #define MEDIA__TRDC                              ((TRDC_Type *)MEDIA__TRDC_BASE)
-  /** Peripheral MEDIA__TRDC base pointer */
-  #define MEDIA__TRDC_NS                           ((TRDC_Type *)MEDIA__TRDC_BASE_NS)
-  /** Peripheral WAKE__TRDC base address */
-  #define WAKE__TRDC_BASE                          (0x56040000u)
-  /** Peripheral WAKE__TRDC base address */
-  #define WAKE__TRDC_BASE_NS                       (0x46040000u)
-  /** Peripheral WAKE__TRDC base pointer */
-  #define WAKE__TRDC                               ((TRDC_Type *)WAKE__TRDC_BASE)
-  /** Peripheral WAKE__TRDC base pointer */
-  #define WAKE__TRDC_NS                            ((TRDC_Type *)WAKE__TRDC_BASE_NS)
+  /** Peripheral AUDIO__TRDC_MGR base address */
+  #define AUDIO__TRDC_MGR_BASE                     (0x58040000u)
+  /** Peripheral AUDIO__TRDC_MGR base address */
+  #define AUDIO__TRDC_MGR_BASE_NS                  (0x48040000u)
+  /** Peripheral AUDIO__TRDC_MGR base pointer */
+  #define AUDIO__TRDC_MGR                          ((TRDC_Type *)AUDIO__TRDC_MGR_BASE)
+  /** Peripheral AUDIO__TRDC_MGR base pointer */
+  #define AUDIO__TRDC_MGR_NS                       ((TRDC_Type *)AUDIO__TRDC_MGR_BASE_NS)
+  /** Peripheral COMM__TRDC_MGR base address */
+  #define COMM__TRDC_MGR_BASE                      (0x5A040000u)
+  /** Peripheral COMM__TRDC_MGR base address */
+  #define COMM__TRDC_MGR_BASE_NS                   (0x4A040000u)
+  /** Peripheral COMM__TRDC_MGR base pointer */
+  #define COMM__TRDC_MGR                           ((TRDC_Type *)COMM__TRDC_MGR_BASE)
+  /** Peripheral COMM__TRDC_MGR base pointer */
+  #define COMM__TRDC_MGR_NS                        ((TRDC_Type *)COMM__TRDC_MGR_BASE_NS)
+  /** Peripheral MAIN__TRDC_MGR base address */
+  #define MAIN__TRDC_MGR_BASE                      (0x50040000u)
+  /** Peripheral MAIN__TRDC_MGR base address */
+  #define MAIN__TRDC_MGR_BASE_NS                   (0x40040000u)
+  /** Peripheral MAIN__TRDC_MGR base pointer */
+  #define MAIN__TRDC_MGR                           ((TRDC_Type *)MAIN__TRDC_MGR_BASE)
+  /** Peripheral MAIN__TRDC_MGR base pointer */
+  #define MAIN__TRDC_MGR_NS                        ((TRDC_Type *)MAIN__TRDC_MGR_BASE_NS)
+  /** Peripheral MEDIA__TRDC_MGR base address */
+  #define MEDIA__TRDC_MGR_BASE                     (0x5C040000u)
+  /** Peripheral MEDIA__TRDC_MGR base address */
+  #define MEDIA__TRDC_MGR_BASE_NS                  (0x4C040000u)
+  /** Peripheral MEDIA__TRDC_MGR base pointer */
+  #define MEDIA__TRDC_MGR                          ((TRDC_Type *)MEDIA__TRDC_MGR_BASE)
+  /** Peripheral MEDIA__TRDC_MGR base pointer */
+  #define MEDIA__TRDC_MGR_NS                       ((TRDC_Type *)MEDIA__TRDC_MGR_BASE_NS)
+  /** Peripheral WAKE__TRDC_MGR base address */
+  #define WAKE__TRDC_MGR_BASE                      (0x56040000u)
+  /** Peripheral WAKE__TRDC_MGR base address */
+  #define WAKE__TRDC_MGR_BASE_NS                   (0x46040000u)
+  /** Peripheral WAKE__TRDC_MGR base pointer */
+  #define WAKE__TRDC_MGR                           ((TRDC_Type *)WAKE__TRDC_MGR_BASE)
+  /** Peripheral WAKE__TRDC_MGR base pointer */
+  #define WAKE__TRDC_MGR_NS                        ((TRDC_Type *)WAKE__TRDC_MGR_BASE_NS)
   /** Array initializer of TRDC peripheral base addresses */
-  #define TRDC_BASE_ADDRS                          { AUDIO__TRDC_BASE, COMM__TRDC_BASE, MAIN__TRDC_BASE, MEDIA__TRDC_BASE, WAKE__TRDC_BASE }
+  #define TRDC_BASE_ADDRS                          { AUDIO__TRDC_MGR_BASE, COMM__TRDC_MGR_BASE, MAIN__TRDC_MGR_BASE, MEDIA__TRDC_MGR_BASE, WAKE__TRDC_MGR_BASE }
   /** Array initializer of TRDC peripheral base pointers */
-  #define TRDC_BASE_PTRS                           { AUDIO__TRDC, COMM__TRDC, MAIN__TRDC, MEDIA__TRDC, WAKE__TRDC }
+  #define TRDC_BASE_PTRS                           { AUDIO__TRDC_MGR, COMM__TRDC_MGR, MAIN__TRDC_MGR, MEDIA__TRDC_MGR, WAKE__TRDC_MGR }
   /** Array initializer of TRDC peripheral base addresses */
-  #define TRDC_BASE_ADDRS_NS                       { AUDIO__TRDC_BASE_NS, COMM__TRDC_BASE_NS, MAIN__TRDC_BASE_NS, MEDIA__TRDC_BASE_NS, WAKE__TRDC_BASE_NS }
+  #define TRDC_BASE_ADDRS_NS                       { AUDIO__TRDC_MGR_BASE_NS, COMM__TRDC_MGR_BASE_NS, MAIN__TRDC_MGR_BASE_NS, MEDIA__TRDC_MGR_BASE_NS, WAKE__TRDC_MGR_BASE_NS }
   /** Array initializer of TRDC peripheral base pointers */
-  #define TRDC_BASE_PTRS_NS                        { AUDIO__TRDC_NS, COMM__TRDC_NS, MAIN__TRDC_NS, MEDIA__TRDC_NS, WAKE__TRDC_NS }
+  #define TRDC_BASE_PTRS_NS                        { AUDIO__TRDC_MGR_NS, COMM__TRDC_MGR_NS, MAIN__TRDC_MGR_NS, MEDIA__TRDC_MGR_NS, WAKE__TRDC_MGR_NS }
 #else
-  /** Peripheral AUDIO__TRDC base address */
-  #define AUDIO__TRDC_BASE                         (0x48040000u)
-  /** Peripheral AUDIO__TRDC base pointer */
-  #define AUDIO__TRDC                              ((TRDC_Type *)AUDIO__TRDC_BASE)
-  /** Peripheral COMM__TRDC base address */
-  #define COMM__TRDC_BASE                          (0x4A040000u)
-  /** Peripheral COMM__TRDC base pointer */
-  #define COMM__TRDC                               ((TRDC_Type *)COMM__TRDC_BASE)
-  /** Peripheral MAIN__TRDC base address */
-  #define MAIN__TRDC_BASE                          (0x40040000u)
-  /** Peripheral MAIN__TRDC base pointer */
-  #define MAIN__TRDC                               ((TRDC_Type *)MAIN__TRDC_BASE)
-  /** Peripheral MEDIA__TRDC base address */
-  #define MEDIA__TRDC_BASE                         (0x4C040000u)
-  /** Peripheral MEDIA__TRDC base pointer */
-  #define MEDIA__TRDC                              ((TRDC_Type *)MEDIA__TRDC_BASE)
-  /** Peripheral WAKE__TRDC base address */
-  #define WAKE__TRDC_BASE                          (0x46040000u)
-  /** Peripheral WAKE__TRDC base pointer */
-  #define WAKE__TRDC                               ((TRDC_Type *)WAKE__TRDC_BASE)
+  /** Peripheral AUDIO__TRDC_MGR base address */
+  #define AUDIO__TRDC_MGR_BASE                     (0x48040000u)
+  /** Peripheral AUDIO__TRDC_MGR base pointer */
+  #define AUDIO__TRDC_MGR                          ((TRDC_Type *)AUDIO__TRDC_MGR_BASE)
+  /** Peripheral COMM__TRDC_MGR base address */
+  #define COMM__TRDC_MGR_BASE                      (0x4A040000u)
+  /** Peripheral COMM__TRDC_MGR base pointer */
+  #define COMM__TRDC_MGR                           ((TRDC_Type *)COMM__TRDC_MGR_BASE)
+  /** Peripheral MAIN__TRDC_MGR base address */
+  #define MAIN__TRDC_MGR_BASE                      (0x40040000u)
+  /** Peripheral MAIN__TRDC_MGR base pointer */
+  #define MAIN__TRDC_MGR                           ((TRDC_Type *)MAIN__TRDC_MGR_BASE)
+  /** Peripheral MEDIA__TRDC_MGR base address */
+  #define MEDIA__TRDC_MGR_BASE                     (0x4C040000u)
+  /** Peripheral MEDIA__TRDC_MGR base pointer */
+  #define MEDIA__TRDC_MGR                          ((TRDC_Type *)MEDIA__TRDC_MGR_BASE)
+  /** Peripheral WAKE__TRDC_MGR base address */
+  #define WAKE__TRDC_MGR_BASE                      (0x46040000u)
+  /** Peripheral WAKE__TRDC_MGR base pointer */
+  #define WAKE__TRDC_MGR                           ((TRDC_Type *)WAKE__TRDC_MGR_BASE)
   /** Array initializer of TRDC peripheral base addresses */
-  #define TRDC_BASE_ADDRS                          { AUDIO__TRDC_BASE, COMM__TRDC_BASE, MAIN__TRDC_BASE, MEDIA__TRDC_BASE, WAKE__TRDC_BASE }
+  #define TRDC_BASE_ADDRS                          { AUDIO__TRDC_MGR_BASE, COMM__TRDC_MGR_BASE, MAIN__TRDC_MGR_BASE, MEDIA__TRDC_MGR_BASE, WAKE__TRDC_MGR_BASE }
   /** Array initializer of TRDC peripheral base pointers */
-  #define TRDC_BASE_PTRS                           { AUDIO__TRDC, COMM__TRDC, MAIN__TRDC, MEDIA__TRDC, WAKE__TRDC }
+  #define TRDC_BASE_PTRS                           { AUDIO__TRDC_MGR, COMM__TRDC_MGR, MAIN__TRDC_MGR, MEDIA__TRDC_MGR, WAKE__TRDC_MGR }
 #endif
 /** Interrupt vectors for the TRDC peripheral type */
 #define TRDC_IRQS                                { AUDIO__TRDC_MGR_IRQn, COMM__TRDC_MGR_IRQn, MAIN__TRDC_MGR_IRQn, MEDIA__TRDC_MGR_IRQn, WAKE__TRDC_MGR_IRQn }
 
 /* TRDC_CMPT - Peripheral instance base addresses */
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
-  /** Peripheral CMPT__TRDC base address */
-  #define CMPT__TRDC_BASE                          (0x54040000u)
-  /** Peripheral CMPT__TRDC base address */
-  #define CMPT__TRDC_BASE_NS                       (0x44040000u)
-  /** Peripheral CMPT__TRDC base pointer */
-  #define CMPT__TRDC                               ((TRDC_CMPT_Type *)CMPT__TRDC_BASE)
-  /** Peripheral CMPT__TRDC base pointer */
-  #define CMPT__TRDC_NS                            ((TRDC_CMPT_Type *)CMPT__TRDC_BASE_NS)
+  /** Peripheral CMPT__TRDC_MGR base address */
+  #define CMPT__TRDC_MGR_BASE                      (0x54040000u)
+  /** Peripheral CMPT__TRDC_MGR base address */
+  #define CMPT__TRDC_MGR_BASE_NS                   (0x44040000u)
+  /** Peripheral CMPT__TRDC_MGR base pointer */
+  #define CMPT__TRDC_MGR                           ((TRDC_CMPT_Type *)CMPT__TRDC_MGR_BASE)
+  /** Peripheral CMPT__TRDC_MGR base pointer */
+  #define CMPT__TRDC_MGR_NS                        ((TRDC_CMPT_Type *)CMPT__TRDC_MGR_BASE_NS)
   /** Array initializer of TRDC_CMPT peripheral base addresses */
-  #define TRDC_CMPT_BASE_ADDRS                     { CMPT__TRDC_BASE }
+  #define TRDC_CMPT_BASE_ADDRS                     { CMPT__TRDC_MGR_BASE }
   /** Array initializer of TRDC_CMPT peripheral base pointers */
-  #define TRDC_CMPT_BASE_PTRS                      { CMPT__TRDC }
+  #define TRDC_CMPT_BASE_PTRS                      { CMPT__TRDC_MGR }
   /** Array initializer of TRDC_CMPT peripheral base addresses */
-  #define TRDC_CMPT_BASE_ADDRS_NS                  { CMPT__TRDC_BASE_NS }
+  #define TRDC_CMPT_BASE_ADDRS_NS                  { CMPT__TRDC_MGR_BASE_NS }
   /** Array initializer of TRDC_CMPT peripheral base pointers */
-  #define TRDC_CMPT_BASE_PTRS_NS                   { CMPT__TRDC_NS }
+  #define TRDC_CMPT_BASE_PTRS_NS                   { CMPT__TRDC_MGR_NS }
 #else
-  /** Peripheral CMPT__TRDC base address */
-  #define CMPT__TRDC_BASE                          (0x44040000u)
-  /** Peripheral CMPT__TRDC base pointer */
-  #define CMPT__TRDC                               ((TRDC_CMPT_Type *)CMPT__TRDC_BASE)
+  /** Peripheral CMPT__TRDC_MGR base address */
+  #define CMPT__TRDC_MGR_BASE                      (0x44040000u)
+  /** Peripheral CMPT__TRDC_MGR base pointer */
+  #define CMPT__TRDC_MGR                           ((TRDC_CMPT_Type *)CMPT__TRDC_MGR_BASE)
   /** Array initializer of TRDC_CMPT peripheral base addresses */
-  #define TRDC_CMPT_BASE_ADDRS                     { CMPT__TRDC_BASE }
+  #define TRDC_CMPT_BASE_ADDRS                     { CMPT__TRDC_MGR_BASE }
   /** Array initializer of TRDC_CMPT peripheral base pointers */
-  #define TRDC_CMPT_BASE_PTRS                      { CMPT__TRDC }
+  #define TRDC_CMPT_BASE_PTRS                      { CMPT__TRDC_MGR }
 #endif
 
 /* TRGSYNC - Peripheral instance base addresses */
