@@ -1928,7 +1928,7 @@ typedef struct {
 #define USBHS_EPCR_TXE_SHIFT                     USBHS_ENDPTCTRL_TXE_SHIFT
 #define USBHS_EPCR_TXE(x)                        USBHS_ENDPTCTRL_TXE(x)
 #define USBHS_EPCR_COUNT                         USBHS_ENDPTCTRL_COUNT
-#define USBHS_IRQHandler                         COMM_USB0_IRQHandler
+#define USBHS_IRQHandler                         COMM__USBHS_IRQHandler
 #define USBHS_STACK_BASE_ADDRS                   { COMM__USBC_BASE }
 
 

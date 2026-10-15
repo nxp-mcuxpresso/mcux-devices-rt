@@ -5413,7 +5413,7 @@ typedef enum _xbar_output_signal
 #define USB_IRQS                                 { COMM__USBFS_IRQn }
 /* Backward compatibility */
 #define USBFS_IRQS                               USB_IRQS
-#define USBFS_IRQHandler                         COMM_USB1_IRQHandler
+#define USBFS_IRQHandler                         COMM__USBFS_IRQHandler
 
 
 /* USBHS - Peripheral instance base addresses */
@@ -5585,7 +5585,7 @@ typedef enum _xbar_output_signal
 #define USBPHY_TX_TXCAL45DM_MASK            USBPHY_TX_TXCAL45DN_MASK
 #define USBPHY_TX_TXCAL45DM_SHIFT           USBPHY_TX_TXCAL45DN_SHIFT
 #define USBPHY_TX_TXCAL45DM(x)              USBPHY_TX_TXCAL45DN(x)
-#define USBPHY_IRQHandler                   COMM_USBPHY_IRQHandler
+#define USBPHY_IRQHandler                   COMM__USBPHY_IRQHandler
 
 #if (defined(__ARM_FEATURE_CMSE) && (__ARM_FEATURE_CMSE & 0x2))
 #define USBPHY_STACK_BASE_ADDRS             { COMM__USBPHY_BASE }
