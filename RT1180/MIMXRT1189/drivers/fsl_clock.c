@@ -889,7 +889,8 @@ status_t CLOCK_CalcAudioPllFreq(clock_audio_pll_config_t *config, uint32_t freqI
      * freqInMhz = osc_freq * (loopDivider + numerator / (2^28 - 1) ) / 2^postDivider
      *   - loopDivider:  27---54
      *   - postDivider: 0---5
-     *   - numerator is a signed number, 30 bit,  numer[29] is the sign bit, such as +1--->0x00000001; -1---> 0x20000001
+     *   - numerator is a signed number in two's complement, 30 bit, numer[29] is the sign bit,
+     *     such as +1--->0x00000001; -1--->0x3FFFFFFF
      * such as: div_sel = 27, numer = 0x026EEEEF, post_div =0, fref = 24.0MHZ, output_fre =24.0*(27 + 40824559/(2^28 -
      * 1))/2^0 = 651.65M such as: div_sel = 33, numer = 0x0F0AAAAA, post_div =0, fref = 19.2MHZ, output_fre =19.2*(33 +
      * 252357290/(2^28 - 1))/2^0= 651.65M
@@ -1302,11 +1303,18 @@ static uint32_t CLOCK_GetAudioPllFreq(void)
     double tmpDouble;
     double denom;
     double numer;
+    uint32_t numerField;
 
     div      = (AUDIO_PLL->CTRL0.RW & PLL_CTRL0_DIV_SELECT_MASK) >> PLL_CTRL0_DIV_SELECT_SHIFT;
     post_div = (AUDIO_PLL->CTRL0.RW & PLL_CTRL0_POST_DIV_SEL_MASK) >> PLL_CTRL0_POST_DIV_SEL_SHIFT;
     denom    = (double)(AUDIO_PLL->DENOMINATOR.RW);
-    numer    = (double)(AUDIO_PLL->NUMERATOR.RW);
+    /* The numerator is a signed 30-bit number (MFN): bit 29 is the sign. */
+    numerField = AUDIO_PLL->NUMERATOR.RW & PLL_NUMERATOR_NUM_MASK;
+    numer      = (double)numerField;
+    if ((numerField & 0x20000000UL) != 0UL)
+    {
+        numer -= (double)(1UL << 30UL);
+    }
 
     tmpDouble = ((double)XTAL_FREQ * ((double)div + (numer / denom)) / (double)(uint32_t)(1UL << post_div));
     freq      = (uint32_t)tmpDouble;

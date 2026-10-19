@@ -1,5 +1,12 @@
 # CLOCK
 
+## [2.2.5]
+
+- Bug Fixes
+  - Fixed CLOCK_GetPllFreq() reporting a wrong AUDIO/VIDEO PLL frequency when the
+    fractional numerator is negative. The 30-bit numerator is a two's complement
+    number; it was read as unsigned and is now sign-extended.
+
 ## [2.2.4]
 
 - Bug Fixes
