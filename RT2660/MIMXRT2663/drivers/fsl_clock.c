@@ -994,9 +994,8 @@ void CLOCK_DeinitSxosc(void)
     CGUANA_FsmOff(CLOCK_CGUANA_FSM_SXOSC);
 }
 
-void CLOCK_InitFro192M(const clock_cguana_fro192m_config_t *config)
+void CLOCK_InitFro192M(void)
 {
-    assert(config != NULL);
     CGUANA_FsmOn(CLOCK_CGUANA_FSM_FRO192M);
 }
 
@@ -1005,9 +1004,8 @@ void CLOCK_DeinitFro192M(void)
     CGUANA_FsmOff(CLOCK_CGUANA_FSM_FRO192M);
 }
 
-void CLOCK_InitFro12M(const clock_cguana_fro12m_config_t *config)
+void CLOCK_InitFro12M(void)
 {
-    assert(config != NULL);
     CGUANA_FsmOn(CLOCK_CGUANA_FSM_FRO12M);
 }
 
@@ -1636,6 +1634,70 @@ void CLOCK_DisableFroTuner(clock_fro_tuner_target_t target)
     else
     {
         SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG &= ~CGUANA_CGUAD_FROTUNER_CTRL_REG_CGUAD_FROTUNER_FRO192M_TUNE_EN_MASK;
+    }
+}
+
+bool CLOCK_IsFroTunerLocked(clock_fro_tuner_target_t target)
+{
+    uint32_t sts = SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_STS;
+    if (target == kCLOCK_FroTuner12M)
+    {
+        return ((sts & CGUANA_CGUAD_FROTUNER_CTRL_STS_CGUAD_FROTUNER_FRO12M_LOCKED_MASK) != 0U);
+    }
+    else
+    {
+        return ((sts & CGUANA_CGUAD_FROTUNER_CTRL_STS_CGUAD_FROTUNER_FRO192M_LOCKED_MASK) != 0U);
+    }
+}
+
+void CLOCK_EnableFroTunerLockedIrq(clock_fro_tuner_target_t target)
+{
+    if (target == kCLOCK_FroTuner12M)
+    {
+        SYSCON__CGUANA->CGUAD_IRQ_EN |= CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_EN_MASK;
+    }
+    else
+    {
+        SYSCON__CGUANA->CGUAD_IRQ_EN |= CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_EN_MASK;
+    }
+}
+
+void CLOCK_DisableFroTunerLockedIrq(clock_fro_tuner_target_t target)
+{
+    if (target == kCLOCK_FroTuner12M)
+    {
+        SYSCON__CGUANA->CGUAD_IRQ_EN &= ~CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_EN_MASK;
+    }
+    else
+    {
+        SYSCON__CGUANA->CGUAD_IRQ_EN &= ~CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_EN_MASK;
+    }
+}
+
+bool CLOCK_GetFroTunerLockedIrqFlag(clock_fro_tuner_target_t target)
+{
+    uint32_t flag = SYSCON__CGUANA->CGUAD_IRQ_FLAG;
+    if (target == kCLOCK_FroTuner12M)
+    {
+        return ((flag & CGUANA_CGUAD_IRQ_FLAG_CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_FLAG_MASK) != 0U);
+    }
+    else
+    {
+        return ((flag & CGUANA_CGUAD_IRQ_FLAG_CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_FLAG_MASK) != 0U);
+    }
+}
+
+void CLOCK_ClearFroTunerLockedIrqFlag(clock_fro_tuner_target_t target)
+{
+    if (target == kCLOCK_FroTuner12M)
+    {
+        SYSCON__CGUANA->CGUAD_IRQ_FLAG_CLEAR =
+            CGUANA_CGUAD_IRQ_FLAG_CLEAR_CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_FLAG_CLEAR_MASK;
+    }
+    else
+    {
+        SYSCON__CGUANA->CGUAD_IRQ_FLAG_CLEAR =
+            CGUANA_CGUAD_IRQ_FLAG_CLEAR_CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_FLAG_CLEAR_MASK;
     }
 }
 

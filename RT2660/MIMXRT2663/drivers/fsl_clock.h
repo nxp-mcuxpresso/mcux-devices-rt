@@ -42,8 +42,8 @@
 
 /*! @name Driver version */
 /*@{*/
-/*! @brief CLOCK driver version 1.2.0. */
-#define FSL_CLOCK_DRIVER_VERSION (MAKE_VERSION(1, 2, 0))
+/*! @brief CLOCK driver version 1.3.0. */
+#define FSL_CLOCK_DRIVER_VERSION (MAKE_VERSION(1, 3, 0))
 /*! @} */
 
 /*! @name FREQME-based frequency measurement configuration (set via Kconfig, or override before including this header) */
@@ -2023,6 +2023,7 @@ typedef struct _clock_cguana_sxosc_config
     uint32_t                  freqHz;       /*!< External oscillator frequency in Hz; default 24000000U */
 } clock_cguana_sxosc_config_t;
 
+#if 0
 /*! @brief FRO 192 MHz configuration. */
 typedef struct _clock_cguana_fro192m_config
 {
@@ -2034,6 +2035,7 @@ typedef struct _clock_cguana_fro12m_config
 {
     clock_cguana_fro12m_otwb_t otwb; /*!< Target frequency band selection */
 } clock_cguana_fro12m_config_t;
+#endif
 
 /*! @brief Core PLL configuration. */
 typedef struct _clock_cguana_core_pll_config
@@ -2434,11 +2436,8 @@ void CLOCK_DeinitSxosc(void);
 /*!
  * @brief Initialize the FRO 192 MHz oscillator.
  *
- * Configures the oscillator band and requests FSM enable. Blocks until ready.
- *
- * @param config  Pointer to FRO192M configuration; must not be NULL.
  */
-void CLOCK_InitFro192M(const clock_cguana_fro192m_config_t *config);
+void CLOCK_InitFro192M(void);
 
 /*!
  * @brief De-initialize the FRO 192 MHz oscillator.
@@ -2448,9 +2447,8 @@ void CLOCK_DeinitFro192M(void);
 /*!
  * @brief Initialize the FRO 12 MHz oscillator.
  *
- * @param config  Pointer to FRO12M configuration; must not be NULL.
  */
-void CLOCK_InitFro12M(const clock_cguana_fro12m_config_t *config);
+void CLOCK_InitFro12M(void);
 
 /*!
  * @brief De-initialize the FRO 12 MHz oscillator.
@@ -2893,6 +2891,75 @@ void CLOCK_EnableFroTuner(clock_fro_tuner_target_t target, clock_fro_tuner_src_t
  * @param target Which FRO tuner to disable, see \ref clock_fro_tuner_target_t.
  */
 void CLOCK_DisableFroTuner(clock_fro_tuner_target_t target);
+
+/*!
+ * @brief Query whether the FRO tuner (FLL) has locked the selected FRO.
+ *
+ * Reads the CGUAD_FROTUNER_FRO12M_LOCKED or CGUAD_FROTUNER_FRO192M_LOCKED
+ * flag from CGUAD_FROTUNER_CTRL_STS. The flag is set by hardware once the
+ * tuner has accumulated the number of consecutive in-window results programmed
+ * in the FROxxM_LOCK_CRITERIA field, and is cleared automatically when the
+ * tuner is disabled (TUNE_EN = 0).
+ *
+ * @note This function is ISR-safe and reentrant (read-only).
+ *
+ * @param target Which FRO tuner to query, see \ref clock_fro_tuner_target_t.
+ * @return true  if the FRO tuner has acquired lock.
+ * @return false if the tuner is still converging or has not been enabled.
+ */
+bool CLOCK_IsFroTunerLocked(clock_fro_tuner_target_t target);
+
+/*!
+ * @brief Enable the lock-acquired IRQ for the selected FRO tuner.
+ *
+ * Sets CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_EN or
+ * CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_EN in CGUAD_IRQ_EN so that the
+ * FROTUNER_FRO12M_LOCKED_IRQ or FROTUNER_FRO192M_LOCKED_IRQ interrupt
+ * line is asserted when the tuner achieves lock. All other bits of
+ * CGUAD_IRQ_EN are preserved.
+ *
+ * @param target Which FRO tuner IRQ to enable, see \ref clock_fro_tuner_target_t.
+ */
+void CLOCK_EnableFroTunerLockedIrq(clock_fro_tuner_target_t target);
+
+/*!
+ * @brief Disable the lock-acquired IRQ for the selected FRO tuner.
+ *
+ * Clears CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_EN or
+ * CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_EN in CGUAD_IRQ_EN. All other bits
+ * of CGUAD_IRQ_EN are preserved.
+ *
+ * @param target Which FRO tuner IRQ to disable, see \ref clock_fro_tuner_target_t.
+ */
+void CLOCK_DisableFroTunerLockedIrq(clock_fro_tuner_target_t target);
+
+/*!
+ * @brief Read the sticky lock-IRQ flag for the selected FRO tuner.
+ *
+ * Reads CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_FLAG or
+ * CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_FLAG from CGUAD_IRQ_FLAG. This flag
+ * latches when the tuner first achieves lock and remains set until explicitly
+ * cleared with ::CLOCK_ClearFroTunerLockedIrqFlag.
+ *
+ * @note This function is ISR-safe and reentrant (read-only).
+ *
+ * @param target Which FRO tuner flag to read, see \ref clock_fro_tuner_target_t.
+ * @return true  if the lock flag is set.
+ * @return false if the flag has not been set or was already cleared.
+ */
+bool CLOCK_GetFroTunerLockedIrqFlag(clock_fro_tuner_target_t target);
+
+/*!
+ * @brief Clear the sticky lock-IRQ flag for the selected FRO tuner.
+ *
+ * Writes the W1C clear bit for CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_FLAG or
+ * CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_FLAG in CGUAD_IRQ_FLAG_CLEAR. Call this
+ * inside the FROTUNER_FROxxM_LOCKED_IRQ handler or after polling
+ * ::CLOCK_GetFroTunerLockedIrqFlag to acknowledge the event.
+ *
+ * @param target Which FRO tuner flag to clear, see \ref clock_fro_tuner_target_t.
+ */
+void CLOCK_ClearFroTunerLockedIrqFlag(clock_fro_tuner_target_t target);
 
 /*!
  * @brief Dump a clock-root capability table to the debug console.
