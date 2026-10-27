@@ -1782,3 +1782,19 @@ status_t POWER_EnterLowPowerMode(power_low_power_mode_t lowPowerMode, const void
             return kStatus_InvalidArgument;
     }
 }
+
+/*!
+ * brief Set the low-power mode for a memory region.
+ *
+ * param mem  Target memory region.
+ * param mode  Low-power mode to set.
+ *
+ * retval kStatus_Success         Operation completed successfully.
+ * retval kStatus_InvalidArgument Invalid memory region or power mode.
+ */
+status_t POWER_SetMemoryLowPowerMode(power_memory_t mem, memcon_power_mode_t mode)
+{
+    POWER_SetMemBlockSleepMode(mem, mode);
+
+    return kStatus_Success;
+}

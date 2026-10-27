@@ -25,8 +25,8 @@
 
 /*! @name Driver version */
 /*@{*/
-/*! @brief power driver version 2.0.0. */
-#define FSL_POWER_DRIVER_VERSION (MAKE_VERSION(2, 0, 0))
+/*! @brief power driver version 2.1.0. */
+#define FSL_POWER_DRIVER_VERSION (MAKE_VERSION(2, 1, 0))
 /*@}*/
 
 /*!
@@ -591,7 +591,7 @@ typedef struct _power_run_regulators_config
  * @brief RT2660 memory identifiers for MEMCON active-mode control.
  *
  * Encodes (sliceIndex << 8) | blockIndex.  Slice 0-11 map to
- * SYSCON__MEMCON_S0–S11.
+ * SYSCON__MEMCON_S0-S11.
  */
 typedef enum _power_memory
 {
@@ -731,7 +731,7 @@ typedef enum _power_domain
  * PD_MAIN, PD_WAKE, PD_BAT always ON.  PMU stays in HP mode (same voltage as
  * the preceding run mode, FBB disabled for Sleep entry).
  *
- * Fields marked [EXPERIMENTAL] may be removed or renamed in a future release.
+ * Fields marked may be removed or renamed in a future release.
  */
 typedef struct _power_sleep_config
 {
@@ -744,47 +744,47 @@ typedef struct _power_sleep_config
     pdcon_event_t setCommDomainEvent;  /*!< PD_COMM:  On (NoneOrActive) or PowerOff */
     pdcon_event_t setMediaDomainEvent; /*!< PD_MEDIA: On (NoneOrActive) or PowerOff */
 
-    /* [EXPERIMENTAL] PMU analog state written to POWERCON_SOC_CTRL.PMUCFG_STBY.
+    /* PMU analog state written to POWERCON_SOC_CTRL.PMUCFG_STBY.
      * In Sleep the SSC P-Channel is not triggered, so these do not cause actual
      * PMU analog transitions.  Defaults match the preceding PMUCFG_ACTIVE value. */
-    uint8_t setPmuMode;           /*!< [EXPERIMENTAL] PMU mode bits[22:20]: 0=HP, 2=LP, 3=RET */
-    pmu_dcdc_mode_t setDcdcMode;  /*!< [EXPERIMENTAL] DCDC mode bit[7] */
-    uint8_t setCoreLevel;         /*!< [EXPERIMENTAL] VDD_CORE DAC code bits[19:15] */
-    pmu_ldo_mode_t setLdo0V8Mode; /*!< [EXPERIMENTAL] LDO_VDD_0V8 bits[9:8] */
-    pmu_ldo_mode_t setLdo1V8Mode; /*!< [EXPERIMENTAL] LDO_VDD_1V8 bits[11:10] */
-    uint8_t setLdoVdda1V8Mode;    /*!< [EXPERIMENTAL] LDO_VDDA_1V8 bits[13:12]: 0=off, 1=HP, 2=LP, 3=ULP */
-    bool enableHqref;             /*!< [EXPERIMENTAL] High-quality reference enable bit[6] */
-    uint8_t enableSensors;        /*!< [EXPERIMENTAL] Sensor enable mask bits[5:0]:
+    uint8_t setPmuMode;           /*!< PMU mode bits[22:20]: 0=HP, 2=LP, 3=RET */
+    pmu_dcdc_mode_t setDcdcMode;  /*!< DCDC mode bit[7] */
+    uint8_t setCoreLevel;         /*!< VDD_CORE DAC code bits[19:15] */
+    pmu_ldo_mode_t setLdo0V8Mode; /*!< LDO_VDD_0V8 bits[9:8] */
+    pmu_ldo_mode_t setLdo1V8Mode; /*!< LDO_VDD_1V8 bits[11:10] */
+    uint8_t setLdoVdda1V8Mode;    /*!< LDO_VDDA_1V8 bits[13:12]: 0=off, 1=HP, 2=LP, 3=ULP */
+    bool enableHqref;             /*!< High-quality reference enable bit[6] */
+    uint8_t enableSensors;        /*!< Sensor enable mask bits[5:0]:
                                     [0]=Temp, [1]=0V8, [2]=1V8, [3]=Vdda, [4]=Core, [5]=PMU */
 
-    /* [EXPERIMENTAL] Clock source standby enable (POWERCON_SOC_CTRL.CSRCCFG_STBY).
+    /* Clock source standby enable (POWERCON_SOC_CTRL.CSRCCFG_STBY).
      * true  = keep source enabled in standby (sets the corresponding bit).
      * false = allow source to turn off in standby (clears the corresponding bit).
      * Register polarity: bit=1 means source enabled in standby.
      * Default: all true (no gating). */
-    bool enableLdoa0V8ClockSource;  /*!< [EXPERIMENTAL] LDOA 0V8 supply (bit 0) */
-    bool enableFro192MClockSource;  /*!< [EXPERIMENTAL] FRO 192 MHz (bit 1) */
-    bool enableFro12MClockSource;   /*!< [EXPERIMENTAL] FRO 12 MHz (bit 2) */
-    bool enableMainPllClockSource;  /*!< [EXPERIMENTAL] Main PLL (bit 3) */
-    bool enableCorePllClockSource;  /*!< [EXPERIMENTAL] Core PLL (bit 4) */
-    bool enableSysPllClockSource;   /*!< [EXPERIMENTAL] System PLL (bit 5) */
-    bool enableLdoq0V8ClockSource;  /*!< [EXPERIMENTAL] LDOQ 0V8 supply (bit 6) */
-    bool enableSxoscClockSource;    /*!< [EXPERIMENTAL] SXOSC (bit 7) */
-    bool enableFro12MLpClockSource; /*!< [EXPERIMENTAL] FRO 12 MHz LP (bit 8) */
+    bool enableLdoa0V8ClockSource;  /*!< LDOA 0V8 supply (bit 0) */
+    bool enableFro192MClockSource;  /*!< FRO 192 MHz (bit 1) */
+    bool enableFro12MClockSource;   /*!< FRO 12 MHz (bit 2) */
+    bool enableMainPllClockSource;  /*!< Main PLL (bit 3) */
+    bool enableCorePllClockSource;  /*!< Core PLL (bit 4) */
+    bool enableSysPllClockSource;   /*!< System PLL (bit 5) */
+    bool enableLdoq0V8ClockSource;  /*!< LDOQ 0V8 supply (bit 6) */
+    bool enableSxoscClockSource;    /*!< SXOSC (bit 7) */
+    bool enableFro12MLpClockSource; /*!< FRO 12 MHz LP (bit 8) */
 
-    /* [EXPERIMENTAL] Root clock standby enable (POWERCON_SOC_CTRL.RCGCFG_STBY).
+    /* Root clock standby enable (POWERCON_SOC_CTRL.RCGCFG_STBY).
      * true  = keep root clock on in standby (sets  the corresponding bit).
      * false = gate root clock in standby    (clears the corresponding bit).
      * Register polarity: bit=1 means clock ENABLED (active-high).
      * Default for Sleep: all true (no root clock gating during shallow sleep). */
-    bool enableComputeRootClock; /*!< [EXPERIMENTAL] COMPUTE_SS root clock (bit 0) */
-    bool enableMainRootClock;    /*!< [EXPERIMENTAL] MAIN_SS root clock (bit 1) */
-    bool enableWakeRootClock;    /*!< [EXPERIMENTAL] WAKE_SS root clock (bit 2) */
-    bool enableCommRootClock;    /*!< [EXPERIMENTAL] COMM_SS root clock (bit 3) */
-    bool enableMediaRootClock;   /*!< [EXPERIMENTAL] MEDIA_SS root clock (bit 4) */
-    bool enableAudioRootClock;   /*!< [EXPERIMENTAL] AUDIO_SS root clock (bit 5) */
-    bool enableWake1MRootClock;  /*!< [EXPERIMENTAL] WAKE_1M root clock (bit 6) */
-    bool enableWake2MRootClock;  /*!< [EXPERIMENTAL] WAKE_2M root clock (bit 7) */
+    bool enableComputeRootClock; /*!< COMPUTE_SS root clock (bit 0) */
+    bool enableMainRootClock;    /*!< MAIN_SS root clock (bit 1) */
+    bool enableWakeRootClock;    /*!< WAKE_SS root clock (bit 2) */
+    bool enableCommRootClock;    /*!< COMM_SS root clock (bit 3) */
+    bool enableMediaRootClock;   /*!< MEDIA_SS root clock (bit 4) */
+    bool enableAudioRootClock;   /*!< AUDIO_SS root clock (bit 5) */
+    bool enableWake1MRootClock;  /*!< WAKE_1M root clock (bit 6) */
+    bool enableWake2MRootClock;  /*!< WAKE_2M root clock (bit 7) */
 
     /* Sleep does not physically transition memories (no supply is removed). But for state
      * hygiene, POWER_EnterSleep() explicitly writes MEM_SLPCFG=Active to every fsl_power-
@@ -808,7 +808,7 @@ typedef struct _power_sleep_config
  *       power saving comes from PMU analog/clock state and from powering domains
  *       fully off, not from domain retention.
  *
- * Fields marked [EXPERIMENTAL] may be removed or renamed in a future release.
+ * Fields marked may be removed or renamed in a future release.
  *
  * @note Active mode (@ref kMEMCON_PowerModeNormal) is NOT valid for most memory
  *       fields in Deep Sleep — only Retention and PowerDown are allowed. The two
@@ -827,48 +827,48 @@ typedef struct _power_deep_sleep_config
     pdcon_event_t setCommDomainEvent;  /*!< PD_COMM:  On (NoneOrActive) or PowerOff */
     pdcon_event_t setMediaDomainEvent; /*!< PD_MEDIA: On (NoneOrActive) or PowerOff */
 
-    /* [EXPERIMENTAL] PMU analog state (POWERCON_SOC_CTRL.PMUCFG_STBY).
+    /* PMU analog state (POWERCON_SOC_CTRL.PMUCFG_STBY).
      * SSC P-Channel IS triggered; these fields drive actual analog transitions. */
-    uint8_t setPmuMode;           /*!< [EXPERIMENTAL] PMU mode bits[22:20]: 0=HP, 2=LP, 3=RET */
-    pmu_dcdc_mode_t setDcdcMode;  /*!< [EXPERIMENTAL] DCDC mode bit[7] */
-    uint8_t setCoreLevel;         /*!< [EXPERIMENTAL] VDD_CORE DAC code bits[19:15] */
-    pmu_ldo_mode_t setLdo0V8Mode; /*!< [EXPERIMENTAL] LDO_VDD_0V8 bits[9:8] */
-    pmu_ldo_mode_t setLdo1V8Mode; /*!< [EXPERIMENTAL] LDO_VDD_1V8 bits[11:10] */
-    uint8_t setLdoVdda1V8Mode;    /*!< [EXPERIMENTAL] LDO_VDDA_1V8 bits[13:12]: 0=off, 1=HP, 2=LP, 3=ULP */
-    bool enableHqref;             /*!< [EXPERIMENTAL] High-quality reference enable bit[6] */
-    uint8_t enableSensors;        /*!< [EXPERIMENTAL] Sensor enable mask bits[5:0]:
+    uint8_t setPmuMode;           /*!< PMU mode bits[22:20]: 0=HP, 2=LP, 3=RET */
+    pmu_dcdc_mode_t setDcdcMode;  /*!< DCDC mode bit[7] */
+    uint8_t setCoreLevel;         /*!< VDD_CORE DAC code bits[19:15] */
+    pmu_ldo_mode_t setLdo0V8Mode; /*!< LDO_VDD_0V8 bits[9:8] */
+    pmu_ldo_mode_t setLdo1V8Mode; /*!< LDO_VDD_1V8 bits[11:10] */
+    uint8_t setLdoVdda1V8Mode;    /*!< LDO_VDDA_1V8 bits[13:12]: 0=off, 1=HP, 2=LP, 3=ULP */
+    bool enableHqref;             /*!< High-quality reference enable bit[6] */
+    uint8_t enableSensors;        /*!< Sensor enable mask bits[5:0]:
                                     [0]=Temp, [1]=0V8, [2]=1V8, [3]=Vdda, [4]=Core, [5]=PMU */
 
-    /* [EXPERIMENTAL] Clock source standby enable (POWERCON_SOC_CTRL.CSRCCFG_STBY).
+    /* Clock source standby enable (POWERCON_SOC_CTRL.CSRCCFG_STBY).
      * true  = keep source enabled; false = allow source to turn off.
      * Register polarity: bit=1 means source enabled in standby.
      * Default: all false (all sources gated). */
-    bool enableLdoa0V8ClockSource;  /*!< [EXPERIMENTAL] LDOA 0V8 supply (bit 0) */
-    bool enableFro192MClockSource;  /*!< [EXPERIMENTAL] FRO 192 MHz (bit 1) */
-    bool enableFro12MClockSource;   /*!< [EXPERIMENTAL] FRO 12 MHz (bit 2) */
-    bool enableMainPllClockSource;  /*!< [EXPERIMENTAL] Main PLL (bit 3) */
-    bool enableCorePllClockSource;  /*!< [EXPERIMENTAL] Core PLL (bit 4) */
-    bool enableSysPllClockSource;   /*!< [EXPERIMENTAL] System PLL (bit 5) */
-    bool enableLdoq0V8ClockSource;  /*!< [EXPERIMENTAL] LDOQ 0V8 supply (bit 6) */
-    bool enableSxoscClockSource;    /*!< [EXPERIMENTAL] SXOSC (bit 7) */
-    bool enableFro12MLpClockSource; /*!< [EXPERIMENTAL] FRO 12 MHz LP (bit 8) */
+    bool enableLdoa0V8ClockSource;  /*!< LDOA 0V8 supply (bit 0) */
+    bool enableFro192MClockSource;  /*!< FRO 192 MHz (bit 1) */
+    bool enableFro12MClockSource;   /*!< FRO 12 MHz (bit 2) */
+    bool enableMainPllClockSource;  /*!< Main PLL (bit 3) */
+    bool enableCorePllClockSource;  /*!< Core PLL (bit 4) */
+    bool enableSysPllClockSource;   /*!< System PLL (bit 5) */
+    bool enableLdoq0V8ClockSource;  /*!< LDOQ 0V8 supply (bit 6) */
+    bool enableSxoscClockSource;    /*!< SXOSC (bit 7) */
+    bool enableFro12MLpClockSource; /*!< FRO 12 MHz LP (bit 8) */
 
-    /* [EXPERIMENTAL] Root clock standby enable (POWERCON_SOC_CTRL.RCGCFG_STBY).
+    /* Root clock standby enable (POWERCON_SOC_CTRL.RCGCFG_STBY).
      * true  = keep root clock on in standby (sets  the corresponding bit).
      * false = gate root clock in standby    (clears the corresponding bit).
      * Register polarity: bit=1 means clock ENABLED (active-high).
      * Default for Deep Sleep: only enableWake1MRootClock and enableWake2MRootClock are true; all others false
      * (POWERCON wakeup-detection logic requires the 1M/2M WAKE clocks to run). */
-    bool enableComputeRootClock; /*!< [EXPERIMENTAL] COMPUTE_SS root clock (bit 0) */
-    bool enableMainRootClock;    /*!< [EXPERIMENTAL] MAIN_SS root clock (bit 1) */
-    bool enableWakeRootClock;    /*!< [EXPERIMENTAL] WAKE_SS root clock (bit 2) */
-    bool enableCommRootClock;    /*!< [EXPERIMENTAL] COMM_SS root clock (bit 3) */
-    bool enableMediaRootClock;   /*!< [EXPERIMENTAL] MEDIA_SS root clock (bit 4) */
-    bool enableAudioRootClock;   /*!< [EXPERIMENTAL] AUDIO_SS root clock (bit 5) */
-    bool enableWake1MRootClock;  /*!< [EXPERIMENTAL] WAKE_1M root clock (bit 6); keep true for wakeup logic */
-    bool enableWake2MRootClock;  /*!< [EXPERIMENTAL] WAKE_2M root clock (bit 7); keep true for wakeup logic */
+    bool enableComputeRootClock; /*!< COMPUTE_SS root clock (bit 0) */
+    bool enableMainRootClock;    /*!< MAIN_SS root clock (bit 1) */
+    bool enableWakeRootClock;    /*!< WAKE_SS root clock (bit 2) */
+    bool enableCommRootClock;    /*!< COMM_SS root clock (bit 3) */
+    bool enableMediaRootClock;   /*!< MEDIA_SS root clock (bit 4) */
+    bool enableAudioRootClock;   /*!< AUDIO_SS root clock (bit 5) */
+    bool enableWake1MRootClock;  /*!< WAKE_1M root clock (bit 6); keep true for wakeup logic */
+    bool enableWake2MRootClock;  /*!< WAKE_2M root clock (bit 7); keep true for wakeup logic */
 
-    /* [EXPERIMENTAL] Memory standby modes (MEMCON_SLICE.MEM_SLPCFG).
+    /* Memory standby modes (MEMCON_SLICE.MEM_SLPCFG).
      * Two blocks have hardware retention paths and are handled specially:
      *   - setWakeSramMode (S0 B0, Wake SRAM 8 KB): WAKE_SS is always-on across
      *     Sleep/DS/PD, so Active is a safe and valid choice in DS (and the
@@ -885,30 +885,30 @@ typedef struct _power_deep_sleep_config
      * Audio 8 KB block, and the domain TCM groups accept Retention or PowerDown
      * only (Active is not valid on those blocks in DS). */
     memcon_power_mode_t
-        setWakeSramMode; /*!< [EXPERIMENTAL] Wake SRAM (S0 B0, 8 KB). Valid in DS: {Active, Retention, PowerDown}. */
-    memcon_power_mode_t setComputeSram01Mode; /*!< [EXPERIMENTAL] OCRAM0 Memory 0/1 (S2 B0, 72 KB total, 64 KB usable).
+        setWakeSramMode; /*!< Wake SRAM (S0 B0, 8 KB). Valid in DS: {Active, Retention, PowerDown}. */
+    memcon_power_mode_t setComputeSram01Mode; /*!< OCRAM0 Memory 0/1 (S2 B0, 72 KB total, 64 KB usable).
                                                  Valid in DS: {Active, Retention, PowerDown}. Recommended: Retention.
                                                  WARNING: PowerDown in DS loses the front 64 KB of OCRAM0 — do not
                                                  select unless caller guarantees no live data in this block. */
     memcon_power_mode_t
-        setOcram0M23Mode; /*!< [EXPERIMENTAL] OCRAM0 Memory 2/3 (S2 B1, 72 KB total, ~64 KB usable est.) */
+        setOcram0M23Mode; /*!< OCRAM0 Memory 2/3 (S2 B1, 72 KB total, ~64 KB usable est.) */
     memcon_power_mode_t
-        setOcram0M4Mode;  /*!< [EXPERIMENTAL] OCRAM0 Memory 4   (S2 B2, 64 KB total, ~56 KB usable est.) */
+        setOcram0M4Mode;  /*!< OCRAM0 Memory 4   (S2 B2, 64 KB total, ~56 KB usable est.) */
     memcon_power_mode_t
-        setOcram0M5Mode;  /*!< [EXPERIMENTAL] OCRAM0 Memory 5   (S2 B3, 48 KB total, ~42 KB usable est.) */
-    memcon_power_mode_t setOcram1M0Mode; /*!< [EXPERIMENTAL] OCRAM1 Memory 0   (S2 B4, 144 KB total, 128 KB usable) */
+        setOcram0M5Mode;  /*!< OCRAM0 Memory 5   (S2 B3, 48 KB total, ~42 KB usable est.) */
+    memcon_power_mode_t setOcram1M0Mode; /*!< OCRAM1 Memory 0   (S2 B4, 144 KB total, 128 KB usable) */
     memcon_power_mode_t
-        setOcram1M1Mode; /*!< [EXPERIMENTAL] OCRAM1 Memory 1   (S2 B5, 112 KB total, ~99 KB usable est.) */
-    memcon_power_mode_t setOcram2M0Mode; /*!< [EXPERIMENTAL] OCRAM2 Memory 0   (S2 B6, 144 KB total, 128 KB usable) */
+        setOcram1M1Mode; /*!< OCRAM1 Memory 1   (S2 B5, 112 KB total, ~99 KB usable est.) */
+    memcon_power_mode_t setOcram2M0Mode; /*!< OCRAM2 Memory 0   (S2 B6, 144 KB total, 128 KB usable) */
     memcon_power_mode_t
-        setOcram2M1Mode; /*!< [EXPERIMENTAL] OCRAM2 Memory 1   (S2 B7, 112 KB total, ~99 KB usable est.) */
-    memcon_power_mode_t setLlcCacheMode; /*!< [EXPERIMENTAL] LLC cache 224KB (S2 B8) */
-    memcon_power_mode_t setAudio8KbMode; /*!< [EXPERIMENTAL] Audio SRAM 8KB (S2 B10; block is shared with MMU LUT / ELE
+        setOcram2M1Mode; /*!< OCRAM2 Memory 1   (S2 B7, 112 KB total, ~99 KB usable est.) */
+    memcon_power_mode_t setLlcCacheMode; /*!< LLC cache 224KB (S2 B8) */
+    memcon_power_mode_t setAudio8KbMode; /*!< Audio SRAM 8KB (S2 B10; block is shared with MMU LUT / ELE
                                             Instr&Data / MICFIL FIR / ASRC RAM) */
-    memcon_power_mode_t setM85TcmMode;   /*!< [EXPERIMENTAL] M85 CPU TCM + cache (S4 B0–B3, S5 B0) */
-    memcon_power_mode_t setNpuTcmMode;   /*!< [EXPERIMENTAL] NPU TCM (S6 B0, S7 B0) */
-    memcon_power_mode_t setCommTcmMode;  /*!< [EXPERIMENTAL] COMM SRAM (S10 B0, S11 B0) */
-    memcon_power_mode_t setMediaTcmMode; /*!< [EXPERIMENTAL] Media SRAM (S9 B0) */
+    memcon_power_mode_t setM85TcmMode;   /*!< M85 CPU TCM + cache (S4 B0–B3, S5 B0) */
+    memcon_power_mode_t setNpuTcmMode;   /*!< NPU TCM (S6 B0, S7 B0) */
+    memcon_power_mode_t setCommTcmMode;  /*!< COMM SRAM (S10 B0, S11 B0) */
+    memcon_power_mode_t setMediaTcmMode; /*!< Media SRAM (S9 B0) */
 } power_deep_sleep_config_t;
 
 /*!
@@ -1371,6 +1371,15 @@ status_t POWER_EnterDeepPowerDown(const power_deep_power_down_config_t *config);
  */
 status_t POWER_EnterLowPowerMode(power_low_power_mode_t lowPowerMode, const void *lpModeConfig);
 
+/*!
+ * @brief Set the low-power mode for a memory region.
+ *
+ * @param mem  Target memory region.
+ * @param mode  Low-power mode to set.
+ * @retval kStatus_Success         Operation completed successfully.
+ * @retval kStatus_InvalidArgument Invalid memory region or power mode.
+ */
+status_t POWER_SetMemoryLowPowerMode(power_memory_t mem, memcon_power_mode_t mode);
 /*! @} */
 
 #if defined(__cplusplus)
