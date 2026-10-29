@@ -1,4 +1,4 @@
-# Copyright 2024-2025 NXP
+# Copyright 2024-2026 NXP
 # All rights reserved.
 #
 # SPDX-License-Identifier: BSD-3-Clause
@@ -103,6 +103,12 @@ choice MCUX_HW_DEVICE_PART_MIMXRT1151
     config MCUX_HW_DEVICE_PART_MIMXRT1151XVM8B
     bool "MIMXRT1151XVM8B"
     select MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
+    config MCUX_HW_DEVICE_PART_MIMXRT1151CHM8B
+    bool "MIMXRT1151CHM8B"
+    select MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
+    config MCUX_HW_DEVICE_PART_MIMXRT1151CVM8B
+    bool "MIMXRT1151CVM8B"
+    select MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
 endchoice
 
 config MCUX_HW_DEVICE_ID
@@ -115,6 +121,8 @@ config MCUX_HW_DEVICE_PART
     default "MIMXRT1151DVM8B" if MCUX_HW_DEVICE_PART_MIMXRT1151DVM8B
     default "MIMXRT1151XHM8B" if MCUX_HW_DEVICE_PART_MIMXRT1151XHM8B
     default "MIMXRT1151XVM8B" if MCUX_HW_DEVICE_PART_MIMXRT1151XVM8B
+    default "MIMXRT1151CHM8B" if MCUX_HW_DEVICE_PART_MIMXRT1151CHM8B
+    default "MIMXRT1151CVM8B" if MCUX_HW_DEVICE_PART_MIMXRT1151CVM8B
 
 # ip information
 
@@ -184,21 +192,6 @@ config MCUX_HW_IP_DriverType_DCIC
     depends on MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
 
 config MCUX_HW_IP_DriverType_DMAMUX32
-    bool
-    default y
-    depends on MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
-
-config MCUX_HW_IP_DriverType_DSI_HOST_APB_PKT_IF
-    bool
-    default y
-    depends on MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
-
-config MCUX_HW_IP_DriverType_DSI_HOST_DPI_INTFC
-    bool
-    default y
-    depends on MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
-
-config MCUX_HW_IP_DriverType_DSI_HOST_NXP_FDSOI28_DPHY_INTFC
     bool
     default y
     depends on MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
@@ -329,16 +322,6 @@ config MCUX_HW_IP_DriverType_LPUART
     depends on MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
 
 config MCUX_HW_IP_DriverType_MECC64
-    bool
-    default y
-    depends on MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
-
-config MCUX_HW_IP_DriverType_MIPI_CSI2RX
-    bool
-    default y
-    depends on MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx
-
-config MCUX_HW_IP_DriverType_MIPI_DSI_SPLIT
     bool
     default y
     depends on MCUX_HW_DEVICE_ID_MIMXRT1151xxxxx

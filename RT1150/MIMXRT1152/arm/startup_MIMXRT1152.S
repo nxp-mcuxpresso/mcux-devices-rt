@@ -2,9 +2,9 @@
 /*  @file:    startup_MIMXRT1152.s                                           */
 /*  @purpose: CMSIS Cortex-M7 Core Device Startup File                       */
 /*            MIMXRT1152                                                     */
-/*  @version: 0.2                                                            */
-/*  @date:    2026-2-26                                                      */
-/*  @build:   b260701                                                        */
+/*  @version: 0.3                                                            */
+/*  @date:    2026-10-23                                                     */
+/*  @build:   b261029                                                        */
 /* ------------------------------------------------------------------------- */
 /*                                                                           */
 /* Copyright 1997-2016 Freescale Semiconductor, Inc.                         */
@@ -101,7 +101,7 @@ __Vectors:
     .long   MIPI_DSI_IRQHandler                             /* MIPI_DSI interrupt*/
     .long   GPU2D_IRQHandler                                /* GPU2D interrupt*/
     .long   GPIO6_Combined_0_15_IRQHandler                  /* Combined interrupt indication for GPIO6 signal 0 throughout 15*/
-    .long   GPIO6_Combined_16_31_IRQHandler                 /* Combined interrupt indication for GPIO6 signal 16 throughout 31*/
+    .long   Reserved78_IRQHandler                           /* Reserved interrupt*/
     .long   DAC_IRQHandler                                  /* DAC interrupt*/
     .long   KEY_MANAGER_IRQHandler                          /* PUF interrupt*/
     .long   WDOG2_IRQHandler                                /* WDOG2 interrupt*/
@@ -126,7 +126,7 @@ __Vectors:
     .long   TMPSNS_LOW_HIGH_IRQHandler                      /* TMPSNS low high interrupt*/
     .long   TMPSNS_PANIC_IRQHandler                         /* TMPSNS panic interrupt*/
     .long   LPSR_LP8_BROWNOUT_IRQHandler                    /* LPSR 1p8 brownout interrupt*/
-    .long   LPSR_LP0_BROWNOUT_IRQHandler                    /* LPSR 1p0 brownout interrupt*/
+    .long   Reserved103_IRQHandler                          /* Reserved interrupt*/
     .long   ADC1_IRQHandler                                 /* ADC1 interrupt*/
     .long   ADC2_IRQHandler                                 /* ADC2 interrupt*/
     .long   USBPHY1_IRQHandler                              /* USBPHY1 interrupt*/
@@ -1109,7 +1109,7 @@ ENET_QOS_PMT_IRQHandler:
     def_irq_handler    MIPI_DSI_DriverIRQHandler
     def_irq_handler    GPU2D_IRQHandler
     def_irq_handler    GPIO6_Combined_0_15_IRQHandler
-    def_irq_handler    GPIO6_Combined_16_31_IRQHandler
+    def_irq_handler    Reserved78_IRQHandler
     def_irq_handler    DAC_IRQHandler
     def_irq_handler    KEY_MANAGER_IRQHandler
     def_irq_handler    WDOG2_IRQHandler
@@ -1134,7 +1134,7 @@ ENET_QOS_PMT_IRQHandler:
     def_irq_handler    TMPSNS_LOW_HIGH_IRQHandler
     def_irq_handler    TMPSNS_PANIC_IRQHandler
     def_irq_handler    LPSR_LP8_BROWNOUT_IRQHandler
-    def_irq_handler    LPSR_LP0_BROWNOUT_IRQHandler
+    def_irq_handler    Reserved103_IRQHandler
     def_irq_handler    ADC1_IRQHandler
     def_irq_handler    ADC2_IRQHandler
     def_irq_handler    USBPHY1_IRQHandler

@@ -1,15 +1,17 @@
 #!armclang --target=arm-arm-none-eabi -mcpu=cortex-m7 -E -x c
 /*
 ** ###################################################################
-**     Processors:          MIMXRT1151DHM8B
+**     Processors:          MIMXRT1151CHM8B
+**                          MIMXRT1151CVM8B
+**                          MIMXRT1151DHM8B
 **                          MIMXRT1151DVM8B
 **                          MIMXRT1151XHM8B
 **                          MIMXRT1151XVM8B
 **
 **     Compiler:            Keil ARM C/C++ Compiler
-**     Reference manual:    IMXRT1150RM, Rev 1, 01/2026
+**     Reference manual:    IMXRT1150RM, Rev 1.1, 10/2026
 **     Version:             rev. 0.1, 2026-01-09
-**     Build:               b260622
+**     Build:               b261023
 **
 **     Abstract:
 **         Linker file for the Keil ARM C/C++ Compiler

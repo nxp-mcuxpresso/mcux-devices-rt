@@ -89,5 +89,7 @@ device.hardware_data:
           - name: "MIMXRT1152DVM8B"
           - name: "MIMXRT1152XHM8B"
           - name: "MIMXRT1152XVM8B"
+          - name: "MIMXRT1152CHM8B"
+          - name: "MIMXRT1152CVM8B"
         modules:
 ...

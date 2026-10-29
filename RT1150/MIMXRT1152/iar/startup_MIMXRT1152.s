@@ -2,9 +2,9 @@
 ;  @file:    startup_MIMXRT1152.s
 ;  @purpose: CMSIS Cortex-M7 Core Device Startup File
 ;            MIMXRT1152
-;  @version: 0.2
-;  @date:    2026-2-26
-;  @build:   b260701
+;  @version: 0.3
+;  @date:    2026-10-23
+;  @build:   b261029
 ; -------------------------------------------------------------------------
 ;
 ; Copyright 1997-2016 Freescale Semiconductor, Inc.
@@ -129,7 +129,7 @@ __vector_table_0x1c
         DCD     MIPI_DSI_IRQHandler                           ;MIPI_DSI interrupt
         DCD     GPU2D_IRQHandler                              ;GPU2D interrupt
         DCD     GPIO6_Combined_0_15_IRQHandler                ;Combined interrupt indication for GPIO6 signal 0 throughout 15
-        DCD     GPIO6_Combined_16_31_IRQHandler               ;Combined interrupt indication for GPIO6 signal 16 throughout 31
+        DCD     Reserved78_IRQHandler                         ;Reserved interrupt
         DCD     DAC_IRQHandler                                ;DAC interrupt
         DCD     KEY_MANAGER_IRQHandler                        ;PUF interrupt
         DCD     WDOG2_IRQHandler                              ;WDOG2 interrupt
@@ -154,7 +154,7 @@ __vector_table_0x1c
         DCD     TMPSNS_LOW_HIGH_IRQHandler                    ;TMPSNS low high interrupt
         DCD     TMPSNS_PANIC_IRQHandler                       ;TMPSNS panic interrupt
         DCD     LPSR_LP8_BROWNOUT_IRQHandler                  ;LPSR 1p8 brownout interrupt
-        DCD     LPSR_LP0_BROWNOUT_IRQHandler                  ;LPSR 1p0 brownout interrupt
+        DCD     Reserved103_IRQHandler                        ;Reserved interrupt
         DCD     ADC1_IRQHandler                               ;ADC1 interrupt
         DCD     ADC2_IRQHandler                               ;ADC2 interrupt
         DCD     USBPHY1_IRQHandler                            ;USBPHY1 interrupt
@@ -741,7 +741,7 @@ MIPI_DSI_IRQHandler
 
         PUBWEAK GPU2D_IRQHandler
         PUBWEAK GPIO6_Combined_0_15_IRQHandler
-        PUBWEAK GPIO6_Combined_16_31_IRQHandler
+        PUBWEAK Reserved78_IRQHandler
         PUBWEAK DAC_IRQHandler
         PUBWEAK KEY_MANAGER_IRQHandler
         PUBWEAK WDOG2_IRQHandler
@@ -802,7 +802,7 @@ SPDIF_IRQHandler
         PUBWEAK TMPSNS_LOW_HIGH_IRQHandler
         PUBWEAK TMPSNS_PANIC_IRQHandler
         PUBWEAK LPSR_LP8_BROWNOUT_IRQHandler
-        PUBWEAK LPSR_LP0_BROWNOUT_IRQHandler
+        PUBWEAK Reserved103_IRQHandler
         PUBWEAK ADC1_IRQHandler
         PUBWEAK ADC2_IRQHandler
         PUBWEAK USBPHY1_IRQHandler
@@ -1123,7 +1123,7 @@ MIPI_CSI_DriverIRQHandler
 MIPI_DSI_DriverIRQHandler
 GPU2D_IRQHandler
 GPIO6_Combined_0_15_IRQHandler
-GPIO6_Combined_16_31_IRQHandler
+Reserved78_IRQHandler
 DAC_IRQHandler
 KEY_MANAGER_IRQHandler
 WDOG2_IRQHandler
@@ -1148,7 +1148,7 @@ TMPSNS_INT_IRQHandler
 TMPSNS_LOW_HIGH_IRQHandler
 TMPSNS_PANIC_IRQHandler
 LPSR_LP8_BROWNOUT_IRQHandler
-LPSR_LP0_BROWNOUT_IRQHandler
+Reserved103_IRQHandler
 ADC1_IRQHandler
 ADC2_IRQHandler
 USBPHY1_IRQHandler
