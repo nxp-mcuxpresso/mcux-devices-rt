@@ -47,7 +47,7 @@ if (CONFIG_MCUX_COMPONENT_driver.flexcomm_qspi_flr_dma)
 endif()
 
 if (CONFIG_MCUX_COMPONENT_driver.event_ctrl)
-    mcux_component_version(1.0.0)
+    mcux_component_version(1.1.0)
     mcux_add_source( SOURCES fsl_event_ctrl.c fsl_event_ctrl.h )
     mcux_add_include( INCLUDES . )
 endif()
