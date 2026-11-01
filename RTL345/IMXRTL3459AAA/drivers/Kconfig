@@ -49,6 +49,10 @@ menu "Device specific drivers configuration"
          default y
          depends on MCUX_HW_CORE_ID_CM55_CORE0
 
+    config MCUX_COMPONENT_driver.nss_event
+         bool "nss_event"
+         default n
+
     # SoC part of the unified eDMA driver for the NSS eDMA, selected by driver.edma_unified.
     config MCUX_COMPONENT_driver.edma_soc
          bool "edma_soc"
