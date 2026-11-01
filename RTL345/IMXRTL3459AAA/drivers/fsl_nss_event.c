@@ -52,12 +52,6 @@ nss_event_status_t NSS_EVENT_GetXspOverflowStatus(const NSS_EVENT_BUS_Type *base
            (nss_event_status_t)base->XSP_EVENT_OVERFLOW_STATUS0;
 }
 
-void NSS_EVENT_ClearXspOverflowStatus(NSS_EVENT_BUS_Type *base, nss_event_status_t mask)
-{
-    base->XSP_EVENT_OVERFLOW_STATUS0 = (uint32_t)mask;
-    base->XSP_EVENT_OVERFLOW_STATUS1 = (uint32_t)(mask >> 32U);
-}
-
 status_t NSS_EVENT_SetIrqSource(NSS_EVENT_BUS_Type *base, uint32_t progIrq, nss_event_line_t line)
 {
     if ((progIrq >= NSS_EVENT_PROG_IRQ_COUNT) || ((uint32_t)line >= (uint32_t)kNSS_EVENT_LINE_COUNT))

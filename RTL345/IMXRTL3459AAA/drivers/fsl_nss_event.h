@@ -221,17 +221,14 @@ void NSS_EVENT_ClearEventStatus(NSS_EVENT_BUS_Type *base, nss_event_status_t mas
 
 /*!
  * @brief Get the XSP overflow status: lines whose pulses were lost on the way into the XSP.
+ *
+ * How the hardware clears this status is not described in the register header and was not seen on
+ * the FPGA (no overflow could be provoked), so the driver only reads it.
+ *
  * @param base NSS EVENT_BUS base
  * @return Bit n set: line n lost one or more pulses.
  */
 nss_event_status_t NSS_EVENT_GetXspOverflowStatus(const NSS_EVENT_BUS_Type *base);
-
-/*!
- * @brief Clear the XSP overflow status.
- * @param base NSS EVENT_BUS base
- * @param mask Lines to clear, bit n is line n.
- */
-void NSS_EVENT_ClearXspOverflowStatus(NSS_EVENT_BUS_Type *base, nss_event_status_t mask);
 
 /*! @} */
 
