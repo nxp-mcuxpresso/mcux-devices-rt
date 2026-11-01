@@ -52,6 +52,12 @@ if (CONFIG_MCUX_COMPONENT_driver.event_ctrl)
     mcux_add_include( INCLUDES . )
 endif()
 
+if (CONFIG_MCUX_COMPONENT_driver.edma_soc)
+    mcux_component_version(2.0.0)
+    mcux_add_source( SOURCES fsl_edma_soc.c fsl_edma_soc.h )
+    mcux_add_include( INCLUDES . )
+endif()
+
 if (CONFIG_MCUX_COMPONENT_driver.dma_mux)
     mcux_component_version(0.0.1)
     mcux_add_source( SOURCES fsl_dma_mux.h )

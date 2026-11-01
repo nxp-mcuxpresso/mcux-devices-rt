@@ -87,3 +87,9 @@ config MCUX_HW_IP_DriverType_EDMA5
     default y
     depends on MCUX_HW_DEVICE_ID_IMXRTL3459AAAxxxxx
 
+# ip information
+
+# The NSS eDMA (DMA5), reachable from the NSS core.
+config MCUX_HW_IP_DriverType_EDMA5
+    bool
+    default y
