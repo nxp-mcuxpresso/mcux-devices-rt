@@ -68,9 +68,6 @@
 #define DMA_CH_PRI_APL         DMA5_CH_PRI_APL
 #define DMA_CH_PRI_DPA         DMA5_CH_PRI_DPA
 #define DMA_CH_PRI_ECP         DMA5_CH_PRI_ECP
-/* CH_SBR of the NSS eDMA has no privileged access level and master ID fields: they read as 0. */
-#define DMA_CH_SBR_PAL_MASK 0U
-#define DMA_CH_SBR_MID_MASK 0U
 
 /*! @} */
 
