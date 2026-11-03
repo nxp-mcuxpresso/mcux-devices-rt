@@ -12,9 +12,9 @@
 **                          MIMXRT2663XVVAA_cm85
 **
 **     Compiler:            GNU C Compiler
-**     Reference manual:    iMXRT2660RM Rev.1 DraftN, 08/2026
-**     Version:             rev. 1.0, 2026-08-18
-**     Build:               b260818
+**     Reference manual:    iMXRT2660RM Rev.1, 10/2026
+**     Version:             rev. 1.0, 2026-11-02
+**     Build:               b261103
 **
 **     Abstract:
 **         Linker file for the GNU C Compiler
@@ -28,6 +28,7 @@
 **
 ** ###################################################################
 */
+
 
 ENTRY(Reset_Handler)
 
@@ -423,4 +424,3 @@ __CONTAINER_IMG_OFFSET        = m_app_image_offset - m_container_offset;
 __CONTAINER_IMG_LOAD_ADDR     = ORIGIN(m_interrupts);
 __CONTAINER_IMG_ENTRY_ADDR    = ORIGIN(m_interrupts);
 __CONTAINER_IMG_SIZE          = text_data_end - __VECTOR_TABLE;
-

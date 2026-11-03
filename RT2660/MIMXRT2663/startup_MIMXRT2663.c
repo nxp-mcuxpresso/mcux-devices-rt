@@ -1,7 +1,7 @@
 //*****************************************************************************
 // MIMXRT2663_cm85 startup code
 //
-// Version : 141026
+// Version : 031126
 //*****************************************************************************
 //
 // Copyright 2016-2026 NXP
@@ -581,7 +581,7 @@ WEAK void MEDIA__DCIF_CH8_IRQHandler(void);
 WEAK void MEDIA__CSI_IRQHandler(void);
 WEAK void MEDIA__REFORMATTER_IRQHandler(void);
 WEAK void MEDIA__ISI_IRQHandler(void);
-WEAK void MEDIA__TINGPU_IRQHandler(void);
+WEAK void MEDIA__FLEXGPU_IRQHandler(void);
 WEAK void MEDIA__JPEGDEC_IRQHandler(void);
 WEAK void MEDIA__MIPI_CSI_IRQHandler(void);
 WEAK void MEDIA__MIPI_DSI_IRQHandler(void);
@@ -715,16 +715,7 @@ void Reserved193_DriverIRQHandler(void) ALIAS(DefaultISR);
 void Reserved194_DriverIRQHandler(void) ALIAS(DefaultISR);
 void LPSPI_DriverIRQHandler(uint32_t instance) ALIAS(DefaultISR1);
 void LPUART_DriverIRQHandler(uint32_t instance) ALIAS(DefaultISR1);
-void HSP__GPIO_0_CH0_DriverIRQHandler(void) ALIAS(DefaultISR);
-void HSP__GPIO_0_CH1_DriverIRQHandler(void) ALIAS(DefaultISR);
-void HSP__GPIO_1_CH0_DriverIRQHandler(void) ALIAS(DefaultISR);
-void HSP__GPIO_1_CH1_DriverIRQHandler(void) ALIAS(DefaultISR);
-void HSP__GPIO_2_CH0_DriverIRQHandler(void) ALIAS(DefaultISR);
-void HSP__GPIO_2_CH1_DriverIRQHandler(void) ALIAS(DefaultISR);
-void HSP__GPIO_3_CH0_DriverIRQHandler(void) ALIAS(DefaultISR);
-void HSP__GPIO_3_CH1_DriverIRQHandler(void) ALIAS(DefaultISR);
-void HSP__GPIO_4_CH0_DriverIRQHandler(void) ALIAS(DefaultISR);
-void HSP__GPIO_4_CH1_DriverIRQHandler(void) ALIAS(DefaultISR);
+void GPIO_DriverIRQHandler(uint32_t instance) ALIAS(DefaultISR1);
 void Reserved216_DriverIRQHandler(void) ALIAS(DefaultISR);
 void Reserved217_DriverIRQHandler(void) ALIAS(DefaultISR);
 void Reserved218_DriverIRQHandler(void) ALIAS(DefaultISR);
@@ -747,8 +738,6 @@ void Reserved246_DriverIRQHandler(void) ALIAS(DefaultISR);
 void Reserved247_DriverIRQHandler(void) ALIAS(DefaultISR);
 void Reserved248_DriverIRQHandler(void) ALIAS(DefaultISR);
 void Reserved249_DriverIRQHandler(void) ALIAS(DefaultISR);
-void WAKE__GPIO_CH0_DriverIRQHandler(void) ALIAS(DefaultISR);
-void WAKE__GPIO_CH1_DriverIRQHandler(void) ALIAS(DefaultISR);
 void PDM_EventHandleIRQ(uint32_t instance) ALIAS(DefaultISR1);
 void PDM_ErrorHandleIRQ(uint32_t instance) ALIAS(DefaultISR1);
 void PDM_HwvadEventHandleIRQ(uint32_t instance) ALIAS(DefaultISR1);
@@ -759,8 +748,6 @@ void Reserved264_DriverIRQHandler(void) ALIAS(DefaultISR);
 void VBAT__TDET_DriverIRQHandler(void) ALIAS(DefaultISR);
 void VBAT__LPTMR_DriverIRQHandler(void) ALIAS(DefaultISR);
 void VBAT__RTC_DriverIRQHandler(void) ALIAS(DefaultISR);
-void VBAT__GPIO_CH0_DriverIRQHandler(void) ALIAS(DefaultISR);
-void VBAT__GPIO_CH1_DriverIRQHandler(void) ALIAS(DefaultISR);
 void VBAT__VBATCON_DriverIRQHandler(void) ALIAS(DefaultISR);
 void AUDIO__TRDC_MGR_DriverIRQHandler(void) ALIAS(DefaultISR);
 void SAI_DriverIRQHandler(uint32_t instance) ALIAS(DefaultISR1);
@@ -821,7 +808,7 @@ void MEDIA__DCIF_CH8_DriverIRQHandler(void) ALIAS(DefaultISR);
 void CSI_CommonDriverIRQHandler(uint32_t instance) ALIAS(DefaultISR1);
 void MEDIA__REFORMATTER_DriverIRQHandler(void) ALIAS(DefaultISR);
 void MEDIA__ISI_DriverIRQHandler(void) ALIAS(DefaultISR);
-void MEDIA__TINGPU_DriverIRQHandler(void) ALIAS(DefaultISR);
+void MEDIA__FLEXGPU_DriverIRQHandler(void) ALIAS(DefaultISR);
 void MEDIA__JPEGDEC_DriverIRQHandler(void) ALIAS(DefaultISR);
 void MEDIA__MIPI_CSI_DriverIRQHandler(void) ALIAS(DefaultISR);
 void MIPI_DSI_CommonDriverIRQHandler(uint32_t instance) ALIAS(DefaultISR1);
@@ -1867,52 +1854,52 @@ WEAK void HSP__LPUART_5_IRQHandler(void)
 
 WEAK void HSP__GPIO_0_CH0_IRQHandler(void)
 {
-    HSP__GPIO_0_CH0_DriverIRQHandler();
+    GPIO_DriverIRQHandler(0U);
 }
 
 WEAK void HSP__GPIO_0_CH1_IRQHandler(void)
 {
-    HSP__GPIO_0_CH1_DriverIRQHandler();
+    GPIO_DriverIRQHandler(0U);
 }
 
 WEAK void HSP__GPIO_1_CH0_IRQHandler(void)
 {
-    HSP__GPIO_1_CH0_DriverIRQHandler();
+    GPIO_DriverIRQHandler(1U);
 }
 
 WEAK void HSP__GPIO_1_CH1_IRQHandler(void)
 {
-    HSP__GPIO_1_CH1_DriverIRQHandler();
+    GPIO_DriverIRQHandler(1U);
 }
 
 WEAK void HSP__GPIO_2_CH0_IRQHandler(void)
 {
-    HSP__GPIO_2_CH0_DriverIRQHandler();
+    GPIO_DriverIRQHandler(2U);
 }
 
 WEAK void HSP__GPIO_2_CH1_IRQHandler(void)
 {
-    HSP__GPIO_2_CH1_DriverIRQHandler();
+    GPIO_DriverIRQHandler(2U);
 }
 
 WEAK void HSP__GPIO_3_CH0_IRQHandler(void)
 {
-    HSP__GPIO_3_CH0_DriverIRQHandler();
+    GPIO_DriverIRQHandler(3U);
 }
 
 WEAK void HSP__GPIO_3_CH1_IRQHandler(void)
 {
-    HSP__GPIO_3_CH1_DriverIRQHandler();
+    GPIO_DriverIRQHandler(3U);
 }
 
 WEAK void HSP__GPIO_4_CH0_IRQHandler(void)
 {
-    HSP__GPIO_4_CH0_DriverIRQHandler();
+    GPIO_DriverIRQHandler(4U);
 }
 
 WEAK void HSP__GPIO_4_CH1_IRQHandler(void)
 {
-    HSP__GPIO_4_CH1_DriverIRQHandler();
+    GPIO_DriverIRQHandler(4U);
 }
 
 WEAK void Reserved216_IRQHandler(void)
@@ -2117,12 +2104,12 @@ WEAK void WAKE__LPUART_1_IRQHandler(void)
 
 WEAK void WAKE__GPIO_CH0_IRQHandler(void)
 {
-    WAKE__GPIO_CH0_DriverIRQHandler();
+    GPIO_DriverIRQHandler(5U);
 }
 
 WEAK void WAKE__GPIO_CH1_IRQHandler(void)
 {
-    WAKE__GPIO_CH1_DriverIRQHandler();
+    GPIO_DriverIRQHandler(5U);
 }
 
 WEAK void WAKE__MICFIL_EVENT_IRQHandler(void)
@@ -2177,12 +2164,12 @@ WEAK void VBAT__RTC_IRQHandler(void)
 
 WEAK void VBAT__GPIO_CH0_IRQHandler(void)
 {
-    VBAT__GPIO_CH0_DriverIRQHandler();
+    GPIO_DriverIRQHandler(6U);
 }
 
 WEAK void VBAT__GPIO_CH1_IRQHandler(void)
 {
-    VBAT__GPIO_CH1_DriverIRQHandler();
+    GPIO_DriverIRQHandler(6U);
 }
 
 WEAK void VBAT__VBATCON_IRQHandler(void)
@@ -2560,9 +2547,9 @@ WEAK void MEDIA__ISI_IRQHandler(void)
     MEDIA__ISI_DriverIRQHandler();
 }
 
-WEAK void MEDIA__TINGPU_IRQHandler(void)
+WEAK void MEDIA__FLEXGPU_IRQHandler(void)
 {
-    MEDIA__TINGPU_DriverIRQHandler();
+    MEDIA__FLEXGPU_DriverIRQHandler();
 }
 
 WEAK void MEDIA__JPEGDEC_IRQHandler(void)
@@ -2936,7 +2923,7 @@ void (*const STARTUP_VT_SYMBOL[])(void) = {
     MEDIA__CSI_IRQHandler,               // 342: CSI:CSI Interrupt Request
     MEDIA__REFORMATTER_IRQHandler,       // 343: MEDIA REFORMATTER interrupt
     MEDIA__ISI_IRQHandler,               // 344: MEDIA ISI interrupt
-    MEDIA__TINGPU_IRQHandler,            // 345: MEDIA TINGPU interrupt
+    MEDIA__FLEXGPU_IRQHandler,           // 345: MEDIA FLEXGPU interrupt
     MEDIA__JPEGDEC_IRQHandler,           // 346: MEDIA JPEGDEC interrupt
     MEDIA__MIPI_CSI_IRQHandler,          // 347: MIPI_CSI: Interrupt Request
     MEDIA__MIPI_DSI_IRQHandler,          // 348: MIPI_DSI: Interrupt Request

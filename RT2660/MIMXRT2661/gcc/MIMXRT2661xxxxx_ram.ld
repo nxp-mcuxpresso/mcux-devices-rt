@@ -8,9 +8,9 @@
 **                          MIMXRT2661XVV8A_cm85
 **
 **     Compiler:            GNU C Compiler
-**     Reference manual:    iMXRT2660RM Rev.1 DraftN, 08/2026
-**     Version:             rev. 1.0, 2026-08-18
-**     Build:               b260818
+**     Reference manual:    iMXRT2660RM Rev.1, 10/2026
+**     Version:             rev. 1.0, 2026-11-02
+**     Build:               b261103
 **
 **     Abstract:
 **         Linker file for the GNU C Compiler
