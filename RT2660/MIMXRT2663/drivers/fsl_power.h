@@ -506,7 +506,7 @@ typedef enum _power_wakeup_source
 #endif
     kPOWER_WakeupIrq_MediaReformatter = MEDIA__REFORMATTER_IRQn, /*!< MEDIA Reformatter (327) */
     kPOWER_WakeupIrq_MediaIsi         = MEDIA__ISI_IRQn,         /*!< MEDIA ISI (328) */
-    kPOWER_WakeupIrq_MediaTingpu      = MEDIA__TINGPU_IRQn,      /*!< MEDIA TinyGPU (329) */
+    kPOWER_WakeupIrq_MediaFlexgpu     = MEDIA__FLEXGPU_IRQn,      /*!< MEDIA FlexGPU (329) */
     kPOWER_WakeupIrq_MediaJpegDec     = MEDIA__JPEGDEC_IRQn,     /*!< MEDIA JPEG decoder (330) */
 #if defined(MIMXRT2662_SERIES) || defined(MIMXRT2663_SERIES)
     kPOWER_WakeupIrq_MediaMipiCsi     = MEDIA__MIPI_CSI_IRQn,    /*!< MEDIA MIPI CSI (331) */

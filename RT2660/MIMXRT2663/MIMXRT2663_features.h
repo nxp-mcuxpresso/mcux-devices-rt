@@ -1,7 +1,7 @@
 /*
 ** ###################################################################
 **     Version:             rev. 1.0, 2026-11-02
-**     Build:               b261103
+**     Build:               b261105
 **
 **     Abstract:
 **         Chip specific module features.
@@ -1057,6 +1057,8 @@
 #define FSL_FEATURE_XSPI_HAS_DDR (1)
 /* @brief XSPI has Environment Module Configuration */
 #define FSL_FEATURE_XSPI_HAS_EENV (0)
+/* @brief XSPI has AHB Performance Monitor */
+#define FSL_FEATURE_XSPI_HAS_PERF (0)
 
 /* DCIF module features */
 
@@ -1194,6 +1196,8 @@
 
 /* @brief Has ERRATA_052226. */
 #define FSL_FEATURE_SWT_HAS_ERRATA_052226 (0)
+/* @brief Has reigster RRR. */
+#define FSL_FEATURE_SWT_HAS_NO_RRR (1)
 
 #endif /* _MIMXRT2663_FEATURES_H_ */
 
