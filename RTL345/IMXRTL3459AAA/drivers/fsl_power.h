@@ -73,69 +73,69 @@ typedef enum _power_active_mode
  *
  * Every field is one RAM instance (2 bits in the *Active and *Lp registers).
  */
-#define POWER_MEM_ID(reg, first, count) \
-    (((uint32_t)(reg) << 16U) | ((uint32_t)(first) << 8U) | (uint32_t)(count))
+#define POWER_MEM_ID(reg, first, count) (((uint32_t)(reg) << 16U) | ((uint32_t)(first) << 8U) | (uint32_t)(count))
 
 /*!
  * @brief One instance of a memory group, e.g. POWER_MEM_INSTANCE(kPOWER_MemCtrlssItcm, 3U) for ITCM3.
  *
- * @p n must be lower than the number of instances of the group.
+ * @p n must be lower than the number of instances of the group. The result is not one of the enumerators of
+ * power_memory_t.
  */
-#define POWER_MEM_INSTANCE(mem, n)                                                                 \
-    ((power_memory_t)(((uint32_t)(mem) & 0xFFFF0000U) |                                            \
-                      (((((uint32_t)(mem) >> 8U) & 0xFFU) + (uint32_t)(n)) << 8U) | 1U))
+#define POWER_MEM_INSTANCE(mem, n) \
+    ((power_memory_t)(((uint32_t)(mem)&0xFFFF0000U) | (((((uint32_t)(mem) >> 8U) & 0xFFU) + (uint32_t)(n)) << 8U) | 1U))
 
 /*!
  * @brief Memories whose power the PMRC controls, as groups of RAM instances.
  *
  * A group sets all its instances with one register write; use POWER_MEM_INSTANCE() for a single instance.
  * The NSS U85 RAM is supplied by VDD_DIG and is not controlled here. The CTRLSS ROMs are controlled through the
- * deep-sleep configuration (see power_deep_sleep_config_t::romPowerDownMask).
+ * deep-sleep configuration (see power_deep_sleep_config_t::romPowerDownMask). The CTRLSS CM55 cache RAMs may only
+ * leave the active mode while the CM55 cache is disabled.
  */
 typedef enum _power_memory
 {
     /* CTRLSS CM55 */
-    kPOWER_MemCtrlssItcm       = POWER_MEM_ID(0U, 0U, 8U),  /*!< ITCM0-7 */
-    kPOWER_MemCtrlssDtcm       = POWER_MEM_ID(0U, 8U, 8U),  /*!< DTCM0-7 */
-    kPOWER_MemCtrlssDcache     = POWER_MEM_ID(1U, 0U, 8U),  /*!< D-cache data RAM 0-7 */
-    kPOWER_MemCtrlssIcache     = POWER_MEM_ID(1U, 8U, 2U),  /*!< I-cache data RAM 0-1 */
-    kPOWER_MemCtrlssIcacheTag  = POWER_MEM_ID(1U, 10U, 2U), /*!< I-cache tag RAM 0-1 */
-    kPOWER_MemCtrlssDcacheTag  = POWER_MEM_ID(1U, 12U, 4U), /*!< D-cache tag RAM 0-3 */
-    kPOWER_MemCtrlssOtpShadow  = POWER_MEM_ID(2U, 0U, 1U),  /*!< OTP shadow RAM */
-    kPOWER_MemCtrlssPkc        = POWER_MEM_ID(2U, 1U, 2U),  /*!< PKC RAM 0-1 */
+    kPOWER_MemCtrlssItcm      = POWER_MEM_ID(0U, 0U, 8U),  /*!< ITCM0-7 */
+    kPOWER_MemCtrlssDtcm      = POWER_MEM_ID(0U, 8U, 8U),  /*!< DTCM0-7 */
+    kPOWER_MemCtrlssDcache    = POWER_MEM_ID(1U, 0U, 8U),  /*!< D-cache data RAM 0-7 */
+    kPOWER_MemCtrlssIcache    = POWER_MEM_ID(1U, 8U, 2U),  /*!< I-cache data RAM 0-1 */
+    kPOWER_MemCtrlssIcacheTag = POWER_MEM_ID(1U, 10U, 2U), /*!< I-cache tag RAM 0-1 */
+    kPOWER_MemCtrlssDcacheTag = POWER_MEM_ID(1U, 12U, 4U), /*!< D-cache tag RAM 0-3 */
+    kPOWER_MemCtrlssOtpShadow = POWER_MEM_ID(2U, 0U, 1U),  /*!< OTP shadow RAM */
+    kPOWER_MemCtrlssPkc       = POWER_MEM_ID(2U, 1U, 2U),  /*!< PKC RAM 0-1 */
 
     /* NSS */
-    kPOWER_MemNssDma           = POWER_MEM_ID(3U, 0U, 1U),  /*!< AXI DMA RAM */
-    kPOWER_MemNssXspXram       = POWER_MEM_ID(3U, 1U, 1U),  /*!< XSP X RAM */
-    kPOWER_MemNssXspYram       = POWER_MEM_ID(3U, 2U, 1U),  /*!< XSP Y RAM */
-    kPOWER_MemNssXspPram       = POWER_MEM_ID(3U, 3U, 4U),  /*!< XSP P RAM 0-3 */
-    kPOWER_MemNssDcache        = POWER_MEM_ID(4U, 0U, 8U),  /*!< CM55 D-cache data RAM 0-7 */
-    kPOWER_MemNssIcache        = POWER_MEM_ID(4U, 8U, 2U),  /*!< CM55 I-cache data RAM 0-1 */
-    kPOWER_MemNssIcacheTag     = POWER_MEM_ID(4U, 10U, 2U), /*!< CM55 I-cache tag RAM 0-1 */
-    kPOWER_MemNssDcacheTag     = POWER_MEM_ID(4U, 12U, 4U), /*!< CM55 D-cache tag RAM 0-3 */
-    kPOWER_MemNssDnnRam0       = POWER_MEM_ID(5U, 0U, 8U),  /*!< DNN RAM 00-07 */
-    kPOWER_MemNssDnnRam1       = POWER_MEM_ID(5U, 8U, 8U),  /*!< DNN RAM 10-17 */
-    kPOWER_MemNssDnnRam2       = POWER_MEM_ID(6U, 0U, 8U),  /*!< DNN RAM 20-27 */
-    kPOWER_MemNssDnnRam3       = POWER_MEM_ID(6U, 8U, 8U),  /*!< DNN RAM 30-37 */
-    kPOWER_MemNssDnnRam4       = POWER_MEM_ID(7U, 0U, 8U),  /*!< DNN RAM 40-47 */
+    kPOWER_MemNssDma       = POWER_MEM_ID(3U, 0U, 1U),  /*!< AXI DMA RAM */
+    kPOWER_MemNssXspXram   = POWER_MEM_ID(3U, 1U, 1U),  /*!< XSP X RAM */
+    kPOWER_MemNssXspYram   = POWER_MEM_ID(3U, 2U, 1U),  /*!< XSP Y RAM */
+    kPOWER_MemNssXspPram   = POWER_MEM_ID(3U, 3U, 4U),  /*!< XSP P RAM 0-3 */
+    kPOWER_MemNssDcache    = POWER_MEM_ID(4U, 0U, 8U),  /*!< CM55 D-cache data RAM 0-7 */
+    kPOWER_MemNssIcache    = POWER_MEM_ID(4U, 8U, 2U),  /*!< CM55 I-cache data RAM 0-1 */
+    kPOWER_MemNssIcacheTag = POWER_MEM_ID(4U, 10U, 2U), /*!< CM55 I-cache tag RAM 0-1 */
+    kPOWER_MemNssDcacheTag = POWER_MEM_ID(4U, 12U, 4U), /*!< CM55 D-cache tag RAM 0-3 */
+    kPOWER_MemNssDnnRam0   = POWER_MEM_ID(5U, 0U, 8U),  /*!< DNN RAM 00-07 */
+    kPOWER_MemNssDnnRam1   = POWER_MEM_ID(5U, 8U, 8U),  /*!< DNN RAM 10-17 */
+    kPOWER_MemNssDnnRam2   = POWER_MEM_ID(6U, 0U, 8U),  /*!< DNN RAM 20-27 */
+    kPOWER_MemNssDnnRam3   = POWER_MEM_ID(6U, 8U, 8U),  /*!< DNN RAM 30-37 */
+    kPOWER_MemNssDnnRam4   = POWER_MEM_ID(7U, 0U, 8U),  /*!< DNN RAM 40-47 */
 
     /* ADSS */
-    kPOWER_MemAdssPram0        = POWER_MEM_ID(8U, 0U, 6U),  /*!< DSP P RAM 00-05 */
-    kPOWER_MemAdssPram1        = POWER_MEM_ID(8U, 6U, 6U),  /*!< DSP P RAM 10-15 */
-    kPOWER_MemAdssPram2        = POWER_MEM_ID(9U, 0U, 10U), /*!< DSP P RAM 20-29 */
-    kPOWER_MemAdssXram         = POWER_MEM_ID(10U, 0U, 16U), /*!< DSP X RAM 0-15 */
-    kPOWER_MemAdssYram         = POWER_MEM_ID(11U, 0U, 8U), /*!< DSP Y RAM 0-7 */
+    kPOWER_MemAdssPram0 = POWER_MEM_ID(8U, 0U, 6U),   /*!< DSP P RAM 00-05 */
+    kPOWER_MemAdssPram1 = POWER_MEM_ID(8U, 6U, 6U),   /*!< DSP P RAM 10-15 */
+    kPOWER_MemAdssPram2 = POWER_MEM_ID(9U, 0U, 10U),  /*!< DSP P RAM 20-29 */
+    kPOWER_MemAdssXram  = POWER_MEM_ID(10U, 0U, 16U), /*!< DSP X RAM 0-15 */
+    kPOWER_MemAdssYram  = POWER_MEM_ID(11U, 0U, 8U),  /*!< DSP Y RAM 0-7 */
 } power_memory_t;
 
 /*! @brief Power mode of a RAM instance (2-bit field of the *Active and *Lp registers). */
 typedef enum _power_mem_mode
 {
     kPOWER_MemActive    = 0U, /*!< Active. */
-    kPOWER_MemDeepSleep = 1U, /*!< Deep sleep: periphery off, content retained. */
+    kPOWER_MemRetention = 1U, /*!< Retention (the RAM "deep sleep" state): periphery off, content kept. */
     kPOWER_MemShutdown  = 2U, /*!< Shutdown: power gated, content lost. */
 } power_mem_mode_t;
 
-/*! @brief Source biasing of all RAMs in deep sleep (MemoryLpControl.memory_source_bias). */
+/*! @brief Source biasing of all RAMs in retention (MemoryLpControl.memory_source_bias). */
 typedef enum _power_mem_source_bias
 {
     kPOWER_MemSourceBiasBypass = 0U, /*!< Bypass switch (reset default). */
@@ -152,121 +152,124 @@ typedef enum _power_mem_source_bias
 /*!
  * @brief Peripheral wake-up sources from deep-sleep (WakeupSrc1/2), numbered as the PMRC wake-up bus.
  *
- * Only deep-sleep: power-down and deep-power-down wake only on pins and the LF timer. A source whose wake-up needs
- * a clock (WWDT, CTIMER, UTICK, OSTIMER, Flexcomm FIFO, SDMA) only wakes the chip if that clock is kept running in
- * deep-sleep through the CGU deep-sleep configuration (fsl_clock).
+ * Set in power_deep_sleep_config_t::wakeupSources: power-down and deep-power-down wake only on pins and the LF
+ * timer. A source whose wake-up needs a clock (WWDT, CTIMER, UTICK, OSTIMER, Flexcomm FIFO, SDMA) only wakes the
+ * chip if that clock is kept running in deep-sleep through the CGU deep-sleep configuration (fsl_clock).
  */
 typedef enum _power_wakeup_source
 {
-    kPOWER_WakeupWwdt           = 0U,  /*!< WWDT */
-    kPOWER_WakeupGint0          = 1U,  /*!< GINT0 */
-    kPOWER_WakeupGpioIntA       = 2U,  /*!< GPIO_INTA */
-    kPOWER_WakeupGpioIntB       = 3U,  /*!< GPIO_INTB */
-    kPOWER_WakeupGpioPint0      = 4U,  /*!< GPIO PINT0 */
-    kPOWER_WakeupGpioPint1      = 5U,  /*!< GPIO PINT1 */
-    kPOWER_WakeupGpioPint2      = 6U,  /*!< GPIO PINT2 */
-    kPOWER_WakeupGpioPint3      = 7U,  /*!< GPIO PINT3 */
-    kPOWER_WakeupGpioPint4      = 8U,  /*!< GPIO PINT4 */
-    kPOWER_WakeupGpioPint5      = 9U,  /*!< GPIO PINT5 */
-    kPOWER_WakeupGpioPint6      = 10U, /*!< GPIO PINT6 */
-    kPOWER_WakeupGpioPint7      = 11U, /*!< GPIO PINT7 */
-    kPOWER_WakeupSecGpioIntA    = 12U, /*!< SEC_GPIO_INTA */
-    kPOWER_WakeupSecGpioIntB    = 13U, /*!< SEC_GPIO_INTB */
-    kPOWER_WakeupSecGpioPint0   = 14U, /*!< SEC_GPIO PINT0 */
-    kPOWER_WakeupSecGpioPint1   = 15U, /*!< SEC_GPIO PINT1 */
-    kPOWER_WakeupCtimer0        = 16U, /*!< CTIMER0 */
-    kPOWER_WakeupCtimer1        = 17U, /*!< CTIMER1 */
-    kPOWER_WakeupCtimer2        = 18U, /*!< CTIMER2 */
-    kPOWER_WakeupCtimer3        = 19U, /*!< CTIMER3 */
-    kPOWER_WakeupCtimer4        = 20U, /*!< CTIMER4 */
-    kPOWER_WakeupUtick          = 21U, /*!< UTICK */
-    kPOWER_WakeupOstimer        = 22U, /*!< OSTIMER */
-    kPOWER_WakeupI3c            = 23U, /*!< I3C */
-    kPOWER_WakeupFlexcomm0Fifo  = 24U, /*!< FLEXCOMM0 FIFO */
-    kPOWER_WakeupFlexcomm1Fifo  = 25U, /*!< FLEXCOMM1 FIFO */
-    kPOWER_WakeupFlexcomm2Fifo  = 26U, /*!< FLEXCOMM2 FIFO */
-    kPOWER_WakeupFlexcomm3Fifo  = 27U, /*!< FLEXCOMM3 FIFO */
-    kPOWER_WakeupFlexcomm4Fifo  = 28U, /*!< FLEXCOMM4 FIFO */
-    kPOWER_WakeupFlexcomm5Fifo  = 29U, /*!< FLEXCOMM5 FIFO */
-    kPOWER_WakeupFlexcomm0      = 30U, /*!< FLEXCOMM0 */
-    kPOWER_WakeupFlexcomm1      = 31U, /*!< FLEXCOMM1 */
-    kPOWER_WakeupFlexcomm2      = 32U, /*!< FLEXCOMM2 */
-    kPOWER_WakeupFlexcomm3      = 33U, /*!< FLEXCOMM3 */
-    kPOWER_WakeupFlexcomm4      = 34U, /*!< FLEXCOMM4 */
-    kPOWER_WakeupFlexcomm5      = 35U, /*!< FLEXCOMM5 */
-    kPOWER_WakeupSdma0          = 36U, /*!< SDMA0 */
-    kPOWER_WakeupSdma1          = 37U, /*!< SDMA1 */
-    kPOWER_WakeupIwic           = 38U, /*!< IWIC WAKEUP */
-    kPOWER_WakeupNmi            = 39U, /*!< NMI, always wakes the chip, enabling it is not needed. */
+    kPOWER_WakeupWwdt          = 0U,  /*!< WWDT */
+    kPOWER_WakeupGint0         = 1U,  /*!< GINT0 */
+    kPOWER_WakeupGpioIntA      = 2U,  /*!< GPIO_INTA */
+    kPOWER_WakeupGpioIntB      = 3U,  /*!< GPIO_INTB */
+    kPOWER_WakeupGpioPint0     = 4U,  /*!< GPIO PINT0 */
+    kPOWER_WakeupGpioPint1     = 5U,  /*!< GPIO PINT1 */
+    kPOWER_WakeupGpioPint2     = 6U,  /*!< GPIO PINT2 */
+    kPOWER_WakeupGpioPint3     = 7U,  /*!< GPIO PINT3 */
+    kPOWER_WakeupGpioPint4     = 8U,  /*!< GPIO PINT4 */
+    kPOWER_WakeupGpioPint5     = 9U,  /*!< GPIO PINT5 */
+    kPOWER_WakeupGpioPint6     = 10U, /*!< GPIO PINT6 */
+    kPOWER_WakeupGpioPint7     = 11U, /*!< GPIO PINT7 */
+    kPOWER_WakeupSecGpioIntA   = 12U, /*!< SEC_GPIO_INTA */
+    kPOWER_WakeupSecGpioIntB   = 13U, /*!< SEC_GPIO_INTB */
+    kPOWER_WakeupSecGpioPint0  = 14U, /*!< SEC_GPIO PINT0 */
+    kPOWER_WakeupSecGpioPint1  = 15U, /*!< SEC_GPIO PINT1 */
+    kPOWER_WakeupCtimer0       = 16U, /*!< CTIMER0 */
+    kPOWER_WakeupCtimer1       = 17U, /*!< CTIMER1 */
+    kPOWER_WakeupCtimer2       = 18U, /*!< CTIMER2 */
+    kPOWER_WakeupCtimer3       = 19U, /*!< CTIMER3 */
+    kPOWER_WakeupCtimer4       = 20U, /*!< CTIMER4 */
+    kPOWER_WakeupUtick         = 21U, /*!< UTICK */
+    kPOWER_WakeupOstimer       = 22U, /*!< OSTIMER */
+    kPOWER_WakeupI3c           = 23U, /*!< I3C */
+    kPOWER_WakeupFlexcomm0Fifo = 24U, /*!< FLEXCOMM0 FIFO */
+    kPOWER_WakeupFlexcomm1Fifo = 25U, /*!< FLEXCOMM1 FIFO */
+    kPOWER_WakeupFlexcomm2Fifo = 26U, /*!< FLEXCOMM2 FIFO */
+    kPOWER_WakeupFlexcomm3Fifo = 27U, /*!< FLEXCOMM3 FIFO */
+    kPOWER_WakeupFlexcomm4Fifo = 28U, /*!< FLEXCOMM4 FIFO */
+    kPOWER_WakeupFlexcomm5Fifo = 29U, /*!< FLEXCOMM5 FIFO */
+    kPOWER_WakeupFlexcomm0     = 30U, /*!< FLEXCOMM0 */
+    kPOWER_WakeupFlexcomm1     = 31U, /*!< FLEXCOMM1 */
+    kPOWER_WakeupFlexcomm2     = 32U, /*!< FLEXCOMM2 */
+    kPOWER_WakeupFlexcomm3     = 33U, /*!< FLEXCOMM3 */
+    kPOWER_WakeupFlexcomm4     = 34U, /*!< FLEXCOMM4 */
+    kPOWER_WakeupFlexcomm5     = 35U, /*!< FLEXCOMM5 */
+    kPOWER_WakeupSdma0         = 36U, /*!< SDMA0 */
+    kPOWER_WakeupSdma1         = 37U, /*!< SDMA1 */
+    kPOWER_WakeupIwic          = 38U, /*!< IWIC WAKEUP */
+    kPOWER_WakeupNmi           = 39U, /*!< NMI, always wakes the chip, enabling it is not needed. */
 } power_wakeup_source_t;
 
 /*!
- * @brief DSWM pins that can wake the chip from a low-power mode (ExtResetEnable/Polarity1/2).
+ * @brief DSWM pins the PMRC handles: wake-up and reset pins (ExtResetEnable/Polarity1/2), pin reset and wake-up
+ *        causes (ResetCause1/2) and the configuration hold after power-down (DswmCfgHold1/2).
  *
- * The same numbering is used for the pin reset causes (power_reset_cause_t::pins) and the configuration hold
- * after power-down (power_down_config_t::holdPins).
+ * Used as bits of 64-bit masks, see POWER_PIN_MASK().
  */
-typedef enum _power_wakeup_pin
+typedef enum _power_pin
 {
-    kPOWER_WakeupPinSwm0_00 = 0U,
-    kPOWER_WakeupPinSwm0_01,
-    kPOWER_WakeupPinSwm0_02,
-    kPOWER_WakeupPinSwm0_03,
-    kPOWER_WakeupPinSwm0_04,
-    kPOWER_WakeupPinSwm0_05,
-    kPOWER_WakeupPinSwm0_06,
-    kPOWER_WakeupPinSwm0_07,
-    kPOWER_WakeupPinSwm0_08,
-    kPOWER_WakeupPinSwm0_09,
-    kPOWER_WakeupPinSwm0_10,
-    kPOWER_WakeupPinSwm0_11,
-    kPOWER_WakeupPinSwm1_00, /*!< 12 */
-    kPOWER_WakeupPinSwm1_01,
-    kPOWER_WakeupPinSwm1_02,
-    kPOWER_WakeupPinSwm1_03,
-    kPOWER_WakeupPinSwm1_04,
-    kPOWER_WakeupPinSwm1_05,
-    kPOWER_WakeupPinSwm1_06,
-    kPOWER_WakeupPinSwm1_07,
-    kPOWER_WakeupPinSwm1_08,
-    kPOWER_WakeupPinSwm1_09,
-    kPOWER_WakeupPinSwm1_10,
-    kPOWER_WakeupPinSwm1_11,
-    kPOWER_WakeupPinSwm2_00, /*!< 24 */
-    kPOWER_WakeupPinSwm2_01,
-    kPOWER_WakeupPinSwm2_02,
-    kPOWER_WakeupPinSwm2_03,
-    kPOWER_WakeupPinSwm2_04,
-    kPOWER_WakeupPinSwm2_05,
-    kPOWER_WakeupPinSwm2_06,
-    kPOWER_WakeupPinSwm2_07,
-    kPOWER_WakeupPinSwm2_08,
-    kPOWER_WakeupPinSwm2_09,
-    kPOWER_WakeupPinSwm2_10,
-    kPOWER_WakeupPinSwm2_11,
-    kPOWER_WakeupPinSwm3_00, /*!< 36 */
-    kPOWER_WakeupPinSwm3_01,
-    kPOWER_WakeupPinSwm3_02,
-    kPOWER_WakeupPinSwm3_03,
-    kPOWER_WakeupPinSwm3_04,
-    kPOWER_WakeupPinSwm3_05,
-    kPOWER_WakeupPinSwm3_06,
-    kPOWER_WakeupPinSwm3_07,
-    kPOWER_WakeupPinSwm3_08,
-    kPOWER_WakeupPinSwm3_09,
-    kPOWER_WakeupPinSwm3_10,
-    kPOWER_WakeupPinSwm3_11,
-    kPOWER_WakeupPinSwm3_12,
-    kPOWER_WakeupPinSwm3_13,
-    kPOWER_WakeupPinSwm3_14,
-    kPOWER_WakeupPinSwm3_15, /*!< 51 */
-    kPOWER_WakeupPinCount,   /*!< Number of pins. */
-} power_wakeup_pin_t;
+    kPOWER_PinSwm0_00 = 0U,
+    kPOWER_PinSwm0_01,
+    kPOWER_PinSwm0_02,
+    kPOWER_PinSwm0_03,
+    kPOWER_PinSwm0_04,
+    kPOWER_PinSwm0_05,
+    kPOWER_PinSwm0_06,
+    kPOWER_PinSwm0_07,
+    kPOWER_PinSwm0_08,
+    kPOWER_PinSwm0_09,
+    kPOWER_PinSwm0_10,
+    kPOWER_PinSwm0_11,
+    kPOWER_PinSwm1_00, /*!< 12 */
+    kPOWER_PinSwm1_01,
+    kPOWER_PinSwm1_02,
+    kPOWER_PinSwm1_03,
+    kPOWER_PinSwm1_04,
+    kPOWER_PinSwm1_05,
+    kPOWER_PinSwm1_06,
+    kPOWER_PinSwm1_07,
+    kPOWER_PinSwm1_08,
+    kPOWER_PinSwm1_09,
+    kPOWER_PinSwm1_10,
+    kPOWER_PinSwm1_11,
+    kPOWER_PinSwm2_00, /*!< 24 */
+    kPOWER_PinSwm2_01,
+    kPOWER_PinSwm2_02,
+    kPOWER_PinSwm2_03,
+    kPOWER_PinSwm2_04,
+    kPOWER_PinSwm2_05,
+    kPOWER_PinSwm2_06,
+    kPOWER_PinSwm2_07,
+    kPOWER_PinSwm2_08,
+    kPOWER_PinSwm2_09,
+    kPOWER_PinSwm2_10,
+    kPOWER_PinSwm2_11,
+    kPOWER_PinSwm3_00, /*!< 36 */
+    kPOWER_PinSwm3_01,
+    kPOWER_PinSwm3_02,
+    kPOWER_PinSwm3_03,
+    kPOWER_PinSwm3_04,
+    kPOWER_PinSwm3_05,
+    kPOWER_PinSwm3_06,
+    kPOWER_PinSwm3_07,
+    kPOWER_PinSwm3_08,
+    kPOWER_PinSwm3_09,
+    kPOWER_PinSwm3_10,
+    kPOWER_PinSwm3_11,
+    kPOWER_PinSwm3_12,
+    kPOWER_PinSwm3_13,
+    kPOWER_PinSwm3_14,
+    kPOWER_PinSwm3_15, /*!< 51 */
+    kPOWER_PinCount,   /*!< Number of pins. */
+} power_pin_t;
 
 /*! @brief Mask bit of a pin in the 64-bit pin masks. */
 #define POWER_PIN_MASK(pin) (1ULL << (uint32_t)(pin))
 
-/*! @brief Mask bit of a wake-up source in the mask of POWER_GetWakeupCause(). */
+/*!
+ * @brief Mask bit of a wake-up source, for power_deep_sleep_config_t::wakeupSources and
+ *        power_deep_sleep_wakeup_cause_t::sources.
+ */
 #define POWER_WAKEUP_SOURCE_MASK(source) (1ULL << (uint32_t)(source))
 
 /*!
@@ -278,11 +281,27 @@ typedef enum _power_wakeup_pin
  */
 typedef struct _power_wakeup_config
 {
-    uint64_t pins;           /*!< Wake-up pins, a mask of POWER_PIN_MASK(power_wakeup_pin_t). */
+    uint64_t pins;           /*!< Wake-up pins, a mask of POWER_PIN_MASK(power_pin_t). */
     uint64_t pinsActiveHigh; /*!< Pins of @ref pins that wake on high; the others wake on low. */
     uint32_t timerTicks;     /*!< Maximum time in the mode in LF oscillator periods (~10 us, +/-20 %);
                                   0 = no timer wake-up. */
 } power_wakeup_config_t;
+
+/*!
+ * @brief What woke the chip from the last deep-sleep, for POWER_GetDeepSleepWakeupCause().
+ *
+ * Mirrors the wake-up settings of power_deep_sleep_config_t. A wake-up from power-down or deep-power-down is a
+ * reboot and shows in the reset cause instead (kPOWER_ResetCauseLowPowerWakeup and power_reset_cause_t::pins).
+ */
+typedef struct _power_deep_sleep_wakeup_cause
+{
+    uint64_t sources; /*!< Peripheral sources, a mask of POWER_WAKEUP_SOURCE_MASK(power_wakeup_source_t)
+                           (WakeupCause1/2). */
+    uint64_t pins;    /*!< Wake-up pins, a mask of POWER_PIN_MASK(power_pin_t): the pin bits of
+                           ResetCause1/2 set during this deep-sleep. A pin whose bit was already set before the
+                           entry is not seen; clear it first with POWER_ClearResetCause() if that matters. */
+    bool timer;       /*!< LF timer: true when neither a source nor a pin woke the chip. */
+} power_deep_sleep_wakeup_cause_t;
 
 /*! @} */
 
@@ -297,7 +316,6 @@ typedef struct _power_wakeup_config
  * Also needed before entry, outside this structure:
  * - the deep-sleep state of the memories with POWER_SetMemoryLowPowerMode() (a memory not set keeps the reset
  *   value of its *Lp register);
- * - the peripheral wake-up sources with POWER_EnableWakeupSource();
  * - the deep-sleep clock configuration of the CGU (fsl_clock); the driver gates the CM55 clock itself.
  *
  * The voltages apply when the chip makes VDD_DIG and VDD_MEM itself (EXT_PMIC low); with an external PMIC its
@@ -306,6 +324,9 @@ typedef struct _power_wakeup_config
 typedef struct _power_deep_sleep_config
 {
     power_wakeup_config_t wakeup; /*!< Pin and timer wake-up. */
+    uint64_t wakeupSources;       /*!< Peripheral wake-up sources, a mask of
+                                       POWER_WAKEUP_SOURCE_MASK(power_wakeup_source_t) (WakeupSrc1/2). Not in
+                                       @ref wakeup because only deep-sleep has them. NMI always wakes the chip. */
     uint16_t vddDigMv;            /*!< VDD_DIG in deep-sleep in mV (DcdcControl.VsetDigDeepSleep). */
     uint16_t vddMemMv;            /*!< VDD_MEM in deep-sleep in mV (DcdcControl.VsetMemDeepSleep). */
     bool vddMemOnLdo;             /*!< Supply VDD_MEM from the memory LDO instead of the memory DCDC in deep-sleep
@@ -317,7 +338,7 @@ typedef struct _power_deep_sleep_config
 /*!
  * @brief Power-down configuration for POWER_EnterPowerDown().
  *
- * The memories to retain are set to kPOWER_MemDeepSleep, the others to kPOWER_MemShutdown, with
+ * The memories to retain are set to kPOWER_MemRetention, the others to kPOWER_MemShutdown, with
  * POWER_SetMemoryLowPowerMode() before entry.
  */
 typedef struct _power_down_config
@@ -325,9 +346,10 @@ typedef struct _power_down_config
     power_wakeup_config_t wakeup; /*!< Pin and timer wake-up. */
     uint16_t vddMemRetentionMv;   /*!< VDD_MEM from the memory LDO during power-down in mV, 500-990
                                        (LdoMemControl.set). Ignored with an external PMIC. */
-    uint64_t holdPins;            /*!< Pins whose configuration is held after the wake-up until software releases
-                                       it with POWER_ReleasePinHold(), a mask of POWER_PIN_MASK()
-                                       (DswmCfgHold1/2). The other pins return to their reset configuration. */
+    uint64_t holdPins;            /*!< Pins whose configuration stays frozen after the wake-up until software
+                                       releases it with POWER_ReleasePinHold(), so they do not glitch during the
+                                       boot; a mask of POWER_PIN_MASK() (DswmCfgHold1/2). The other pins return to
+                                       their reset configuration. */
 } power_down_config_t;
 
 /*! @brief Deep-power-down configuration for POWER_EnterDeepPowerDown(). */
@@ -362,13 +384,15 @@ enum _power_reset_cause_flags
     kPOWER_ResetCauseSoftwarePor    = (1UL << 12U), /*!< Software power-on reset (POWER_SoftwarePor()). */
     kPOWER_ResetCauseResetPin       = (1UL << 13U), /*!< RESET_N pin. */
     kPOWER_ResetCauseShortCircuit   = (1UL << 14U), /*!< ADSS short-circuit detection. */
+    kPOWER_ResetCauseAnalogGlitch   = (1UL << 15U), /*!< Analog glitch detector. */
 };
 
 /*! @brief Reset causes. They accumulate over resets until POWER_ClearResetCause() or a VDD power-on. */
 typedef struct _power_reset_cause
 {
     uint32_t flags; /*!< Mask of _power_reset_cause_flags. */
-    uint64_t pins;  /*!< DSWM pins that requested a reset, a mask of POWER_PIN_MASK(power_wakeup_pin_t). */
+    uint64_t pins;  /*!< DSWM pins that requested a reset or woke the chip (also from deep-sleep, without a
+                         reset), a mask of POWER_PIN_MASK(power_pin_t). */
 } power_reset_cause_t;
 
 /*! @} */
@@ -493,7 +517,8 @@ power_active_mode_t POWER_GetActivePowerMode(void);
 /*!
  * @brief Sets the power mode of a memory in active mode (*Active register).
  *
- * The memory must not be accessed meanwhile. Waits until the PMRC has applied the previous change.
+ * The memory must not be accessed meanwhile. Waits until the PMRC has applied the previous change. After a wake-up
+ * from power-down, call POWER_SyncMemoryRunMode() first.
  *
  * @param mem   Memory group, or one instance (POWER_MEM_INSTANCE()).
  * @param mode  Power mode.
@@ -517,7 +542,7 @@ power_mem_mode_t POWER_GetMemoryRunMode(power_memory_t mem);
  * The *Lp registers are reset when power-down is entered: set them again before every entry.
  *
  * @param mem   Memory group, or one instance (POWER_MEM_INSTANCE()).
- * @param mode  kPOWER_MemDeepSleep to retain the content, kPOWER_MemShutdown to switch it off;
+ * @param mode  kPOWER_MemRetention to retain the content, kPOWER_MemShutdown to switch it off;
  *              kPOWER_MemActive keeps it active in deep-sleep.
  * @retval kStatus_Success          Mode set.
  * @retval kStatus_InvalidArgument  Unknown memory or mode.
@@ -533,13 +558,27 @@ status_t POWER_SetMemoryLowPowerMode(power_memory_t mem, power_mem_mode_t mode);
 power_mem_mode_t POWER_GetMemoryLowPowerMode(power_memory_t mem);
 
 /*!
- * @brief Sets the source biasing of all RAMs in deep sleep.
+ * @brief Sets the source biasing of all RAMs in retention.
  *
  * @param bias  Source biasing.
  * @retval kStatus_Success  Biasing set.
- * @retval kStatus_Fail     A RAM is in deep sleep; the biasing may only change while none is.
+ * @retval kStatus_Fail     A RAM is in retention; the biasing may only change while none is.
  */
 status_t POWER_SetMemorySourceBias(power_mem_source_bias_t bias);
+
+/*!
+ * @brief Brings the active-mode memory settings back in line with the RAMs after a wake-up from power-down.
+ *
+ * During power-down the RAMs keep their low-power mode and the CTRLSS CM55 RAMs return to active on the wake-up,
+ * so the *Active registers no longer match the RAM states. This copies the actual states into them
+ * (MemoryLpControl.start_pwrmode_transfer). Call it once after a power-down wake-up, before
+ * POWER_SetMemoryRunMode() or POWER_GetMemoryRunMode().
+ *
+ * @retval kStatus_Success  The settings match the RAMs, or already did.
+ * @retval kStatus_Timeout  The PMRC reported a timeout of the transfer.
+ * @retval kStatus_Fail     The device has no such transfer.
+ */
+status_t POWER_SyncMemoryRunMode(void);
 
 /*! @} */
 
@@ -549,37 +588,11 @@ status_t POWER_SetMemorySourceBias(power_mem_source_bias_t bias);
  */
 
 /*!
- * @brief Enables a peripheral wake-up source from deep-sleep.
+ * @brief Gets what woke the chip from the last deep-sleep: peripheral sources, pins or the LF timer.
  *
- * @param source  Wake-up source.
+ * @param cause  Wake-up cause. Must not be NULL.
  */
-void POWER_EnableWakeupSource(power_wakeup_source_t source);
-
-/*!
- * @brief Disables a peripheral wake-up source from deep-sleep.
- *
- * @param source  Wake-up source.
- */
-void POWER_DisableWakeupSource(power_wakeup_source_t source);
-
-/*!
- * @brief Gets the peripheral sources that woke the chip from the last deep-sleep (WakeupCause1/2).
- *
- * Pin and LF timer wake-ups are not in this mask; a pin wake-up from power-down or deep-power-down shows in the
- * reset cause.
- *
- * @return Mask of POWER_WAKEUP_SOURCE_MASK(power_wakeup_source_t).
- */
-uint64_t POWER_GetWakeupCause(void);
-
-/*!
- * @brief Releases the configuration hold of pins after a wake-up from (deep-)power-down.
- *
- * @param pins  Pins to release, a mask of POWER_PIN_MASK(power_wakeup_pin_t).
- * @retval kStatus_Success  Released.
- * @retval kStatus_Timeout  The PMRC did not accept the write.
- */
-status_t POWER_ReleasePinHold(uint64_t pins);
+void POWER_GetDeepSleepWakeupCause(power_deep_sleep_wakeup_cause_t *cause);
 
 /*! @} */
 
@@ -587,6 +600,31 @@ status_t POWER_ReleasePinHold(uint64_t pins);
  * @name Low-power modes
  * @{
  */
+
+/*!
+ * @brief Gets the default deep-sleep configuration, the register reset values: no wake-up source, pin or timer
+ *        (only NMI wakes the chip), VDD_DIG 600 mV, VDD_MEM 600 mV from the memory DCDC, all CTRLSS ROMs power
+ *        gated.
+ *
+ * @param config  Configuration to fill. Must not be NULL.
+ */
+void POWER_GetDefaultDeepSleepConfig(power_deep_sleep_config_t *config);
+
+/*!
+ * @brief Gets the default power-down configuration: no wake-up pin or timer (only RESET_N wakes the chip),
+ *        VDD_MEM retention 600 mV, no pin held.
+ *
+ * @param config  Configuration to fill. Must not be NULL.
+ */
+void POWER_GetDefaultPowerDownConfig(power_down_config_t *config);
+
+/*!
+ * @brief Gets the default deep-power-down configuration: no wake-up pin or timer (only RESET_N wakes the chip),
+ *        no pin held.
+ *
+ * @param config  Configuration to fill. Must not be NULL.
+ */
+void POWER_GetDefaultDeepPowerDownConfig(power_deep_power_down_config_t *config);
 
 /*!
  * @brief Enters sleep: the CM55 clock stops until an enabled interrupt.
@@ -600,7 +638,9 @@ status_t POWER_EnterSleep(void);
 /*!
  * @brief Enters deep-sleep and returns after the wake-up.
  *
- * The NSS and ADSS must be idle. After the return, POWER_GetWakeupCause() tells the peripheral that woke the chip.
+ * The NSS and ADSS must be idle. The driver enables kPOWER_InterruptDeepSleepWakeup, which the PMRC needs for the
+ * wake-up, and clears it after the return; if PMRC_IRQn is enabled in the NVIC, the PMRC interrupt handler also
+ * runs on the wake-up. After the return, POWER_GetDeepSleepWakeupCause() tells what woke the chip.
  *
  * @param config  Deep-sleep configuration. Must not be NULL.
  * @retval kStatus_Success          Woken up.
@@ -634,6 +674,20 @@ status_t POWER_EnterPowerDown(const power_down_config_t *config);
 status_t POWER_EnterDeepPowerDown(const power_deep_power_down_config_t *config);
 
 /*!
+ * @brief Releases the configuration hold of pins after a wake-up from (deep-)power-down.
+ *
+ * During (deep-)power-down the PMRC freezes the configuration of every DSWM pin (level, direction, pulls), and the
+ * pins selected in holdPins stay frozen after the wake-up. That keeps a pin that drives an external device (an
+ * enable, a chip select) from glitching to its reset state during the boot. Reconfigure the pin to the same state
+ * first, then release it here.
+ *
+ * @param pins  Pins to release, a mask of POWER_PIN_MASK(power_pin_t).
+ * @retval kStatus_Success  Released.
+ * @retval kStatus_Timeout  The PMRC did not accept the write.
+ */
+status_t POWER_ReleasePinHold(uint64_t pins);
+
+/*!
  * @brief Enters a low-power mode.
  *
  * @param mode    Low-power mode.
@@ -657,15 +711,54 @@ status_t POWER_EnterLowPowerMode(power_low_power_mode_t mode, const void *config
  */
 void POWER_GetResetCause(power_reset_cause_t *cause);
 
-/*! @brief Clears all reset causes (ResetCauseClear). */
+/*!
+ * @brief Clears all reset causes (ResetCauseClear).
+ *
+ * The causes accumulate over resets; clear them after reading at boot, so the next boot shows only its own cause.
+ */
 void POWER_ClearResetCause(void);
 
 /*!
  * @brief Resets the chip as a power-on reset would (ModeControl.Por). Does not return.
  *
- * Everything is reset, including the persistent PMRC registers; the reset causes are kept.
+ * The PMRC restarts from scratch: supply startup, eFuse read and boot, as after switching VDD on. Unlike a
+ * software reset with NVIC_SystemReset(), this also resets what survives other resets: the persistent PMRC
+ * registers (PowerDownSafe, LF timer delay, PMIC mode, tamper configuration and keys, pin hold) and the RAM
+ * contents. Only the reset causes are kept, with kPOWER_ResetCauseSoftwarePor added.
+ *
+ * Use NVIC_SystemReset() for a normal software reset; use this one to bring the whole chip, PMRC included, back
+ * to its power-on state.
  */
 void POWER_SoftwarePor(void);
+
+/*! @} */
+
+/*!
+ * @name Retained data
+ * @{
+ */
+
+/*!
+ * @brief Stores a word that survives power-down, deep-power-down, warm and cold resets (PowerDownSafe1/2).
+ *
+ * For a few words that must outlive a power-down when the RAM is off, such as the reason the application went to
+ * power-down. Only a power-on reset clears them, POWER_SoftwarePor() included.
+ *
+ * @param index  Word index, 0 or 1.
+ * @param value  Value to store.
+ * @retval kStatus_Success          Stored.
+ * @retval kStatus_InvalidArgument  @p index is not 0 or 1.
+ * @retval kStatus_Timeout          The PMRC did not accept the write.
+ */
+status_t POWER_SetRetainedData(uint32_t index, uint32_t value);
+
+/*!
+ * @brief Reads a word stored with POWER_SetRetainedData().
+ *
+ * @param index  Word index, 0 or 1.
+ * @return Stored value; 0 for an invalid @p index.
+ */
+uint32_t POWER_GetRetainedData(uint32_t index);
 
 /*! @} */
 
@@ -690,7 +783,9 @@ status_t POWER_SetBodLevel(power_bod_t bod, uint32_t level);
 /*!
  * @brief Enables or disables a supply monitor.
  *
- * Only kPOWER_BodVdd and kPOWER_BodVddIo0-3 can be switched; the others run whenever their supply is on.
+ * Only kPOWER_BodVdd and kPOWER_BodVddIo0-3 can be switched; the others run whenever their supply is on. The VDD
+ * monitor is otherwise switched on by hardware when the chip becomes active: this call puts it under software
+ * control (SupMon.VddBodEnSelect).
  *
  * @param bod     kPOWER_BodVdd or kPOWER_BodVddIo0-3.
  * @param enable  True to enable.
@@ -704,7 +799,8 @@ status_t POWER_EnableBod(power_bod_t bod, bool enable);
  *
  * A supply failure then causes a cold reset (kPOWER_BodVdd: a reset of the digital core). kPOWER_BodVddAna and
  * kPOWER_BodVddCgu share one setting. kPOWER_BodVddMemLdo only acts during power-down. The VDD_IO monitors cannot
- * reset the chip. To get an interrupt instead, enable the matching kPOWER_Interrupt*NotOk.
+ * reset the chip, nor raise an interrupt: read them with POWER_IsSupplyOk(). To get an interrupt instead of a
+ * reset, enable the matching kPOWER_Interrupt*NotOk.
  *
  * @param bod     Supply monitor.
  * @param enable  True to reset on failure.
@@ -748,6 +844,9 @@ status_t POWER_SetPmicMode(const power_pmic_mode_config_t *config);
 
 /*!
  * @brief Enables PMRC interrupts.
+ *
+ * All PMRC events share PMRC_IRQn; an event only reaches the NVIC once enabled here, so EnableIRQ(PMRC_IRQn)
+ * alone is not enough.
  *
  * @param mask  Mask of _power_interrupt.
  */
