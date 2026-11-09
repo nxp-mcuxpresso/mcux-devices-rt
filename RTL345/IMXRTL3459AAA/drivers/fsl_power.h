@@ -277,7 +277,7 @@ typedef enum _power_pin
  *        deep-power-down configurations.
  *
  * The pins are enabled only during the low-power entry: in active mode an enabled pin is a warm reset request,
- * so it must be inactive when the mode is entered. The hardware disables them again after the wake-up.
+ * so it must be inactive when the mode is entered. They are disabled again after the wake-up.
  */
 typedef struct _power_wakeup_config
 {
@@ -336,6 +336,22 @@ typedef struct _power_deep_sleep_config
 } power_deep_sleep_config_t;
 
 /*!
+ * @brief Where the boot ROM resumes the application after a power-down (fast boot).
+ *
+ * After the wake-up the ROM skips the full boot and jumps to @ref entry, with @ref arg in R0 and the stack set up.
+ * This structure, the code it points to and the stack must be in RAM kept through power-down. The ROM keeps the
+ * address of this structure and its CRC in PowerDownSafe1/2: these registers are not free for other data. Fast
+ * boot can be disabled in OTP (RETAIN_IMG_WAKEUP_DIS); the ROM then does a full boot.
+ */
+typedef struct _power_wakeup_entry
+{
+    void (*entry)(uint32_t arg); /*!< Function the ROM jumps to after the wake-up; it must not return. */
+    uint32_t arg;                /*!< Argument passed to @ref entry. */
+    void *stack;                 /*!< Initial stack pointer (top of the stack). */
+    void *stackLimit;            /*!< Stack limit; the ROM needs at least 8 KB of stack. */
+} power_wakeup_entry_t;
+
+/*!
  * @brief Power-down configuration for POWER_EnterPowerDown().
  *
  * The memories to retain are set to kPOWER_MemRetention, the others to kPOWER_MemShutdown, with
@@ -350,6 +366,8 @@ typedef struct _power_down_config
                                        releases it with POWER_ReleasePinHold(), so they do not glitch during the
                                        boot; a mask of POWER_PIN_MASK() (DswmCfgHold1/2). The other pins return to
                                        their reset configuration. */
+    /*! Where to resume after the wake-up (fast boot); NULL for a full boot. Must stay valid through power-down. */
+    const power_wakeup_entry_t *wakeupEntry;
 } power_down_config_t;
 
 /*! @brief Deep-power-down configuration for POWER_EnterDeepPowerDown(). */
@@ -517,8 +535,8 @@ power_active_mode_t POWER_GetActivePowerMode(void);
 /*!
  * @brief Sets the power mode of a memory in active mode (*Active register).
  *
- * The memory must not be accessed meanwhile. Waits until the PMRC has applied the previous change. After a wake-up
- * from power-down, call POWER_SyncMemoryRunMode() first.
+ * The memory must not be accessed meanwhile. Waits until the PMRC has applied the previous change and this one, so
+ * a RAM set to active can be used on return. After a wake-up from power-down, call POWER_SyncMemoryRunMode() first.
  *
  * @param mem   Memory group, or one instance (POWER_MEM_INSTANCE()).
  * @param mode  Power mode.
@@ -612,7 +630,7 @@ void POWER_GetDefaultDeepSleepConfig(power_deep_sleep_config_t *config);
 
 /*!
  * @brief Gets the default power-down configuration: no wake-up pin or timer (only RESET_N wakes the chip),
- *        VDD_MEM retention 600 mV, no pin held.
+ *        VDD_MEM retention 600 mV, no pin held, full boot after the wake-up.
  *
  * @param config  Configuration to fill. Must not be NULL.
  */
@@ -639,8 +657,9 @@ status_t POWER_EnterSleep(void);
  * @brief Enters deep-sleep and returns after the wake-up.
  *
  * The NSS and ADSS must be idle. The driver enables kPOWER_InterruptDeepSleepWakeup, which the PMRC needs for the
- * wake-up, and clears it after the return; if PMRC_IRQn is enabled in the NVIC, the PMRC interrupt handler also
- * runs on the wake-up. After the return, POWER_GetDeepSleepWakeupCause() tells what woke the chip.
+ * wake-up, and PMRC_IRQn with interrupts masked around the WFI; it clears the event before unmasking, so no PMRC
+ * interrupt handler runs for it. After the return the wake-up pins are disabled again and a later WFI is a plain
+ * sleep; POWER_GetDeepSleepWakeupCause() tells what woke the chip.
  *
  * @param config  Deep-sleep configuration. Must not be NULL.
  * @retval kStatus_Success          Woken up.
@@ -650,26 +669,27 @@ status_t POWER_EnterSleep(void);
 status_t POWER_EnterDeepSleep(const power_deep_sleep_config_t *config);
 
 /*!
- * @brief Enters power-down. Does not return: the wake-up is a full startup and boot, with
- *        kPOWER_ResetCauseLowPowerWakeup in the reset cause.
+ * @brief Enters power-down. Does not return: after the wake-up the boot ROM resumes at
+ *        power_down_config_t::wakeupEntry (fast boot) or, without one, does a full boot.
  *
  * No eFuse write may be ongoing.
  *
  * @param config  Power-down configuration. Must not be NULL.
  * @retval kStatus_InvalidArgument  @p config is NULL or holds an invalid value.
  * @retval kStatus_Timeout          The PMRC did not accept the configuration.
+ * @retval kStatus_Fail             The chip did not go down.
  */
 status_t POWER_EnterPowerDown(const power_down_config_t *config);
 
 /*!
- * @brief Enters deep-power-down. Does not return: the wake-up is a full startup and boot, with
- *        kPOWER_ResetCauseLowPowerWakeup in the reset cause. No RAM is retained.
+ * @brief Enters deep-power-down. Does not return: the wake-up is a full boot. No RAM is retained, so no fast boot.
  *
  * No eFuse write may be ongoing.
  *
  * @param config  Deep-power-down configuration. Must not be NULL.
  * @retval kStatus_InvalidArgument  @p config is NULL or holds an invalid value.
  * @retval kStatus_Timeout          The PMRC did not accept the configuration.
+ * @retval kStatus_Fail             The chip did not go down.
  */
 status_t POWER_EnterDeepPowerDown(const power_deep_power_down_config_t *config);
 
@@ -723,42 +743,13 @@ void POWER_ClearResetCause(void);
  *
  * The PMRC restarts from scratch: supply startup, eFuse read and boot, as after switching VDD on. Unlike a
  * software reset with NVIC_SystemReset(), this also resets what survives other resets: the persistent PMRC
- * registers (PowerDownSafe, LF timer delay, PMIC mode, tamper configuration and keys, pin hold) and the RAM
+ * registers (fast-boot vector, LF timer delay, PMIC mode, tamper configuration and keys, pin hold) and the RAM
  * contents. Only the reset causes are kept, with kPOWER_ResetCauseSoftwarePor added.
  *
  * Use NVIC_SystemReset() for a normal software reset; use this one to bring the whole chip, PMRC included, back
  * to its power-on state.
  */
 void POWER_SoftwarePor(void);
-
-/*! @} */
-
-/*!
- * @name Retained data
- * @{
- */
-
-/*!
- * @brief Stores a word that survives power-down, deep-power-down, warm and cold resets (PowerDownSafe1/2).
- *
- * For a few words that must outlive a power-down when the RAM is off, such as the reason the application went to
- * power-down. Only a power-on reset clears them, POWER_SoftwarePor() included.
- *
- * @param index  Word index, 0 or 1.
- * @param value  Value to store.
- * @retval kStatus_Success          Stored.
- * @retval kStatus_InvalidArgument  @p index is not 0 or 1.
- * @retval kStatus_Timeout          The PMRC did not accept the write.
- */
-status_t POWER_SetRetainedData(uint32_t index, uint32_t value);
-
-/*!
- * @brief Reads a word stored with POWER_SetRetainedData().
- *
- * @param index  Word index, 0 or 1.
- * @return Stored value; 0 for an invalid @p index.
- */
-uint32_t POWER_GetRetainedData(uint32_t index);
 
 /*! @} */
 
