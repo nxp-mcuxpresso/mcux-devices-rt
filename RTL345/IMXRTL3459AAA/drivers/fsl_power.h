@@ -525,6 +525,14 @@ power_mem_mode_t POWER_GetMemoryRunMode(power_memory_t mem);
 status_t POWER_SetMemoryLowPowerMode(power_memory_t mem, power_mem_mode_t mode);
 
 /*!
+ * @brief Gets the power mode of a memory in deep-sleep and power-down.
+ *
+ * @param mem  One instance (POWER_MEM_INSTANCE()); for a group, the mode of its first instance.
+ * @return Power mode.
+ */
+power_mem_mode_t POWER_GetMemoryLowPowerMode(power_memory_t mem);
+
+/*!
  * @brief Sets the source biasing of all RAMs in deep sleep.
  *
  * @param bias  Source biasing.
