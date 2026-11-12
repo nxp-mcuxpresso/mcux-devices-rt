@@ -1,5 +1,8 @@
 # CLOCK
 
+## [1.3.1]
+- Improvements
+  - Removed CGUANA_FsmOn and CGUANA_FsmOff functions, use POWER_EnableRunClockSource and POWER_DisableRunClockSource instead.
 
 ## [1.3.0]
 - New Features

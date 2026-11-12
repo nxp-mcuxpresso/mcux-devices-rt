@@ -1,5 +1,11 @@
 # POWER
 
+## [2.1.1]
+
+- Improvements
+    - Use POWER APIs for oscillator and PLL initialization/deinitialization
+instead of clock-local CGUANA FSM helpers.
+
 ## [2.1.0]
 
 - New Feature

@@ -25,8 +25,8 @@
 
 /*! @name Driver version */
 /*@{*/
-/*! @brief power driver version 2.1.0. */
-#define FSL_POWER_DRIVER_VERSION (MAKE_VERSION(2, 1, 0))
+/*! @brief power driver version 2.1.1. */
+#define FSL_POWER_DRIVER_VERSION (MAKE_VERSION(2, 1, 1))
 /*@}*/
 
 /*!

@@ -1212,6 +1212,16 @@ void POWER_EnableRunClockSource(power_clock_source_t src)
     while (!POWERCON_IsSocUpdateDone(SYSCON__POWERCON_SOC_CTRL))
     {
     }
+
+    uint32_t fsmBits = 1U << (uint8_t)src;
+    uint32_t reg = SYSCON__CGUANA->CGUAD_CTRL_REG;
+    reg &= ~CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_OFF_REQ(fsmBits);
+    reg |= CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_ON_REQ(fsmBits);
+    SYSCON__CGUANA->CGUAD_CTRL_REG = reg;
+    /* Wait for all requested RDY bits (FRO12M_WAKE bit8 has no RDY) */
+    uint32_t rdyMask = fsmBits & CGUANA_CGUAD_CTRL_STS_CGUAD_FSM_RDY_MASK;
+    while ((SYSCON__CGUANA->CGUAD_CTRL_STS & rdyMask) != rdyMask) 
+    {}
 }
 
 /*!
@@ -1223,6 +1233,12 @@ void POWER_EnableRunClockSource(power_clock_source_t src)
  */
 void POWER_DisableRunClockSource(power_clock_source_t src)
 {
+    uint32_t fsmBits = 1U << (uint8_t)src;
+    uint32_t reg = SYSCON__CGUANA->CGUAD_CTRL_REG;
+    reg &= ~CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_ON_REQ(fsmBits);
+    reg |= CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_OFF_REQ(fsmBits);
+    SYSCON__CGUANA->CGUAD_CTRL_REG = reg;
+
     POWERCON_DisableClockSourceInActiveMode(SYSCON__POWERCON_SOC_CTRL, (uint8_t)src);
     /* CSRCCFG_ACTIVE is staged; the P-Channel trigger commits it to the PMU. The same
        handshake re-applies the unchanged PMUCFG_ACTIVE, so PMU state is preserved. */
