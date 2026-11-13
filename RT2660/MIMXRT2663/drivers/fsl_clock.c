@@ -475,7 +475,7 @@ void CLOCK_SetRootClock(clock_root_t root, const clock_root_config_t *config)
     CCM_Type* targetCCM;
     uint32_t index;
 
-    bool secondDivPresent;
+    bool divPresent, secondDivPresent;
     bool glitchFree;
     bool curPowerState;
     uint32_t status0, status1, curDiv, curSndDiv, newDiv, newSndDiv;
@@ -491,6 +491,7 @@ void CLOCK_SetRootClock(clock_root_t root, const clock_root_config_t *config)
         status1          = targetCCM->CLOCK_ROOT[index].STATUS1;
         curDiv           = (status0 & CCM_STATUS0_DIV_MASK)     >> CCM_STATUS0_DIV_SHIFT;
         curSndDiv        = (status0 & CCM_STATUS0_SND_DIV_MASK) >> CCM_STATUS0_SND_DIV_SHIFT;
+        divPresent       = (status1 & CCM_STATUS1_DIVIDER_PRESENT_MASK) != 0UL;
         secondDivPresent = (status1 & CCM_STATUS1_SECOND_DIVIDER_PRESENT_MASK) != 0UL;
         glitchFree       = (status1 & CCM_STATUS1_GLITCH_FREE_MASK) != 0UL;
         curPowerState    = (status0 & CCM_STATUS0_OFF_MASK) == 0UL;
@@ -519,7 +520,7 @@ void CLOCK_SetRootClock(clock_root_t root, const clock_root_config_t *config)
                 (sliceCtrl & ~CCM_SLICE_CONTROL_SND_DIV_MASK) | CCM_SLICE_CONTROL_SND_DIV(newSndDiv);
         }
 
-        if (newDiv > curDiv)
+        if (divPresent && (newDiv > curDiv))
         {
             sliceCtrl = targetCCM->CLOCK_ROOT[index].SLICE_CONTROL;
             targetCCM->CLOCK_ROOT[index].SLICE_CONTROL =
@@ -530,7 +531,7 @@ void CLOCK_SetRootClock(clock_root_t root, const clock_root_config_t *config)
         targetCCM->CLOCK_ROOT[index].SLICE_CONTROL =
             (sliceCtrl & ~CCM_SLICE_CONTROL_MUX_MASK) | CCM_SLICE_CONTROL_MUX(config->mux);
 
-        if (newDiv < curDiv)
+        if (divPresent && (newDiv < curDiv))
         {
             sliceCtrl = targetCCM->CLOCK_ROOT[index].SLICE_CONTROL;
             targetCCM->CLOCK_ROOT[index].SLICE_CONTROL =

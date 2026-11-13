@@ -3,6 +3,7 @@
 ## [1.3.1]
 - Improvements
   - Removed CGUANA_FsmOn and CGUANA_FsmOff functions, use POWER_EnableRunClockSource and POWER_DisableRunClockSource instead.
+  - Adding DIVIDER_PRESENT check for clock root DIV configuration
 
 ## [1.3.0]
 - New Features
