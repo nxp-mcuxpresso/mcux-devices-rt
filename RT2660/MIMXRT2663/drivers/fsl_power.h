@@ -1155,9 +1155,15 @@ void POWER_DisableRunRootClock(power_root_clock_t ss);
 /*!
  * @brief Enable a clock source during active mode via POWERCON P-Channel.
  *
- * Sets the corresponding bit in CSRCCFG_ACTIVE (1b=enables, 0b=disables).
+ * Sets the clock source and its supplying LDO bits together in CSRCCFG_ACTIVE
+ * (1b=enables, 0b=disables), including when the LDO is already ready.
  * Read-modify-write, then trigger SOC P-Channel update and poll for completion.
  * Active-high polarity - opposite of RCGCFG_ACTIVE.
+ * Before requesting a clock source, enables its supplying CGUANA LDO if not
+ * ready and waits for LDO readiness: LDOA for FROs and PLLs, LDOQ for SXOSC.
+ * Clears the selected ON/OFF requests before asserting each software ON request
+ * to guarantee a rising edge, including on repeated calls.
+ * Waits for source readiness where an independent RDY bit exists.
  *
  * @param src  Clock source bit index (@ref power_clock_source_t).
  */
@@ -1169,6 +1175,11 @@ void POWER_EnableRunClockSource(power_clock_source_t src);
  * Clears the corresponding bit in CSRCCFG_ACTIVE (1b=enables, 0b=disables).
  * Caller MUST ensure no active consumer uses this source.
  * Do NOT call while the CMC FSM is active.
+ * Disabling a clock source leaves its supplying CGUANA LDO unchanged.
+ * Clears the selected ON/OFF requests before asserting the software OFF request
+ * to guarantee a rising edge, including on repeated calls.
+ * Passing kPOWER_ClockSource_LDOA_0V8 or kPOWER_ClockSource_LDOQ_0V8 explicitly
+ * still disables that LDO; the caller must ensure it has no active consumers.
  *
  * @param src  Clock source bit index (@ref power_clock_source_t).
  */

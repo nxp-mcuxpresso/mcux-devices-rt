@@ -1200,12 +1200,48 @@ void POWER_DisableRunRootClock(power_root_clock_t ss)
 /*!
  * brief Enable a clock source during active mode via POWERCON P-Channel.
  *
- * Sets the bit in CSRCCFG_ACTIVE (1b=enables, 0b=disables clock source).
+ * Sets the source and supplying LDO bits in CSRCCFG_ACTIVE (1b=enables).
  * Requires POWERCON SOC P-Channel update (trigger + poll for completion).
+ * Ensures the supplying CGUANA LDO is ready before requesting the clock source.
  */
 void POWER_EnableRunClockSource(power_clock_source_t src)
 {
-    POWERCON_EnableClockSourceInActiveMode(SYSCON__POWERCON_SOC_CTRL, (uint8_t)src);
+    uint32_t ldoMask = 0U;
+    uint32_t fsmBits = 1U << (uint8_t)src;
+    uint32_t reg;
+
+    switch (src)
+    {
+        case kPOWER_ClockSource_FRO192M:
+        case kPOWER_ClockSource_FRO12M:
+        case kPOWER_ClockSource_MAINPLL:
+        case kPOWER_ClockSource_COREPLL:
+        case kPOWER_ClockSource_SYSPLL:
+        case kPOWER_ClockSource_FRO12M_LP:
+            ldoMask = CLOCK_CGUANA_FSM_LDOA;
+            break;
+        case kPOWER_ClockSource_SXOSC:
+            ldoMask = CLOCK_CGUANA_FSM_LDOQ;
+            break;
+        default:
+            break;
+    }
+
+    if ((SYSCON__CGUANA->CGUAD_CTRL_STS & ldoMask) != ldoMask)
+    {
+        reg = SYSCON__CGUANA->CGUAD_CTRL_REG;
+        /* Clear both requests before generating a new ON rising edge. */
+        reg &= ~(CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_ON_REQ(ldoMask) |
+                 CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_OFF_REQ(ldoMask));
+        SYSCON__CGUANA->CGUAD_CTRL_REG = reg;
+        reg |= CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_ON_REQ(ldoMask);
+        SYSCON__CGUANA->CGUAD_CTRL_REG = reg;
+        while ((SYSCON__CGUANA->CGUAD_CTRL_STS & ldoMask) != ldoMask)
+        {
+        }
+    }
+
+    SYSCON__POWERCON_SOC_CTRL->CSRCCFG_ACTIVE |= fsmBits | ldoMask;
     /* CSRCCFG_ACTIVE is staged; the P-Channel trigger commits it to the PMU. The same
        handshake re-applies the unchanged PMUCFG_ACTIVE, so PMU state is preserved. */
     POWERCON_TriggerSocUpdate(SYSCON__POWERCON_SOC_CTRL);
@@ -1213,15 +1249,17 @@ void POWER_EnableRunClockSource(power_clock_source_t src)
     {
     }
 
-    uint32_t fsmBits = 1U << (uint8_t)src;
-    uint32_t reg = SYSCON__CGUANA->CGUAD_CTRL_REG;
-    reg &= ~CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_OFF_REQ(fsmBits);
+    reg = SYSCON__CGUANA->CGUAD_CTRL_REG;
+    reg &= ~(CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_ON_REQ(fsmBits) |
+             CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_OFF_REQ(fsmBits));
+    SYSCON__CGUANA->CGUAD_CTRL_REG = reg;
     reg |= CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_ON_REQ(fsmBits);
     SYSCON__CGUANA->CGUAD_CTRL_REG = reg;
-    /* Wait for all requested RDY bits (FRO12M_WAKE bit8 has no RDY) */
+    /* FRO12M_WAKE bit 8 has no independent RDY bit. */
     uint32_t rdyMask = fsmBits & CGUANA_CGUAD_CTRL_STS_CGUAD_FSM_RDY_MASK;
-    while ((SYSCON__CGUANA->CGUAD_CTRL_STS & rdyMask) != rdyMask) 
-    {}
+    while ((SYSCON__CGUANA->CGUAD_CTRL_STS & rdyMask) != rdyMask)
+    {
+    }
 }
 
 /*!
@@ -1230,12 +1268,17 @@ void POWER_EnableRunClockSource(power_clock_source_t src)
  * Clears the bit in CSRCCFG_ACTIVE (1b=enables, 0b=disables clock source).
  * Caller MUST ensure no active consumer uses this source before calling.
  * Requires POWERCON SOC P-Channel update (trigger + poll for completion).
+ * Only the selected source is disabled; its supplying LDO is left unchanged.
  */
 void POWER_DisableRunClockSource(power_clock_source_t src)
 {
+    /* Do not include the supplying LDO in the clock source's OFF request. */
     uint32_t fsmBits = 1U << (uint8_t)src;
     uint32_t reg = SYSCON__CGUANA->CGUAD_CTRL_REG;
-    reg &= ~CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_ON_REQ(fsmBits);
+    /* Clear both requests before generating a new OFF rising edge. */
+    reg &= ~(CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_ON_REQ(fsmBits) |
+             CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_OFF_REQ(fsmBits));
+    SYSCON__CGUANA->CGUAD_CTRL_REG = reg;
     reg |= CGUANA_CGUAD_CTRL_REG_CGUAD_FSM_SW_OFF_REQ(fsmBits);
     SYSCON__CGUANA->CGUAD_CTRL_REG = reg;
 
