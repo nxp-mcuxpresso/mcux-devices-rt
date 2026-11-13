@@ -49,20 +49,33 @@
 
 /* ========================== Offsets and sizes =========================== */
 /* ======================================================================== */
-#if defined(__usdhc_boot_header_enable__)
-  #define m_xmcd_offset                0x0
-  #define m_xmcd_size                  0x800
-  #define m_container_offset           0x800
-  #define m_container_size             0x9000
+#define m_usdhc_xmcd_offset          0x0
+#define m_usdhc_container_offset     0x800
+
+#if defined(__usdhc_boot_header_enable__) && (__usdhc_boot_header_enable__ == 1)
   #define m_app_image_offset           0xC000
+  #define m_usdhc_xmcd_size            0x800
+  #define m_usdhc_container_size       0x9000
 #else
   #define m_app_image_offset           0x0
+  #define m_usdhc_xmcd_size            0x0
+  #define m_usdhc_container_size       0x0
 #endif
+
+#define m_xmcd_offset                  m_usdhc_xmcd_offset
+#define m_xmcd_size                    m_usdhc_xmcd_size
+#define m_container_offset             m_usdhc_container_offset
+#define m_container_size               m_usdhc_container_size
 #define m_vector_table_size            0x600
 #define m_ncache_alloc_size            0x20000
 
 /* ====================== Region start/end addresses ====================== */
 /* ======================================================================== */
+#if defined(__usdhc_boot_header_enable__) && (__usdhc_boot_header_enable__ == 1)
+  #define m_xmcd_start                 ((m_itcm_start) + (m_xmcd_offset))
+  #define m_container_start            ((m_itcm_start) + (m_container_offset))
+#endif
+
 #define m_interrupts_start             ((m_itcm_start) + (m_app_image_offset))
 #define m_dataext_start                m_sram0_start
 #define m_dataext_size                 ((m_sram0_size) + (m_sram1_size))
@@ -93,27 +106,30 @@
 
 /* ================ Target specific CODE / DATA addresses ================= */
 /* ======================================================================== */
-#define m_code_start                   ((m_interrupts_start) + (m_vector_table_size))
-#define m_code_size                    ((m_itcm_size) - (m_app_image_offset) - (m_vector_table_size))
+#define m_code_start                   ((m_itcm_start) + (m_app_image_offset) + (m_vector_table_size))
+#define m_code_size                    ((m_itcm_size) - (m_app_image_offset))
 #define m_data_start                   m_dtcm_start
 #define m_data_size                    ((m_dtcm_size) - (m_stack_size))
 
 /* ====================== Load and execution regions ====================== */
 /* ======================================================================== */
-#if defined(__usdhc_boot_header_enable__)
+#if defined(__usdhc_boot_header_enable__) && (__usdhc_boot_header_enable__ == 1)
 LR_m_header   (m_itcm_start) + (m_xmcd_offset)   (m_container_offset) + (m_container_size) - (m_xmcd_offset)
 {
   /* --------------- Boot headers (ITCM: XMCD / Container) ---------------- */
-  XMCD                         (m_itcm_start) + (m_xmcd_offset)            FIXED         m_xmcd_size
+  XMCD                         m_xmcd_start            FIXED         m_xmcd_size
   {
     .ANY (.boot_hdr.xmcd_data)
   }
 
-  Container                    (m_itcm_start) + (m_container_offset)       FIXED         m_container_size
+  Container                    m_container_start       FIXED         m_container_size
   {
     .ANY (.boot_hdr.container)
   }
 
+  ER_m_container_image_offset  (m_app_image_offset) - (m_container_start)   EMPTY         0
+  {
+  }
 
 }
 #endif

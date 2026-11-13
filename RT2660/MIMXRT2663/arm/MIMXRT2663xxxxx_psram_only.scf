@@ -49,26 +49,29 @@
 
 /* ========================== Offsets and sizes =========================== */
 /* ======================================================================== */
-#if defined(__usdhc_boot_header_enable__)
-  #define m_xmcd_size                  0x800
-  #define m_container_size             0x9000
+
+#if defined(__usdhc_boot_header_enable__) && (__usdhc_boot_header_enable__ == 1)
+  #define m_usdhc_xmcd_size            0x800
+  #define m_usdhc_container_size       0x9000
 #else
-  #define m_xmcd_size                  0
-  #define m_container_size             0
+  #define m_usdhc_xmcd_size            0x0
+  #define m_usdhc_container_size       0x0
 #endif
 #define m_vector_table_size            0x600
-/* PSRAM last 8M reserved for NCACHE */
-#define m_ncache_alloc_size            0x00800000
-/* PSRAM first 8M holds the application image */
+#define m_ncache_alloc_size            0x00800000  /* PSRAM last 8M reserved for NCACHE */
 #define m_psram_txt_size               0x00800000
+#define m_xmcd_size                    m_usdhc_xmcd_size
+#define m_container_size               m_usdhc_container_size
 
 /* ====================== Region start/end addresses ====================== */
 /* ======================================================================== */
+#if defined(__usdhc_boot_header_enable__) && (__usdhc_boot_header_enable__ == 1)
 #define m_container_start              ((m_psram_start) - (m_container_size))
 #define m_xmcd_start                   ((m_container_start) - (m_xmcd_size))
+#endif
+
 #define m_dataext_start                m_sram0_start
 #define m_dataext_size                 ((m_sram0_size) + (m_sram1_size))
-
 #define m_psram_txt_start              m_psram_start
 #define m_psram_data_start             ((m_psram_start) + (m_psram_txt_size))
 #define m_psram_data_size              ((m_psram_size) - (m_psram_txt_size) - (m_ncache_alloc_size))
@@ -118,7 +121,7 @@
 
 /* ====================== Load and execution regions ====================== */
 /* ======================================================================== */
-#if defined(__usdhc_boot_header_enable__)
+#if defined(__usdhc_boot_header_enable__) && (__usdhc_boot_header_enable__ == 1)
 LR_m_header   m_xmcd_start   (m_container_start) + (m_container_size) - (m_xmcd_start)
 {
   /* --------------- Boot headers (PSRAM: XMCD / Container) --------------- */
@@ -135,7 +138,9 @@ LR_m_header   m_xmcd_start   (m_container_start) + (m_container_size) - (m_xmcd_
     .ANY (.boot_hdr.container)
   }
 
-
+  ER_m_container_image_offset  (m_psram_start) - (m_container_start)  EMPTY         0
+  {
+  }
 }
 #endif
 
