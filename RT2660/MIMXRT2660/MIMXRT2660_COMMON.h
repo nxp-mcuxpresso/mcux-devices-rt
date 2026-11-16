@@ -15,7 +15,7 @@
 **
 **     Reference manual:    iMXRT2660RM Rev.1, 10/2026
 **     Version:             rev. 1.0, 2026-11-02
-**     Build:               b261103
+**     Build:               b261116
 **
 **     Abstract:
 **         CMSIS Peripheral Access Layer for MIMXRT2660
@@ -458,22 +458,20 @@ typedef enum IRQn {
 typedef enum _asrc_clock_source
 {
     kASRC_ClockSourceNotAvalible    = -1,          /**< not avalible */
-    kASRC_ClockSourceBitClock0_AUD_PLL_DIV_CLK0 = 0U, /**< DSC clock output 0 */
-    kASRC_ClockSourceBitClock1_AUD_PLL_DIV_CLK1 = 1U, /**< DSC clock output 1 */
-    kASRC_ClockSourceBitClock2_AUD_CLK0 = 2U,      /**< Audio Clock Multiplexer 0 output */
-    kASRC_ClockSourceBitClock3_AUD_CLK1 = 3U,      /**< Audio Clock Multiplexer 1 output */
-    kASRC_ClockSourceBitClock4_eSAI0_RX_CLK = 4U,  /**< eSAI0 Receiver serial bit clock */
-    kASRC_ClockSourceBitClock5_eSAI0_TX_CLK = 5U,  /**< eSAI0 Transmitter serial bit clock */
-    kASRC_ClockSourceBitClock6_SPDIF0_RX = 6U,     /**< SPDIF0 Receiver serial bit clock */
-    kASRC_ClockSourceBitClock7_SPDIF1_RX = 7U,     /**< SPDIF1 Receiver serial bit clock */
-    kASRC_ClockSourceBitClock8_SAI0_RX_BCLK = 8U,  /**< SAI0 Receiver serial bit clock */
-    kASRC_ClockSourceBitClock9_SAI0_TX_BCLK = 9U,  /**< SAI0 Transmitter serial bit clock */
-    kASRC_ClockSourceBitClocka_SAI1_RX_BCLK = 10U, /**< SAI1 Receiver serial bit clock */
-    kASRC_ClockSourceBitClockb_SAI1_TX_BCLK = 11U, /**< SAI1 Transmitter serial bit clock */
-    kASRC_ClockSourceBitClockc_SAI2_RX_BCLK = 12U, /**< SAI2 Receiver serial bit clock */
-    kASRC_ClockSourceBitClockd_SAI3_RX_BCLK = 13U, /**< SAI3 Receiver serial bit clock */
-    kASRC_ClockSourceBitClocke_ASRC0_PRE_SEL = 14U, /**< ASRC0 pre-selector multiplexer */
-    kASRC_ClockSourceMax            = 14U,         /**< max value */
+    kASRC_ClockSourceBitClock0_SAI0_TX_BCLK = 0U,  /**< SAI0 Transmitter serial bit clock */
+    kASRC_ClockSourceBitClock1_SAI0_RX_BCLK = 1U,  /**< SAI0 Receiver serial bit clock */
+    kASRC_ClockSourceBitClock2_SAI1_TX_BCLK = 2U,  /**< SAI1 Transmitter serial bit clock */
+    kASRC_ClockSourceBitClock3_SAI1_RX_BCLK = 3U,  /**< SAI1 Receiver serial bit clock */
+    kASRC_ClockSourceBitClock4_SAI2_TX_BCLK = 4U,  /**< SAI2 Transmitter serial bit clock */
+    kASRC_ClockSourceBitClock5_SAI2_RX_BCLK = 5U,  /**< SAI2 Receiver serial bit clock */
+    kASRC_ClockSourceBitClock6_SPDIF_TX = 6U,      /**< SPDIF Transmitter clock */
+    kASRC_ClockSourceBitClock7_SPDIF_RX = 7U,      /**< SPDIF Receiver clock */
+    kASRC_ClockSourceBitClock8_SAI0_MCLK0 = 8U,    /**< SAI0 audio clock root 0 */
+    kASRC_ClockSourceBitClock9_SAI1_MCLK0 = 9U,    /**< SAI1 audio clock root 0 */
+    kASRC_ClockSourceBitClocka_SAI2_MCLK0 = 10U,   /**< SAI2 audio clock root 0 */
+    kASRC_ClockSourceBitClockb_DMIC0_APPCLK = 11U, /**< MICFIL (DMIC0) application clock root */
+    kASRC_ClockSourceBitClockc_MQS_HMCLK = 12U,    /**< SAI0 audio clock output, also used as the MQS hmclk */
+    kASRC_ClockSourceMax            = 12U,         /**< max value */
 } asrc_clock_source_t;
 
 /*!
