@@ -107,7 +107,7 @@
 /* ================ Target specific CODE / DATA addresses ================= */
 /* ======================================================================== */
 #define m_code_start                   ((m_itcm_start) + (m_app_image_offset) + (m_vector_table_size))
-#define m_code_size                    ((m_itcm_size) - (m_app_image_offset))
+#define m_code_size                    ((m_itcm_size) - (m_app_image_offset)- (m_vector_table_size))
 #define m_data_start                   m_dtcm_start
 #define m_data_size                    ((m_dtcm_size) - (m_stack_size))
 
@@ -127,7 +127,7 @@ LR_m_header   (m_itcm_start) + (m_xmcd_offset)   (m_container_offset) + (m_conta
     .ANY (.boot_hdr.container)
   }
 
-  ER_m_container_image_offset  (m_app_image_offset) - (m_container_start)   EMPTY         0
+  ER_m_container_image_offset  (m_app_image_offset) - (m_container_offset)   EMPTY         0
   {
   }
 

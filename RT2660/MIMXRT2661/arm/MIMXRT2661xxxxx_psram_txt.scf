@@ -135,7 +135,7 @@ LR_m_header   m_fcb_start   (m_container_start) + (m_container_size) - (m_fcb_st
     .ANY (.boot_hdr.container)
   }
 
-  ER_m_container_image_offset  (m_text_start) - (m_container_start)   EMPTY         0
+  ER_m_container_image_offset  (m_app_image_offset) - (m_container_offset)   EMPTY         0
   {
   }
 
@@ -198,12 +198,12 @@ LR_m_text   m_text_start   m_text_size
     * (CacheLineData.init)
   }
 
-  /* Rounds the end of RW_m_CacheLineData up to a cache line. Both regions
+  /* Rounds the end of RW_m_CacheLineData up to a cache line. Both regions  */
   RW_m_CacheLineData_Aux  +0             ALIGN 32            EMPTY         0
   {
   }
 
-  /* -- Non-cacheable data (framebuffer / DMA / shared with peripherals) -- */
+  /* ------ Non-cacheable data ------ */
   RW_m_ncache             m_ncache_start                                   m_ncache_size
   {
     .ANY (NonCacheable.init)
