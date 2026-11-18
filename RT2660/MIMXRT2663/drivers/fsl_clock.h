@@ -728,15 +728,7 @@ typedef enum _clock_root {
   kCLOCK_Root_CGU_VIDEO_ROOTCLK            = 46,  /*!< Clock Root CGU SS index 46 VIDEO_ROOTCLK */
   kCLOCK_Root_CGU_USB1_ROOTCLK             = 47,  /*!< Clock Root CGU SS index 47 USB1_ROOTCLK */
   kCLOCK_Root_CGU_ETH_ROOTCLK              = 48,  /*!< Clock Root CGU SS index 48 ETH_ROOTCLK */
-#if 0
-  kCLOCK_Root_CGU_TEST_ROOTCLK             = 49,  /*!< Clock Root CGU SS index 49 TEST_ROOTCLK */
-  kCLOCK_Root_CGU_CLKOUT                   = 50,  /*!< Clock Root CGU SS index 50 CLKOUT */
-  kCLOCK_Root_CGU_MAIN_FRO192M             = 51,  /*!< Clock Root CGU SS index 51 MAIN_FRO192M */
-  kCLOCK_Root_CGU_MAIN_ULP32K              = 52,  /*!< Clock Root CGU SS index 52 MAIN_ULP32K */
-  kCLOCK_Root_CGU_END                      = 52,
-#else
   kCLOCK_Root_CGU_END                      = 48,
-#endif
   // Clock Root for Cmpt SS
   kCLOCK_Root_CMPT_START                   = 64,
   kCLOCK_Root_CMPT_cmpt_clk                = 64,  /*!< Clock Root Cmpt SS index 0 cmpt_clk (MAIN_ROOTCLK) */
@@ -1105,26 +1097,6 @@ typedef enum _clock_root_mux_source {
     kCLOCK_ETH_ClockRoot_MAINPLL_DIV8            = 1U, /*!< ETH mux from MAINPLL_DIV8            */
     kCLOCK_ETH_ClockRoot_MAINPLL_DIV20           = 2U, /*!< ETH mux from MAINPLL_DIV20           */
     kCLOCK_ETH_ClockRoot_SYSPLL_DIV20            = 3U, /*!< ETH mux from SYSPLL_DIV20            */
-
-#if 0
-    /*CGU ROOT 49 TEST */
-    kCLOCK_TEST_ClockRoot_TIE_LOW                = 0U, /*!< TEST mux from TIE_LOW                */
-    kCLOCK_TEST_ClockRoot_COREPLL_OUT            = 1U, /*!< TEST mux from COREPLL_OUT            */
-    kCLOCK_TEST_ClockRoot_MAINPLL_DIVOUT0        = 2U, /*!< TEST mux from MAINPLL_DIVOUT0        */
-    kCLOCK_TEST_ClockRoot_SYSPLL_DIVOUT0         = 3U, /*!< TEST mux from SYSPLL_DIVOUT0         */
-
-    /*CGU ROOT 50 CLKOUT */
-    kCLOCK_CLKOUT_ClockRoot_PERI3                = 0U, /*!< CLKOUT mux from PERI3                */
-    kCLOCK_CLKOUT_ClockRoot_PERI5                = 1U, /*!< CLKOUT mux from PERI5                */
-    kCLOCK_CLKOUT_ClockRoot_FRO192M              = 2U, /*!< CLKOUT mux from FRO192M              */
-    kCLOCK_CLKOUT_ClockRoot_MAINPLLDIV10         = 3U, /*!< CLKOUT mux from MAINPLLDIV10         */
-
-    /*CGU ROOT 51 MAIN_FRO192M */
-    kCLOCK_MAIN_FRO192M_ClockRoot_FRO192M        = 0U, /*!< MAIN_FRO192M mux from FRO192M        */
-
-    /*CGU ROOT 52 MAIN_ULP32K */
-    kCLOCK_MAIN_ULP32K_ClockRoot_ULP32K          = 0U, /*!< MAIN_ULP32K mux from ULP32K          */
-#endif
 
     /*
      * CMPT Clock Roots
@@ -2023,24 +1995,9 @@ typedef struct _clock_cguana_sxosc_config
     uint32_t                  freqHz;       /*!< External oscillator frequency in Hz; default 24000000U */
 } clock_cguana_sxosc_config_t;
 
-#if 0
-/*! @brief FRO 192 MHz configuration. */
-typedef struct _clock_cguana_fro192m_config
-{
-    clock_cguana_fro192m_otwb_t otwb; /*!< Target frequency band selection */
-} clock_cguana_fro192m_config_t;
-
-/*! @brief FRO 12 MHz configuration. */
-typedef struct _clock_cguana_fro12m_config
-{
-    clock_cguana_fro12m_otwb_t otwb; /*!< Target frequency band selection */
-} clock_cguana_fro12m_config_t;
-#endif
-
 /*! @brief Core PLL configuration. */
 typedef struct _clock_cguana_core_pll_config
 {
-    clock_cguana_pll_start_mode_t startMode;  /*!< Calibration/start mode */
     bool                          vcoSelHf;   /*!< false=LF VCO (600-858 MHz), true=HF VCO (858-1200 MHz) */
     clock_cguana_ref_freq_t       refFreq;    /*!< Reference clock frequency */
     uint8_t                       loopDivNint; /*!< Integer feedback division ratio [6:0] */
@@ -2058,7 +2015,6 @@ typedef struct _clock_cguana_frac_div_config
 /*! @brief Main/System PLL (fractional-N) configuration. */
 typedef struct _clock_cguana_frac_pll_config
 {
-    clock_cguana_pll_start_mode_t    startMode; /*!< Calibration/start mode */
     clock_cguana_ref_freq_t          refFreq;   /*!< Reference clock frequency */
     clock_cguana_frac_pll_vco_freq_t lowFreq;  /*!< VCO frequency selection */
     bool                             div5En;    /*!< Enable divide-by-5 output */
@@ -2079,7 +2035,6 @@ typedef struct _clock_cguana_frac_pll_config
  */
 typedef struct _clock_cguana_avpll_config
 {
-    clock_cguana_pll_start_mode_t startMode;   /*!< Calibration/start mode */
     clock_cguana_ref_freq_t       refFreq;     /*!< Reference clock frequency */
     uint8_t                       ccoBandSel;  /*!< CCO_FREQ_BAND_SEL [2:0] for VCO band */
     uint8_t                       postDivRatio; /*!< POSTDIV_DIVRATIO_SEL [6:0], minimum value 8 */
