@@ -1,5 +1,10 @@
 # CLOCK
 
+## [2.2.8]
+
+- Bug Fixes
+  - Replaced volatile compound assignments with explicit assignments to avoid IAR 10.10.1 Pe3012 while preserving existing register update behavior.
+
 ## [2.2.7]
 
 - Bug Fixes

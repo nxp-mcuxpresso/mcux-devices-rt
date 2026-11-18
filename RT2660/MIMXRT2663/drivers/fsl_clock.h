@@ -43,7 +43,7 @@
 /*! @name Driver version */
 /*@{*/
 /*! @brief CLOCK driver version 1.3.1. */
-#define FSL_CLOCK_DRIVER_VERSION (MAKE_VERSION(1, 3, 1))
+#define FSL_CLOCK_DRIVER_VERSION (MAKE_VERSION(1, 3, 2))
 /*! @} */
 
 /*! @name FREQME-based frequency measurement configuration (set via Kconfig, or override before including this header) */

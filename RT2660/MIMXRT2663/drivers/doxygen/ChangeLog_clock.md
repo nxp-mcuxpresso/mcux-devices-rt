@@ -1,5 +1,10 @@
 # CLOCK
 
+## [1.3.2]
+
+- Bug Fixes
+  - Replaced volatile compound assignments with explicit assignments to avoid IAR 10.10.1 Pe3012 while preserving existing register update behavior.
+
 ## [1.3.1]
 - Improvements
   - Removed CGUANA_FsmOn and CGUANA_FsmOff functions, use POWER_EnableRunClockSource and POWER_DisableRunClockSource instead.

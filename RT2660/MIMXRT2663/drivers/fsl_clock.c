@@ -433,7 +433,8 @@ void CLOCK_PowerOffRootClock(clock_root_t root)
     {
         if (0UL == (targetCCM->CLOCK_ROOT[index].STATUS0 & CCM_STATUS0_OFF_MASK))
         {
-            targetCCM->CLOCK_ROOT[index].SLICE_CONTROL |= CCM_SLICE_CONTROL_SHUTDOWN_MASK;
+            targetCCM->CLOCK_ROOT[index].SLICE_CONTROL =
+                targetCCM->CLOCK_ROOT[index].SLICE_CONTROL | CCM_SLICE_CONTROL_SHUTDOWN_MASK;
             __DSB();
             __ISB();
 #if __CORTEX_M == 85
@@ -455,7 +456,8 @@ void CLOCK_PowerOnRootClock(clock_root_t root)
     targetCCM = locateClkRoot(root, &index);
     if (targetCCM != NULL)
     {
-        targetCCM->CLOCK_ROOT[index].SLICE_CONTROL &= ~CCM_SLICE_CONTROL_SHUTDOWN_MASK;
+        targetCCM->CLOCK_ROOT[index].SLICE_CONTROL =
+            targetCCM->CLOCK_ROOT[index].SLICE_CONTROL & ~CCM_SLICE_CONTROL_SHUTDOWN_MASK;
         __DSB();
         __ISB();
 #if __CORTEX_M == 85
@@ -730,7 +732,8 @@ void CLOCK_EnableClock(clock_ip_name_t name)
     targetCCM = locateClkGate(name, &index);
     if (targetCCM != NULL)
     {
-        targetCCM->CGC_ROOT[index].SLICE_CONTROL |= CCM_SLICE_CONTROL_LPCG_CFG_MASK;
+        targetCCM->CGC_ROOT[index].SLICE_CONTROL =
+            targetCCM->CGC_ROOT[index].SLICE_CONTROL | CCM_SLICE_CONTROL_LPCG_CFG_MASK;
     }
 }
 
@@ -750,7 +753,8 @@ void CLOCK_DisableClock(clock_ip_name_t name)
     targetCCM = locateClkGate(name, &index);
     if (targetCCM != NULL)
     {
-        targetCCM->CGC_ROOT[index].SLICE_CONTROL &= ~CCM_SLICE_CONTROL_LPCG_CFG_MASK;
+        targetCCM->CGC_ROOT[index].SLICE_CONTROL =
+            targetCCM->CGC_ROOT[index].SLICE_CONTROL & ~CCM_SLICE_CONTROL_LPCG_CFG_MASK;
     }
 }
 
@@ -1069,17 +1073,16 @@ static void CGUANA_InitAvPll(
      * Clear PWREN/PLL_EN/RSTN/CLKOUT_EN before reconfiguring, and also clear the
      * FREF_SET/CCO_FREQ_BAND_SEL fields
      */
-    *pll1Reg &= ~(CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CLKOUT_EN_MASK        |
-                  CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PLL_EN_MASK           |
-                  CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_RSTN_MASK             |
-                  CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PWREN_MASK            |
-                  CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_FREF_SET_MASK         |
-                  CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CCO_FREQ_BAND_SEL_MASK);
+    *pll1Reg =
+        *pll1Reg &
+        ~(CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CLKOUT_EN_MASK | CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PLL_EN_MASK |
+          CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_RSTN_MASK | CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PWREN_MASK |
+          CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_FREF_SET_MASK |
+          CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CCO_FREQ_BAND_SEL_MASK);
 
     /* Configure PLL parameters */
-    *pll1Reg |=
-        CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_FREF_SET((uint32_t)config->refFreq)             |
-        CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CCO_FREQ_BAND_SEL(config->ccoBandSel);
+    *pll1Reg = *pll1Reg | CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_FREF_SET((uint32_t)config->refFreq) |
+               CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CCO_FREQ_BAND_SEL(config->ccoBandSel);
 
     /* SSCG configuration */
     uint32_t pll3 = 0U;
@@ -1099,23 +1102,23 @@ static void CGUANA_InitAvPll(
     *dnumReg = CGUANA_CGUA_AUDIOPLL_DNUM_REG_AUDIOPLL_DNUM(config->dnum);
 
     /* Power on sequence: PWREN -> wait PWRACK -> RSTN=1 -> PLL_EN=1 -> wait READY */
-    *pll1Reg |= CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PWREN_MASK;
+    *pll1Reg = *pll1Reg | CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PWREN_MASK;
     while ((*stsReg & CGUANA_CGUA_AUDIOPLL_STS_AUDIOPLL_PWRACK_MASK) == 0U) {}
 
-    *pll1Reg |= CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_RSTN_MASK;
-    *pll1Reg |= CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PLL_EN_MASK;
+    *pll1Reg = *pll1Reg | CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_RSTN_MASK;
+    *pll1Reg = *pll1Reg | CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PLL_EN_MASK;
     while ((*stsReg & CGUANA_CGUA_AUDIOPLL_STS_AUDIOPLL_READY_MASK) == 0U) {}
 
-    *pll1Reg |= CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CLKOUT_EN_MASK;
+    *pll1Reg = *pll1Reg | CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CLKOUT_EN_MASK;
 }
 
 /* Shared internal deinit for Audio/Video PLLs. */
 static void CGUANA_DeinitAvPll(volatile uint32_t *pll1Reg)
 {
-    *pll1Reg &= ~(CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CLKOUT_EN_MASK |
-                  CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PLL_EN_MASK    |
-                  CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_RSTN_MASK      |
-                  CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PWREN_MASK);
+    *pll1Reg =
+        *pll1Reg &
+        ~(CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_CLKOUT_EN_MASK | CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PLL_EN_MASK |
+          CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_RSTN_MASK | CGUANA_CGUA_AUDIOPLL_PLL1_REG_AUDIOPLL_PWREN_MASK);
 }
 
 /* Shared internal GetFreq for Audio/Video PLLs.
@@ -1164,7 +1167,8 @@ void CLOCK_InitAudioPll(const clock_cguana_avpll_config_t *config)
 {
     assert(config != NULL);
     /* Enable reference clock output to Audio PLL */
-    SYSCON__CGUANA->CGUA_CTRL_REG |= CGUANA_CGUA_CTRL_REG_CGUA_CLKGEN_CKREF_AUDIOPLL_EN_MASK;
+    SYSCON__CGUANA->CGUA_CTRL_REG =
+        SYSCON__CGUANA->CGUA_CTRL_REG | CGUANA_CGUA_CTRL_REG_CGUA_CLKGEN_CKREF_AUDIOPLL_EN_MASK;
     CGUANA_InitAvPll(
         &SYSCON__CGUANA->CGUA_AUDIOPLL_PLL1_REG,
         &SYSCON__CGUANA->CGUA_AUDIOPLL_PLL3_REG,
@@ -1177,7 +1181,8 @@ void CLOCK_InitAudioPll(const clock_cguana_avpll_config_t *config)
 void CLOCK_DeinitAudioPll(void)
 {
     CGUANA_DeinitAvPll(&SYSCON__CGUANA->CGUA_AUDIOPLL_PLL1_REG);
-    SYSCON__CGUANA->CGUA_CTRL_REG &= ~CGUANA_CGUA_CTRL_REG_CGUA_CLKGEN_CKREF_AUDIOPLL_EN_MASK;
+    SYSCON__CGUANA->CGUA_CTRL_REG =
+        SYSCON__CGUANA->CGUA_CTRL_REG & ~CGUANA_CGUA_CTRL_REG_CGUA_CLKGEN_CKREF_AUDIOPLL_EN_MASK;
 }
 
 uint32_t CLOCK_GetAudioPllFreq(void)
@@ -1207,7 +1212,8 @@ void CLOCK_InitVideoPll(const clock_cguana_avpll_config_t *config)
 {
     assert(config != NULL);
     /* Enable reference clock output to Video PLL */
-    SYSCON__CGUANA->CGUA_CTRL_REG |= CGUANA_CGUA_CTRL_REG_CGUA_CLKGEN_CKREF_VIDEOPLL_EN_MASK;
+    SYSCON__CGUANA->CGUA_CTRL_REG =
+        SYSCON__CGUANA->CGUA_CTRL_REG | CGUANA_CGUA_CTRL_REG_CGUA_CLKGEN_CKREF_VIDEOPLL_EN_MASK;
     /* Video PLL registers are identical in layout to Audio PLL -- cast to Audio-PLL volatile ptrs */
     CGUANA_InitAvPll(
         (volatile uint32_t *)&SYSCON__CGUANA->CGUA_VIDEOPLL_PLL1_REG,
@@ -1221,7 +1227,8 @@ void CLOCK_InitVideoPll(const clock_cguana_avpll_config_t *config)
 void CLOCK_DeinitVideoPll(void)
 {
     CGUANA_DeinitAvPll((volatile uint32_t *)&SYSCON__CGUANA->CGUA_VIDEOPLL_PLL1_REG);
-    SYSCON__CGUANA->CGUA_CTRL_REG &= ~CGUANA_CGUA_CTRL_REG_CGUA_CLKGEN_CKREF_VIDEOPLL_EN_MASK;
+    SYSCON__CGUANA->CGUA_CTRL_REG =
+        SYSCON__CGUANA->CGUA_CTRL_REG & ~CGUANA_CGUA_CTRL_REG_CGUA_CLKGEN_CKREF_VIDEOPLL_EN_MASK;
 }
 
 uint32_t CLOCK_GetVideoPllFreq(void)
@@ -1334,7 +1341,7 @@ bool CLOCK_EnableUsbHsClock(void)
     RESET_PeripheralReset(kModCon_COMM_USB0);
 
     /* Issue the controller-level soft reset (USBCMD.RST). */
-    COMM__USBC->USBCMD |= USBHS_USBCMD_RST(1U);
+    COMM__USBC->USBCMD = COMM__USBC->USBCMD | USBHS_USBCMD_RST(1U);
 
     /* Wait out the mandatory reset-recovery time before the controller is used. */
     SDK_DelayAtLeastUs(15U, SDK_DEVICE_MAXIMUM_CPU_CLOCK_FREQUENCY);
@@ -1537,7 +1544,8 @@ void CLOCK_EnableFroTuner(clock_fro_tuner_target_t target, clock_fro_tuner_src_t
             CGUANA_CGUAD_FROTUNER_FRO12M_COUNT_REG_CGUAD_FROTUNER_FRO12M_FREF_WIN_LGTH(param->frefWinLgth);
 
         /* Enable the FRO12M tuner last, once its configuration is in place. */
-        SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG |= CGUANA_CGUAD_FROTUNER_CTRL_REG_CGUAD_FROTUNER_FRO12M_TUNE_EN(1U);
+        SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG =
+            SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG | CGUANA_CGUAD_FROTUNER_CTRL_REG_CGUAD_FROTUNER_FRO12M_TUNE_EN(1U);
     }
     else
     {
@@ -1572,7 +1580,8 @@ void CLOCK_EnableFroTuner(clock_fro_tuner_target_t target, clock_fro_tuner_src_t
             CGUANA_CGUAD_FROTUNER_FRO192M_COUNT_REG_CGUAD_FROTUNER_FRO192M_FREF_WIN_LGTH(param->frefWinLgth);
 
         /* Enable the FRO192M tuner last, once its configuration is in place. */
-        SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG |= CGUANA_CGUAD_FROTUNER_CTRL_REG_CGUAD_FROTUNER_FRO192M_TUNE_EN(1U);
+        SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG =
+            SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG | CGUANA_CGUAD_FROTUNER_CTRL_REG_CGUAD_FROTUNER_FRO192M_TUNE_EN(1U);
     }
 }
 
@@ -1582,11 +1591,13 @@ void CLOCK_DisableFroTuner(clock_fro_tuner_target_t target)
      * FRO keeps its last tuned value and can be re-enabled as-is. */
     if (target == kCLOCK_FroTuner12M)
     {
-        SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG &= ~CGUANA_CGUAD_FROTUNER_CTRL_REG_CGUAD_FROTUNER_FRO12M_TUNE_EN_MASK;
+        SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG = SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG &
+                                                  ~CGUANA_CGUAD_FROTUNER_CTRL_REG_CGUAD_FROTUNER_FRO12M_TUNE_EN_MASK;
     }
     else
     {
-        SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG &= ~CGUANA_CGUAD_FROTUNER_CTRL_REG_CGUAD_FROTUNER_FRO192M_TUNE_EN_MASK;
+        SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG = SYSCON__CGUANA->CGUAD_FROTUNER_CTRL_REG &
+                                                  ~CGUANA_CGUAD_FROTUNER_CTRL_REG_CGUAD_FROTUNER_FRO192M_TUNE_EN_MASK;
     }
 }
 
@@ -1607,11 +1618,13 @@ void CLOCK_EnableFroTunerLockedIrq(clock_fro_tuner_target_t target)
 {
     if (target == kCLOCK_FroTuner12M)
     {
-        SYSCON__CGUANA->CGUAD_IRQ_EN |= CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_EN_MASK;
+        SYSCON__CGUANA->CGUAD_IRQ_EN =
+            SYSCON__CGUANA->CGUAD_IRQ_EN | CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_EN_MASK;
     }
     else
     {
-        SYSCON__CGUANA->CGUAD_IRQ_EN |= CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_EN_MASK;
+        SYSCON__CGUANA->CGUAD_IRQ_EN =
+            SYSCON__CGUANA->CGUAD_IRQ_EN | CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_EN_MASK;
     }
 }
 
@@ -1619,11 +1632,13 @@ void CLOCK_DisableFroTunerLockedIrq(clock_fro_tuner_target_t target)
 {
     if (target == kCLOCK_FroTuner12M)
     {
-        SYSCON__CGUANA->CGUAD_IRQ_EN &= ~CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_EN_MASK;
+        SYSCON__CGUANA->CGUAD_IRQ_EN =
+            SYSCON__CGUANA->CGUAD_IRQ_EN & ~CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO12M_LOCKED_IRQ_EN_MASK;
     }
     else
     {
-        SYSCON__CGUANA->CGUAD_IRQ_EN &= ~CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_EN_MASK;
+        SYSCON__CGUANA->CGUAD_IRQ_EN =
+            SYSCON__CGUANA->CGUAD_IRQ_EN & ~CGUANA_CGUAD_IRQ_EN_CGUAD_FROTUNER_FRO192M_LOCKED_IRQ_EN_MASK;
     }
 }
 

@@ -1,5 +1,15 @@
 # CLOCK
 
+## [2.0.5]
+
+- Bug Fixes
+  - Replaced volatile compound assignments with explicit assignments to avoid IAR 10.10.1 Pe3012 while preserving existing register update behavior.
+
+## [2.0.4]
+
+- Bug Fixes
+  - Rewrote the PLL bypass clock-source compound assignment to avoid IAR 10.10.1 Pe3012 without changing its behavior.
+
 ## [2.0.3]
 
 - Bug Fixes
