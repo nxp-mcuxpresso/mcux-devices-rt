@@ -849,7 +849,6 @@ typedef enum _clock_root {
   kCLOCK_Root_MEDIA_mipicsi_clk            = 211, /*!< Clock Root Media SS index 3 mipicsi_clk            */
   kCLOCK_Root_MEDIA_mipidsi_escclk_divided = 212, /*!< Clock Root Media SS index 4 mipidsi_escclk_divided */
   kCLOCK_Root_MEDIA_mipidsi_refclk         = 213, /*!< Clock Root Media SS index 5 mipidsi_refclk         */
-  kCLOCK_Root_MEDIA_mipidsi_clk            = 214, /*!< Clock Root Media SS index 6 mipidsi_clk            */
   kCLOCK_Root_MEDIA_reformat_fclk          = 215, /*!< Clock Root Media SS index 7 reformat_fclk          */
   kCLOCK_Root_MEDIA_dcpixel_fclk           = 216, /*!< Clock Root Media SS index 8 dcpixel_fclk           */
   kCLOCK_Root_MEDIA_csi_mclkout            = 217, /*!< Clock Root Media SS index 9 csi_mclkout            */
